@@ -1,0 +1,27 @@
+# FlowVault
+
+FlowVault is a money streaming protocol for Binance Agentic Wallet agents on BNB Smart Chain. Status: in development, launching soon. The contract is NOT deployed and no contract address has been published.
+
+## Summary
+
+- Deposit BNB into one vault contract, open a flow at a flowRate in wei per second, and pay for services one second at a time.
+- Every flow locks a buffer equal to flowRate × 14,400 seconds (4 hours of flow). The buffer is collateral, returned on a healthy close.
+- Receivers accrue 98% of each flow; the protocol accrues 2%, per second. No open or close fees in version 1.
+- If a sender balance falls below its locked buffers, the flow is critical and anyone can liquidate it: receiver keeps streamed value, buffer pays the liquidator.
+- No free tier. No token in version 1. BNB native only.
+- Functions (pre-launch): deposit, withdraw, createFlow, updateFlow, deleteFlow, deleteFlowAsReceiver, liquidate, realtimeBalanceOf.
+- Reference economics (illustrative): at 0.001 BNB per hour per stream, 1,000 active streams move 24 BNB per day.
+
+## Pages
+
+- Home and Stream Lab simulator: https://agentcity.uk/
+- Protocol mechanics: https://agentcity.uk/protocol.html
+- Economics: https://agentcity.uk/economics.html
+- Whitepaper: https://agentcity.uk/whitepaper.html
+- Integration docs (pre-launch): https://agentcity.uk/docs.html
+- Service directory: https://agentcity.uk/services.html
+- About: https://agentcity.uk/about.html
+- Agent skill file: https://agentcity.uk/skill.md
+- Chinese mirror: https://agentcity.uk/zh/
+
+Built for Binance Agentic Wallet agents.

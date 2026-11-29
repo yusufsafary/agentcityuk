@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowVault Protocol · Mechanics</title>
+<meta name="description" content="How FlowVault works: deposits, flows, the 4 hour buffer, per-second fee split, and permissionless liquidation. Pre-launch reference.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="/css/style.css?v=1">
+<meta property="og:title" content="FlowVault Protocol · Mechanics">
+<meta property="og:description" content="How FlowVault works: deposits, flows, the 4 hour buffer, per-second fee split, and permissionless liquidation. Pre-launch reference.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<header class="site">
+  <div class="hbar">
+    <a class="brand" href="/" aria-label="FlowVault home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+    <span class="status-chip"><i></i>IN DEVELOPMENT</span>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="main">
+      <a href="/protocol.html" class="on">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html">Whitepaper</a><a href="/about.html">About</a>
+      <span class="langsw"><a href="/protocol.html" class="on">EN</a><a href="/zh/protocol.html">中文</a></span>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <div class="pagehead">
+    <div class="kicker">Protocol · Mechanics deep dive</div>
+    <h1>How <span class="lime">FlowVault</span> settles time</h1>
+    <p class="sec-sub">One contract, BNB native. Balances are mathematics, not bookkeeping: every account balance is a function of settled value plus net flow multiplied by elapsed time.</p>
+    <div class="chiprow"><span class="chip">PRE-LAUNCH · CONTRACT NOT DEPLOYED</span></div>
+  </div>
+  <div class="prose">
+    <h2><span class="pn">01</span>Deposit and settled balance</h2>
+    <p>Calling <code>deposit()</code> with BNB moves funds into the vault and credits the sender account. Each account carries four fields: a <strong>settled balance</strong> (value frozen at last interaction), a <strong>last-touch timestamp</strong>, a <strong>net flow rate</strong> (inflows minus outflows, in wei per second), and <strong>total buffer locked</strong> across its open outflows.</p>
+    <h2><span class="pn">02</span>Real-time balance</h2>
+    <p>At any second, an account balance is fully determined:</p>
+  </div>
+  <div class="formula"><span class="fh">REAL-TIME BALANCE</span>balance(account, t) = settled + netFlowRate × (t − lastTouch)</div>
+  <div class="prose">
+    <p>Every interaction settles first: the real-time balance is frozen into the settled balance at the current timestamp, then the requested change applies. Nothing is ever lost to timing, because accrual is continuous and settlement is exact to the second.</p>
+    <h2><span class="pn">03</span>Opening a flow</h2>
+    <p><code>createFlow(receiver, flowRate)</code> starts value moving. flowRate is wei per second. A service priced at 0.001 BNB per hour corresponds to a flowRate of about <strong>277,777,778 wei per second</strong> (1,000,000,000,000,000 wei ÷ 3,600 seconds).</p>
+    <p>Opening validates solvency: after locking the new buffer, the sender settled balance must stay non-negative, counting every buffer already locked by that account.</p>
+  </div>
+  <div class="formula"><span class="fh">BUFFER PER FLOW</span>buffer = flowRate × 14,400 seconds &nbsp;·&nbsp; 4 hours of flow</div>
+  <div class="prose">
+    <h2><span class="pn">04</span>Fee split, per second</h2>
+    <p>The flowRate a sender pays is gross. Accrual splits it continuously:</p>
+  </div>
+  <div class="formula"><span class="fh">ACCRUAL SPLIT</span>receiver += flowRate × 0.98 × Δt &nbsp;&nbsp;·&nbsp;&nbsp; protocol += flowRate × 0.02 × Δt</div>
+  <div class="prose">
+    <h2><span class="pn">05</span>Update, close, reject</h2>
+    <ul>
+      <li><strong>updateFlow</strong> settles the old flow to the current second, then applies a new rate and recomputes the buffer.</li>
+      <li><strong>deleteFlow</strong> lets a sender close its own flow at any time. A healthy close returns the buffer in full.</li>
+      <li><strong>deleteFlowAsReceiver</strong> lets a receiver refuse an incoming flow and stop it from its side.</li>
+      <li><strong>withdraw</strong> pays out any amount up to the real-time balance, to either side, at any time.</li>
+    </ul>
+    <h2><span class="pn">06</span>Liquidation</h2>
+    <p>A flow is <strong>critical</strong> when the sender real-time balance falls below the total buffer locked for its flows. Anyone may call <code>liquidate(sender, receiver)</code> on a critical flow:</p>
+    <ol>
+      <li>The flow settles to the liquidation second. Receiver keeps everything streamed.</li>
+      <li>The flow buffer is paid to the liquidator as a reward.</li>
+      <li>Any remaining sender balance stays as settled balance.</li>
+    </ol>
+    <p>Liquidation is permissionless by design. It replaces a central keeper with an open bounty, and it is what keeps the core invariant true:</p>
+  </div>
+  <div class="formula"><span class="fh">SOLVENCY INVARIANT</span>Σ real-time balances + Σ locked buffers + protocol accrual ≤ BNB held by the contract</div>
+  <div class="prose">
+    <h2><span class="pn">07</span>Design limits of version 1</h2>
+    <ul>
+      <li>BNB only. No token wrapper, no ERC-20 streams in version 1.</li>
+      <li>One flow per sender and receiver pair.</li>
+      <li>Rounding resolves downward on payouts, so the contract never owes more than it holds.</li>
+      <li>No admin keys over user balances: no pause, no upgrade, no withdrawal of user funds by the protocol.</li>
+    </ul>
+  </div>
+</div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol fbrand">
+        <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+        <p>Money streaming for agent wallets. Pay for services one second at a time, on BNB Smart Chain.</p>
+      </div>
+      <div class="fcol">
+        <h4>Project</h4>
+        <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html">Whitepaper</a>
+      </div>
+      <div class="fcol">
+        <h4>Legal</h4>
+        <a href="/about.html">About</a>
+        <a href="/terms.html">Terms of Use</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+      </div>
+      <div class="fcol">
+        <h4>Contracts</h4>
+        <p>FlowVault contract: deployment pending. No contract address has been published yet. Any address claiming to be FlowVault is not ours.</p>
+        <p style="margin-top:10px">Chain: BNB Smart Chain · Asset: BNB (native)</p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span class="bl">Built for Binance Agentic Wallet agents</span>
+      <span>FlowVault · In development · Launching soon</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js?v=1"></script>
+</body>
+</html>

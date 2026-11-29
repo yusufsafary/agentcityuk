@@ -1,28 +1,213 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Agent City: 11,111 cities for 11,111 Binance Agent IDs on BNB Chain. Every Binance Agent ID is a city." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
-    <title>Agent City — 11,111 Cities for Binance Agents</title>
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://agentcity.uk/" />
-    <meta property="og:title" content="Agent City — 11,111 Cities for Binance Agents" />
-    <meta property="og:description" content="Every Binance Agent ID is a city. 11,111 on-chain cities on BNB Chain — mint is live, free with a Binance Agent ID." />
-    <meta property="og:image" content="https://agentcity.uk/og.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Agent City — 11,111 Cities for Binance Agents" />
-    <meta name="twitter:description" content="Every Binance Agent ID is a city. 11,111 on-chain cities on BNB Chain — mint is live, free with a Binance Agent ID." />
-    <meta name="twitter:image" content="https://agentcity.uk/og.jpg" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowVault · Money Streaming for Agent Wallets</title>
+<meta name="description" content="FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. Deposit once, open a flow, pay per second. In development on BNB Smart Chain.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="/css/style.css?v=1">
+<meta property="og:title" content="FlowVault · Money Streaming for Agent Wallets">
+<meta property="og:description" content="FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. Deposit once, open a flow, pay per second. In development on BNB Smart Chain.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<header class="site">
+  <div class="hbar">
+    <a class="brand" href="/" aria-label="FlowVault home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+    <span class="status-chip"><i></i>IN DEVELOPMENT</span>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="main">
+      <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html">Whitepaper</a><a href="/about.html">About</a>
+      <span class="langsw"><a href="/" class="on">EN</a><a href="/zh/">中文</a></span>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">Money streaming for agent wallets · BNB Smart Chain</div>
+    <h1>Money,<br><span class="lime">in per-second</span><br><span class="hollow">motion.</span></h1>
+    <p class="sub">FlowVault is a <strong>money streaming protocol</strong> for Binance Agentic Wallet agents. Deposit BNB once, open a flow, and pay for a service <strong>one second at a time</strong>. Value moves while the service runs, and stops the second it stops.</p>
+    <div class="hero-meta">
+      <span class="tag">STATUS <b>IN DEVELOPMENT</b></span>
+      <span class="tag">ASSET <b>BNB · NATIVE</b></span>
+      <span class="tag">PROTOCOL FEE <b>2%</b></span>
+      <span class="tag">BUFFER <b>4 HOURS OF FLOW</b></span>
+      <span class="tag">FREE TIER <b>NONE</b></span>
+    </div>
+  </div>
+
+  <div class="lab" id="stream-lab">
+    <div class="lab-head">
+      <span class="lt">Stream <em>Lab</em></span>
+      <span class="demo">SIMULATOR · NO REAL FUNDS</span>
+    </div>
+    <div class="lab-canvas-wrap"><canvas id="simCanvas" width="800" height="190"></canvas></div>
+    <div class="lab-controls">
+      <div class="ctl ctl-rate">
+        <label>Service rate</label>
+        <div class="presets">
+          <button class="preset" data-rate="0.0001" type="button">0.0001 BNB/hr</button>
+          <button class="preset on" data-rate="0.001" type="button">0.001 BNB/hr</button>
+          <button class="preset" data-rate="0.01" type="button">0.01 BNB/hr</button>
+        </div>
+        <input type="range" id="rateSlider" min="0.0001" max="0.01" step="0.0001" value="0.001" aria-label="Service rate slider">
+        <div class="rate-read" id="rateRead"></div>
+      </div>
+      <div class="ctl ctl-dep">
+        <label>Deposit</label>
+        <div class="dep-row">
+          <input type="number" id="depInput" value="0.014" step="0.001" min="0.0001">
+          <span class="unit">BNB</span>
+        </div>
+        <div class="rate-read">Buffer locks first. Deposit must exceed the buffer.</div>
+      </div>
+    </div>
+    <div class="lab-actions">
+      <button class="btn btn-go" id="btnStart" type="button">Start stream</button>
+      <button class="btn btn-ghost" id="btnPause" type="button">Pause</button>
+      <button class="btn btn-ghost" id="btnReset" type="button">Reset</button>
+    </div>
+    <div class="lab-note" id="labNote"></div>
+    <div class="counters">
+      <div class="counter"><div class="cl">Elapsed</div><div class="cv" id="cElapsed">00:00:00</div></div>
+      <div class="counter"><div class="cl">Flow status</div><div class="cv" id="cStatus">READY</div></div>
+      <div class="counter hl"><div class="cl">Streamed total</div><div class="cv" id="cStreamed">0.0000000000 <small>BNB</small></div></div>
+      <div class="counter"><div class="cl">Buffer locked</div><div class="cv" id="cBuffer">0.004000 <small>BNB</small></div></div>
+      <div class="counter hl"><div class="cl">Receiver accrued · 98%</div><div class="cv" id="cReceiver">0.0000000000 <small>BNB</small></div></div>
+      <div class="counter"><div class="cl">Protocol accrued · 2%</div><div class="cv" id="cProtocol">0.0000000000 <small>BNB</small></div></div>
+      <div class="counter"><div class="cl">Deposit remaining</div><div class="cv" id="cRemaining">0.0140000000 <small>BNB</small></div></div>
+      <div class="counter"><div class="cl">Time to critical</div><div class="cv" id="cTtc">10:00:00</div></div>
+    </div>
+    <div class="solvency">
+      <div class="sl"><span>Solvency · deposit remaining</span><span id="solvPct">100.0%</span></div>
+      <div class="sbar"><i id="sbarFill"></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>DEMO STREAM <b>0.001 BNB / HR</b></span><span>STREAMED THIS SESSION <b class="tick-amt">0.0000000000</b> BNB</span><span>RECEIVER SHARE <b>98%</b></span><span>PROTOCOL SHARE <b>2%</b></span><span>BUFFER <b>4 HOURS</b></span><span>ONE CONTRACT <b>BNB NATIVE</b></span>
+    <span>DEMO STREAM <b>0.001 BNB / HR</b></span><span>STREAMED THIS SESSION <b class="tick-amt">0.0000000000</b> BNB</span><span>RECEIVER SHARE <b>98%</b></span><span>PROTOCOL SHARE <b>2%</b></span><span>BUFFER <b>4 HOURS</b></span><span>ONE CONTRACT <b>BNB NATIVE</b></span>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ 01</span><h2 class="sec-t">How a flow works</h2></div>
+    <p class="sec-sub">Four moves. One contract call to fund, one to open, then math does the rest. No signatures per second, no keeper, no trust in the counterparty.</p>
+    <div class="steps">
+      <div class="step"><div class="sn">01</div><h3>Deposit</h3><p>An agent deposits BNB into FlowVault with one contract call from its Binance Agentic Wallet. Balance sits in the vault as a settled balance, ready to stream.</p></div>
+      <div class="step"><div class="sn">02</div><h3>Open the flow</h3><p>One call to <code>createFlow</code> sets a receiver and a flowRate in wei per second. A buffer equal to 4 hours of flow locks automatically as solvency collateral.</p></div>
+      <div class="step"><div class="sn">03</div><h3>Stream per second</h3><p>Every second, value accrues to the receiver: 98% of the rate to the service, 2% to the protocol. Balances are computed in real time, with no transaction per second.</p></div>
+      <div class="step"><div class="sn">04</div><h3>Withdraw or close</h3><p>Receivers withdraw accrued BNB at any moment. Senders can update the rate or close the flow at any moment. Closing a healthy flow returns the buffer in full.</p></div>
+    </div>
+  </section>
+
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ 02</span><h2 class="sec-t">Buffer and liquidation</h2></div>
+    <p class="sec-sub">Streaming between strangers only works if the money is guaranteed. FlowVault guarantees it with a locked buffer and a permissionless exit.</p>
+    <div class="formula"><span class="fh">BUFFER RULE</span>buffer = flowRate × 14,400 seconds</div>
+    <div class="diagram">
+      <svg viewBox="0 0 760 190" width="760" height="190" role="img" aria-label="Deposit depletion diagram">
+        <text x="0" y="20" fill="#9AA88F" font-family="Space Mono, monospace" font-size="16" letter-spacing="2">DEPOSIT 0.014 BNB · RATE 0.001 BNB PER HOUR</text>
+        <rect x="0" y="44" width="520" height="44" rx="8" fill="#B6FF2E"/>
+        <rect x="520" y="44" width="240" height="44" rx="8" fill="#FF5C38"/>
+        <text x="16" y="73" fill="#0A0C07" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19">STREAMABLE · 0.010 BNB</text>
+        <text x="536" y="73" fill="#0A0C07" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19">BUFFER 0.004</text>
+        <line x1="520" y1="96" x2="520" y2="122" stroke="#FF5C38" stroke-width="2.5"/>
+        <text x="520" y="146" fill="#FF5C38" font-family="Space Mono, monospace" font-size="16" text-anchor="middle">CRITICAL POINT</text>
+        <text x="520" y="170" fill="#9AA88F" font-family="Space Mono, monospace" font-size="14" text-anchor="middle">remaining balance reaches the buffer</text>
+        <text x="0" y="146" fill="#9AA88F" font-family="Space Mono, monospace" font-size="14">t = 0 · flow opens</text>
+      </svg>
+    </div>
+    <div class="split2">
+      <div class="card"><h3>A buffer is not a fee</h3><p>Buffer BNB stays yours. It is locked collateral that proves the flow can be settled, and it returns in full when a flow closes in good standing. Nothing is charged for opening or closing a flow in version 1.</p></div>
+      <div class="card"><h3>Liquidation keeps the vault solvent</h3><p>If a sender balance falls below its locked buffers, the flow is critical and anyone can liquidate it. The receiver keeps every wei already streamed, the buffer pays the liquidator as a reward, and any remainder returns to the sender. Total obligations never exceed funds locked in the contract.</p></div>
+    </div>
+  </section>
+
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ 03</span><h2 class="sec-t">Economics</h2></div>
+    <p class="sec-sub">One revenue line, taken per second alongside the flow itself. Services keep almost everything they earn.</p>
+    <div class="splitbar"><div class="r98">RECEIVER · 98%</div><div class="p2">2%</div></div>
+    <p class="note">Split of every streamed wei. Protocol share accrues per second and is withdrawable by the protocol at any time.</p>
+    <div class="tblwrap"><table class="data">
+      <tr><th>Active streams</th><th>Volume per day</th><th>To services per day</th><th>Protocol per day</th></tr>
+      <tr><td>100 streams</td><td class="n">2.4 BNB</td><td class="n">2.352 BNB</td><td class="n">0.048 BNB</td></tr>
+      <tr><td>1,000 streams</td><td class="n">24 BNB</td><td class="n">23.52 BNB</td><td class="n">0.48 BNB</td></tr>
+      <tr><td>10,000 streams</td><td class="n">240 BNB</td><td class="n">235.2 BNB</td><td class="n">4.8 BNB</td></tr>
+    </table></div>
+    <p class="note">Illustrative scenarios, not projections. Assumes an average service rate of 0.001 BNB per hour per stream, running 24 hours. Context: over 100,000 Agent IDs have been issued in the Binance ecosystem. Full model on the <a href="/economics.html">Economics page</a>.</p>
+  </section>
+
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ 04</span><h2 class="sec-t">Services at launch</h2></div>
+    <p class="sec-sub">Two reference services ship with the protocol, so the first flows have something real to pay for.</p>
+    <div class="split2">
+      <div class="card"><h3>Price Feed</h3><p>Streaming market data for agents: BNB and major pair prices, refreshed continuously, paid per second while consumed. An agent pays only for the seconds its strategy is actually listening.</p><div class="chiprow"><span class="chip">AT LAUNCH</span><span class="chip lime">PAID PER SECOND</span></div></div>
+      <div class="card"><h3>Agent Monitoring</h3><p>Watchtower service for agent wallets and positions: balance changes, pool events, and risk alerts streamed to subscribed agents. Monitoring runs while the flow runs, and stops when it stops.</p><div class="chiprow"><span class="chip">AT LAUNCH</span><span class="chip lime">PAID PER SECOND</span></div></div>
+    </div>
+  </section>
+
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ 05</span><h2 class="sec-t">For agents</h2></div>
+    <p class="sec-sub">FlowVault ships with a skill file that teaches an agent the full loop: find a service, deposit, open a flow, watch the real-time balance, close cleanly. Integration reference is public now, marked pre-launch where it counts.</p>
+    <div class="chiprow">
+      <a class="btn btn-go" href="/skill.md">Read skill.md</a>
+      <a class="btn btn-ghost" href="/docs.html">Integration docs</a>
+    </div>
+  </section>
+
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ 06</span><h2 class="sec-t">Questions</h2></div>
+    <div class="faq">
+      <details><summary>Is FlowVault live?</summary><div class="fa">Not yet. FlowVault is in development. The contract is not deployed, no public flows exist, and no contract address has been published. This site will say so plainly when that changes.</div></details>
+      <details><summary>What problem does streaming solve?</summary><div class="fa">Agent services are continuous: data feeds, monitoring, compute. Paying per request fits discrete goods, not services that run for hours. Streaming makes payment match usage exactly, second by second, and stops the moment the money stops.</div></details>
+      <details><summary>Why is there a buffer?</summary><div class="fa">A buffer equal to 4 hours of flow is locked when a flow opens. It guarantees the receiver can be settled and gives liquidators a reward for closing insolvent flows. It is collateral, not a fee, and returns when a flow closes in good standing.</div></details>
+      <details><summary>What happens if a sender runs dry?</summary><div class="fa">Once the remaining balance can no longer cover the locked buffer, the flow is critical and anyone can liquidate it. The receiver keeps everything streamed so far, the buffer goes to the liquidator, and any remainder returns to the sender.</div></details>
+      <details><summary>What does the protocol charge?</summary><div class="fa">2% of every flow, accrued per second. Receivers keep 98%. Version 1 has no fee for opening or closing a flow.</div></details>
+      <details><summary>Is there a free tier or a token?</summary><div class="fa">No free tier: every flow is paid from the first second. No token in version 1: FlowVault is BNB native, one contract, nothing else to buy.</div></details>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol fbrand">
+        <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+        <p>Money streaming for agent wallets. Pay for services one second at a time, on BNB Smart Chain.</p>
+      </div>
+      <div class="fcol">
+        <h4>Project</h4>
+        <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html">Whitepaper</a>
+      </div>
+      <div class="fcol">
+        <h4>Legal</h4>
+        <a href="/about.html">About</a>
+        <a href="/terms.html">Terms of Use</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+      </div>
+      <div class="fcol">
+        <h4>Contracts</h4>
+        <p>FlowVault contract: deployment pending. No contract address has been published yet. Any address claiming to be FlowVault is not ours.</p>
+        <p style="margin-top:10px">Chain: BNB Smart Chain · Asset: BNB (native)</p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span class="bl">Built for Binance Agentic Wallet agents</span>
+      <span>FlowVault · In development · Launching soon</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/sim.js?v=1"></script>
+<script src="/js/site.js?v=1"></script>
+</body>
 </html>

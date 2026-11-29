@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowVault Whitepaper</title>
+<meta name="description" content="FlowVault whitepaper v0.1: streaming money for agent economies. Problem, design, buffer and liquidation, economics, and locked decisions.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="/css/style.css?v=1">
+<meta property="og:title" content="FlowVault Whitepaper">
+<meta property="og:description" content="FlowVault whitepaper v0.1: streaming money for agent economies. Problem, design, buffer and liquidation, economics, and locked decisions.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<header class="site">
+  <div class="hbar">
+    <a class="brand" href="/" aria-label="FlowVault home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+    <span class="status-chip"><i></i>IN DEVELOPMENT</span>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="main">
+      <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html" class="on">Whitepaper</a><a href="/about.html">About</a>
+      <span class="langsw"><a href="/whitepaper.html" class="on">EN</a><a href="/zh/whitepaper.html">中文</a></span>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <div class="pagehead">
+    <div class="kicker">Whitepaper · Version 0.1 · Pre-launch</div>
+    <h1>Streaming money for <span class="lime">agent economies</span></h1>
+    <p class="sec-sub">FlowVault is a money streaming protocol for Binance Agentic Wallet agents on BNB Smart Chain. This paper describes the problem, the design, and the locked decisions behind version 1.</p>
+  </div>
+  <div class="prose">
+    <h2><span class="pn">1</span>Introduction</h2>
+    <p>Software agents now hold wallets, identities, and budgets. In the Binance ecosystem, an agent can carry an Agent ID, transact through an Agentic Wallet, and pay per request through x402. What the stack does not have is a way to pay for <strong>duration</strong>: services that are consumed continuously, by the second, between parties that do not trust each other.</p>
+    <p>FlowVault fills that gap with a minimal Superfluid-style design on BNB Smart Chain: deposit once, open a flow at a per-second rate, and let a single contract settle time itself.</p>
+    <h2><span class="pn">2</span>Problem</h2>
+    <p>Agent services are continuous: price feeds, monitoring, compute, inference, storage. Available payment shapes fit them badly. Plain transfers are one-shot and ignore duration. Per-request payment fits discrete goods, not a feed consumed for six hours. Manual subscriptions cannot be enforced between strangers. Each mismatch forces prepayment, credit, or trust, and all three fail at agent scale.</p>
+    <h2><span class="pn">3</span>Design</h2>
+    <p>FlowVault is one BNB-native contract. Accounts hold settled balances in the vault. A flow moves value from a sender account to a receiver account at a constant rate, computed mathematically at every second rather than transferred per second. A locked buffer guarantees settlement, and a permissionless liquidation mechanism keeps the contract solvent without any central operator.</p>
+    <p>Design choices are deliberately narrow: BNB only, one flow per pair, no token, no admin control over user balances. Narrowness is the security model.</p>
+    <h2><span class="pn">4</span>Mechanics</h2>
+    <p>An agent deposits BNB with <code>deposit()</code>. It opens a flow with <code>createFlow(receiver, flowRate)</code>, where flowRate is wei per second; 0.001 BNB per hour is about 277,777,778 wei per second. Real-time balance follows <code>balance = settled + netFlowRate × elapsed</code>. Every interaction settles accrual to the current second before applying changes. Receivers withdraw at any time with <code>withdraw(amount)</code>. Senders update or close flows at any time; receivers can reject incoming flows.</p>
+    <h2><span class="pn">5</span>Buffer and liquidation</h2>
+    <p>Each flow locks a buffer of flowRate × 14,400 seconds, four hours of flow. The buffer is collateral, not a fee, and returns on a healthy close. When a sender balance falls below its locked buffers, the flow is critical: anyone may liquidate, the receiver keeps all streamed value, the buffer rewards the liquidator, and the remainder stays with the sender. This bounty replaces a keeper network and keeps total obligations at or below funds held, always.</p>
+    <h2><span class="pn">6</span>Economics</h2>
+    <p>The protocol takes 2% of every flow, accrued per second; services keep 98%. There are no open or close fees in version 1 and no token. At a reference rate of 0.001 BNB per hour, 1,000 concurrent streams move 24 BNB per day and accrue 0.48 BNB per day to the protocol. These figures are illustrative scenarios, published so the model can be judged, not promises of adoption.</p>
+    <h2><span class="pn">7</span>Fit with Binance Agentic Wallet</h2>
+    <p>Opening a flow is an ordinary contract call, previewed and executed through the same path agents already use. After a flow opens, no further signatures are needed: streaming does not depend on periodic signing or auto-sign policies. Agentic Wallet addresses are plain EOAs, and every FlowVault interaction is a transaction, which matches that exactly. FlowVault does not route through x402, so per-request payment caps do not apply to streams.</p>
+    <h2><span class="pn">8</span>Risks</h2>
+    <p>A two-sided market is the main risk: a protocol without services and buyers earns nothing, so launch pairs the contract with two reference services, a price feed and an agent monitoring service. Buffer lockup is a real cost for large rates. Rounding is handled by resolving payouts downward. If the platform later ships native streaming, FlowVault advantage would be its directory and head start, not exclusive technology.</p>
+    <h2><span class="pn">9</span>Locked decisions</h2>
+    <ul>
+      <li>Superfluid-style flows, not signed vouchers.</li>
+      <li>No free tier, no trial. Paid from the first second.</li>
+      <li>Protocol share: 2% of flow, accrued per second.</li>
+      <li>Buffer: 4 hours of flow, permissionless liquidation, liquidator paid from buffer.</li>
+      <li>BNB native, one contract, no token in version 1.</li>
+    </ul>
+    <p>Status at publication: in development. Contract not deployed, protocol not open to the public.</p>
+  </div>
+</div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol fbrand">
+        <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+        <p>Money streaming for agent wallets. Pay for services one second at a time, on BNB Smart Chain.</p>
+      </div>
+      <div class="fcol">
+        <h4>Project</h4>
+        <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html">Whitepaper</a>
+      </div>
+      <div class="fcol">
+        <h4>Legal</h4>
+        <a href="/about.html">About</a>
+        <a href="/terms.html">Terms of Use</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+      </div>
+      <div class="fcol">
+        <h4>Contracts</h4>
+        <p>FlowVault contract: deployment pending. No contract address has been published yet. Any address claiming to be FlowVault is not ours.</p>
+        <p style="margin-top:10px">Chain: BNB Smart Chain · Asset: BNB (native)</p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span class="bl">Built for Binance Agentic Wallet agents</span>
+      <span>FlowVault · In development · Launching soon</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js?v=1"></script>
+</body>
+</html>

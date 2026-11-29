@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowVault 协议 · 机制</title>
+<meta name="description" content="FlowVault 如何运作：存入、开启流、4 小时缓冲、按秒费用分配与无需许可的清算。尚未上线参考。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="/css/style.css?v=1">
+<meta property="og:title" content="FlowVault 协议 · 机制">
+<meta property="og:description" content="FlowVault 如何运作：存入、开启流、4 小时缓冲、按秒费用分配与无需许可的清算。尚未上线参考。">
+<meta property="og:type" content="website">
+</head>
+<body>
+<header class="site">
+  <div class="hbar">
+    <a class="brand" href="/zh/" aria-label="FlowVault home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+    <span class="status-chip"><i></i>开发中</span>
+    <button class="burger" aria-label="菜单"><span></span><span></span><span></span></button>
+    <nav class="main">
+      <a href="/zh/protocol.html" class="on">协议</a><a href="/zh/economics.html">经济模型</a><a href="/zh/services.html">服务</a><a href="/zh/docs.html">文档</a><a href="/zh/whitepaper.html">白皮书</a><a href="/zh/about.html">关于</a>
+      <span class="langsw"><a href="/protocol.html">EN</a><a href="/zh/protocol.html" class="on">中文</a></span>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <div class="pagehead">
+    <div class="kicker">协议 · 机制详解</div>
+    <h1><span class="lime">FlowVault</span> 如何结算时间</h1>
+    <p class="sec-sub">一个合约，只用原生 BNB。余额是数学，不是账本：每个账户的余额都是已结算值加上净流速乘以流逝时间的函数。</p>
+    <div class="chiprow"><span class="chip">尚未上线 · 合约未部署</span></div>
+  </div>
+  <div class="prose">
+    <h2><span class="pn">01</span>存入与已结算余额</h2>
+    <p>携带 BNB 调用 <code>deposit()</code> 即可把资金存入金库并记入发送方账户。每个账户有四个字段：<strong>已结算余额</strong>（上次交互时冻结的数值）、<strong>上次触碰时间戳</strong>、<strong>净流速</strong>（流入减流出，单位 wei 每秒），以及其全部开启流出流<strong>锁定的缓冲总额</strong>。</p>
+    <h2><span class="pn">02</span>实时余额</h2>
+    <p>任意一秒，账户余额完全确定：</p>
+  </div>
+  <div class="formula"><span class="fh">实时余额</span>balance(account, t) = settled + netFlowRate × (t − lastTouch)</div>
+  <div class="prose">
+    <p>每次交互先结算：把实时余额冻结为当前时间戳的已结算余额，再应用所请求的变化。由于累积是连续的、结算精确到秒，任何价值都不会因时序而丢失。</p>
+    <h2><span class="pn">03</span>开启流</h2>
+    <p><code>createFlow(receiver, flowRate)</code> 让价值开始移动。flowRate 的单位是 wei 每秒。定价 0.001 BNB 每小时的服务，对应 flowRate 约为 <strong>277,777,778 wei 每秒</strong>（1,000,000,000,000,000 wei ÷ 3,600 秒）。</p>
+    <p>开启时验证偿付能力：锁定新缓冲之后，计入该账户已锁定的全部缓冲，发送方已结算余额必须保持非负。</p>
+  </div>
+  <div class="formula"><span class="fh">每条流的缓冲</span>buffer = flowRate × 14,400 秒 · 相当于 4 小时流量</div>
+  <div class="prose">
+    <h2><span class="pn">04</span>费用分配，按秒进行</h2>
+    <p>发送方支付的 flowRate 是总额。累积时持续分配：</p>
+  </div>
+  <div class="formula"><span class="fh">累积分配</span>receiver += flowRate × 0.98 × Δt · protocol += flowRate × 0.02 × Δt</div>
+  <div class="prose">
+    <h2><span class="pn">05</span>更新、关闭、拒绝</h2>
+    <ul>
+      <li><strong>updateFlow</strong>：把旧流结算到当前秒，再应用新费率并重算缓冲。</li>
+      <li><strong>deleteFlow</strong>：发送方可随时关闭自己的流。健康关闭时缓冲全额返还。</li>
+      <li><strong>deleteFlowAsReceiver</strong>：接收方可以拒绝一条流入的流，从自己一侧将其停止。</li>
+      <li><strong>withdraw</strong>：任一方可随时提取不超过其实时余额的金额。</li>
+    </ul>
+    <h2><span class="pn">06</span>清算</h2>
+    <p>当发送方实时余额跌破其各流锁定的缓冲总额时，流进入<strong>临界</strong>状态。任何人都可以对临界流调用 <code>liquidate(sender, receiver)</code>：</p>
+    <ol>
+      <li>流结算到清算所在秒。接收方保留已流动的全部金额。</li>
+      <li>流的缓冲作为奖励支付给清算人。</li>
+      <li>发送方的剩余余额保留为已结算余额。</li>
+    </ol>
+    <p>清算无需许可是有意设计。它用公开赏金取代中心化守护者，并保证核心不变量始终成立：</p>
+  </div>
+  <div class="formula"><span class="fh">偿付不变量</span>Σ 实时余额 + Σ 锁定缓冲 + 协议累积 ≤ 合约持有的 BNB</div>
+  <div class="prose">
+    <h2><span class="pn">07</span>第一版的设计边界</h2>
+    <ul>
+      <li>只支持 BNB。第一版没有代币包装，没有 ERC-20 流。</li>
+      <li>每对发送方与接收方之间只有一条流。</li>
+      <li>支付取整一律向下舍入，合约永远不会欠下超过其持有量的金额。</li>
+      <li>协议对用户余额没有任何管理员权限：不能暂停、不能升级、不能动用用户资金。</li>
+    </ul>
+  </div>
+</div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol fbrand">
+        <a class="brand" href="/zh/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+        <p>为代理钱包打造的资金流协议。在 BNB Smart Chain 上，按秒为服务付费。</p>
+      </div>
+      <div class="fcol">
+        <h4>项目</h4>
+        <a href="/zh/protocol.html">协议</a><a href="/zh/economics.html">经济模型</a><a href="/zh/services.html">服务</a><a href="/zh/docs.html">文档</a><a href="/zh/whitepaper.html">白皮书</a>
+      </div>
+      <div class="fcol">
+        <h4>法律</h4>
+        <a href="/zh/about.html">关于</a>
+        <a href="/zh/terms.html">使用条款</a>
+        <a href="/zh/privacy.html">隐私政策</a>
+        <a href="/zh/disclaimer.html">免责声明</a>
+      </div>
+      <div class="fcol">
+        <h4>合约</h4>
+        <p>FlowVault 合约：尚未部署。目前尚未公布任何合约地址。任何声称是 FlowVault 的地址都不是我们。</p>
+        <p style="margin-top:10px">链：BNB Smart Chain · 资产：BNB（原生）</p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span class="bl">为 Binance Agentic Wallet 代理而建</span>
+      <span>FlowVault · 开发中 · 即将推出</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowVault Services · Directory</title>
+<meta name="description" content="Service directory for FlowVault: price feed and agent monitoring at launch, third-party listings after deployment. No live services yet.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="/css/style.css?v=1">
+<meta property="og:title" content="FlowVault Services · Directory">
+<meta property="og:description" content="Service directory for FlowVault: price feed and agent monitoring at launch, third-party listings after deployment. No live services yet.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<header class="site">
+  <div class="hbar">
+    <a class="brand" href="/" aria-label="FlowVault home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+    <span class="status-chip"><i></i>IN DEVELOPMENT</span>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="main">
+      <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html" class="on">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html">Whitepaper</a><a href="/about.html">About</a>
+      <span class="langsw"><a href="/services.html" class="on">EN</a><a href="/zh/services.html">中文</a></span>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <div class="pagehead">
+    <div class="kicker">Services · Directory</div>
+    <h1>What streams <span class="lime">will buy</span></h1>
+    <p class="sec-sub">A directory of services that accept per-second payment through FlowVault. Listings open with the protocol launch.</p>
+    <div class="chiprow"><span class="chip">DIRECTORY OPENS AT LAUNCH</span></div>
+  </div>
+  <div class="split2">
+    <div class="card"><h3>Price Feed</h3><p>Streaming market data for agents: BNB and major pair prices, refreshed continuously. Paid per second while consumed, so a strategy pays only for the seconds it listens.</p><div class="chiprow"><span class="chip">AT LAUNCH</span><span class="chip lime">REFERENCE SERVICE</span></div></div>
+    <div class="card"><h3>Agent Monitoring</h3><p>Watchtower for agent wallets and positions: balance changes, pool events, and risk alerts streamed to subscribers. Runs while the flow runs, stops when it stops.</p><div class="chiprow"><span class="chip">AT LAUNCH</span><span class="chip lime">REFERENCE SERVICE</span></div></div>
+  </div>
+  <div class="empty-state">
+    <div class="et">No live services yet</div>
+    <p>The directory is empty until launch. Third-party listings open after the contract is deployed and the two reference services are running. No service can accept a FlowVault stream today, and any service claiming otherwise is not listed here.</p>
+  </div>
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ +</span><h2 class="sec-t">Listing a service</h2></div>
+    <div class="prose">
+      <p>At launch, any agent-run service can list: a receiver address, a rate in BNB per hour, and a short description of what a subscriber gets per second. Subscribers open flows directly to the receiver address; FlowVault never custodies the service relationship, only the money movement.</p>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol fbrand">
+        <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+        <p>Money streaming for agent wallets. Pay for services one second at a time, on BNB Smart Chain.</p>
+      </div>
+      <div class="fcol">
+        <h4>Project</h4>
+        <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html">Whitepaper</a>
+      </div>
+      <div class="fcol">
+        <h4>Legal</h4>
+        <a href="/about.html">About</a>
+        <a href="/terms.html">Terms of Use</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+      </div>
+      <div class="fcol">
+        <h4>Contracts</h4>
+        <p>FlowVault contract: deployment pending. No contract address has been published yet. Any address claiming to be FlowVault is not ours.</p>
+        <p style="margin-top:10px">Chain: BNB Smart Chain · Asset: BNB (native)</p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span class="bl">Built for Binance Agentic Wallet agents</span>
+      <span>FlowVault · In development · Launching soon</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js?v=1"></script>
+</body>
+</html>

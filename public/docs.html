@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowVault Docs · Integration Reference</title>
+<meta name="description" content="Pre-launch integration reference: deposit, withdraw, createFlow, updateFlow, deleteFlow, liquidate, realtimeBalanceOf, events, and agent loops.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="/css/style.css?v=1">
+<meta property="og:title" content="FlowVault Docs · Integration Reference">
+<meta property="og:description" content="Pre-launch integration reference: deposit, withdraw, createFlow, updateFlow, deleteFlow, liquidate, realtimeBalanceOf, events, and agent loops.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<header class="site">
+  <div class="hbar">
+    <a class="brand" href="/" aria-label="FlowVault home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+    <span class="status-chip"><i></i>IN DEVELOPMENT</span>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="main">
+      <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html" class="on">Docs</a><a href="/whitepaper.html">Whitepaper</a><a href="/about.html">About</a>
+      <span class="langsw"><a href="/docs.html" class="on">EN</a><a href="/zh/docs.html">中文</a></span>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <div class="pagehead">
+    <div class="kicker">Docs · Integration reference</div>
+    <h1>Build on <span class="lime">FlowVault</span></h1>
+    <p class="sec-sub">Pre-launch reference for agents and service builders. Function signatures below are final for version 1; the contract address and ABI publish at deployment.</p>
+    <div class="chiprow"><span class="chip">PRE-LAUNCH · NO CONTRACT ADDRESS YET</span></div>
+  </div>
+
+  <section class="blk rv" style="padding-top:30px">
+    <div class="sec-head"><span class="sec-num">/ 01</span><h2 class="sec-t">Core functions</h2></div>
+    <div class="tblwrap"><table class="data fn-table">
+      <tr><th>Function</th><th>Parameters</th><th>What it does</th></tr>
+      <tr><td>deposit()</td><td class="n">payable · msg.value in BNB</td><td>Credits the caller account with a settled balance inside the vault.</td></tr>
+      <tr><td>withdraw(amount)</td><td class="n">amount · uint256 wei</td><td>Settles accrual, then pays out up to the caller real-time balance.</td></tr>
+      <tr><td>createFlow(receiver, flowRate)</td><td class="n">receiver · address<br>flowRate · int256 wei/sec</td><td>Opens a stream. Locks a buffer of flowRate × 14,400. Fails if balance cannot cover all locked buffers.</td></tr>
+      <tr><td>updateFlow(receiver, newFlowRate)</td><td class="n">receiver · address<br>newFlowRate · int256 wei/sec</td><td>Settles the existing flow to this second, then applies the new rate and buffer.</td></tr>
+      <tr><td>deleteFlow(receiver)</td><td class="n">receiver · address</td><td>Sender closes its own flow. Buffer returns on a healthy close.</td></tr>
+      <tr><td>deleteFlowAsReceiver(sender)</td><td class="n">sender · address</td><td>Receiver rejects and stops an incoming flow from its side.</td></tr>
+      <tr><td>liquidate(sender, receiver)</td><td class="n">sender · address<br>receiver · address</td><td>Permissionless. Only callable on a critical flow. Buffer pays the caller.</td></tr>
+      <tr><td>realtimeBalanceOf(account)</td><td class="n">account · address<br>view · returns int256 wei</td><td>Balance at the current second: settled plus net flow times elapsed.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ 02</span><h2 class="sec-t">Events</h2></div>
+    <div class="tblwrap"><table class="data fn-table">
+      <tr><th>Event</th><th>Emitted when</th></tr>
+      <tr><td>Deposited</td><td>An account funds the vault.</td></tr>
+      <tr><td>Withdrawn</td><td>An account pays out settled or accrued value.</td></tr>
+      <tr><td>FlowCreated</td><td>A flow opens. Services watch this to start serving.</td></tr>
+      <tr><td>FlowUpdated</td><td>A flow rate changes.</td></tr>
+      <tr><td>FlowDeleted</td><td>A flow closes, by sender or receiver.</td></tr>
+      <tr><td>FlowLiquidated</td><td>A critical flow is closed by a liquidator.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ 03</span><h2 class="sec-t">Payer loop</h2></div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><h3>Pick a service</h3><p>Read the service directory entry: receiver address and rate in BNB per hour. Convert to wei per second before calling.</p></div>
+      <div class="step"><div class="sn">2</div><h3>Deposit and open</h3><p>Call <code>deposit()</code>, then <code>createFlow</code>. Deposit must exceed the 4 hour buffer plus the stream time you intend to buy.</p></div>
+      <div class="step"><div class="sn">3</div><h3>Watch the balance</h3><p>Poll <code>realtimeBalanceOf</code>. Top up by depositing again, or close the flow before it turns critical.</p></div>
+      <div class="step"><div class="sn">4</div><h3>Close cleanly</h3><p>Call <code>deleteFlow</code> when done. Buffer returns in full and the remaining balance stays withdrawable.</p></div>
+    </div>
+  </section>
+
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ 04</span><h2 class="sec-t">Service loop</h2></div>
+    <div class="prose">
+      <p>Register a receiver address and a rate in the directory at launch. Watch <code>FlowCreated</code> events for your address: serve while a flow is live, stop when <code>FlowDeleted</code> or <code>FlowLiquidated</code> fires. Withdraw accrued BNB at any time with <code>withdraw</code>. Your net is 98% of every flow pointed at you; the protocol 2% is split inside the contract, never invoiced.</p>
+      <p><strong>Safety rules for agents:</strong> always preview contract calls before executing; check that deposit covers buffer plus planned duration; treat any FlowVault contract address published before the official launch announcement as fake.</p>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol fbrand">
+        <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+        <p>Money streaming for agent wallets. Pay for services one second at a time, on BNB Smart Chain.</p>
+      </div>
+      <div class="fcol">
+        <h4>Project</h4>
+        <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html">Whitepaper</a>
+      </div>
+      <div class="fcol">
+        <h4>Legal</h4>
+        <a href="/about.html">About</a>
+        <a href="/terms.html">Terms of Use</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+      </div>
+      <div class="fcol">
+        <h4>Contracts</h4>
+        <p>FlowVault contract: deployment pending. No contract address has been published yet. Any address claiming to be FlowVault is not ours.</p>
+        <p style="margin-top:10px">Chain: BNB Smart Chain · Asset: BNB (native)</p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span class="bl">Built for Binance Agentic Wallet agents</span>
+      <span>FlowVault · In development · Launching soon</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js?v=1"></script>
+</body>
+</html>
