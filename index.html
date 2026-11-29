@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Agent City · 2,222 Agents on Robinhood Chain</title>
 <meta name="description" content="Agent City is a collection of 2,222 automaton citizens on Robinhood Chain. Registration opens before mint: registered wallets mint GTD free, public mint is $1.50.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/favicon-64.png">
-<link rel="stylesheet" href="/css/style.css?v=3">
+<link rel="stylesheet" href="/css/style.css?v=4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agent City">
 <meta property="og:title" content="Agent City · 2,222 Agents on Robinhood Chain">
@@ -30,10 +30,13 @@
 
 <section class="hall" style="margin-top:8px">
   <div class="hall-in">
-    <div class="hall-media" data-plx><img src="/img/sovereign.webp" alt="Sovereign class Agent, obsidian and gold automaton with lime core"></div>
+    <div class="hall-media" data-plx><img width="1120" height="2240" src="/img/sovereign.webp" alt="Sovereign class Agent, obsidian and gold automaton with lime core"></div>
     <div class="hall-shade"></div>
     <div class="hall-shade2"></div>
     <div class="hall-sweep"></div>
+    <div class="hall-sheen"></div>
+    <div class="hall-grain"></div>
+    <canvas class="hall-dust" aria-hidden="true"></canvas>
     <div class="hall-content">
       <div class="kick">ROBINHOOD CHAIN · EST. MMXXVI</div>
       <h1>City has<br><em>citizens.</em></h1>
@@ -54,9 +57,10 @@
   <div class="cap"><span>AGENT Nº 0001 · SOVEREIGN</span><b>SPECIMEN PLATE I · GRAND HALL</b></div>
 </section>
 
+<div class="gate" aria-hidden="true"><span class="gl"></span><span class="gm"><i></i>§ I</span><span class="gl r"></span></div>
 <section>
   <div class="thead"><h2>Three classes of citizen</h2><span class="tn">FIG. II · ASCENDING RANK</span></div>
-  <img class="plateimg" data-lb src="/img/classes.webp" alt="Citizen, Officer and Sovereign class Agents in ascending rank">
+  <img class="plateimg" data-lb width="1920" height="1280" src="/img/classes.webp" alt="Citizen, Officer and Sovereign class Agents in ascending rank">
   <div class="cap" style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--mut);margin-top:11px"><span>FIG. II · ASCENDING RANK</span><b style="color:var(--gold);font-weight:400">CITIZEN · OFFICER · SOVEREIGN</b></div>
   <div class="cells">
     <div class="cell"><div class="tt">Citizen</div><div class="td">Sleek black chrome, lime eyes, unadorned. Working soul of Agent City.</div><div class="tr">FOUNDATION CLASS</div></div>
@@ -66,16 +70,24 @@
   <p style="margin-top:18px"><a class="btn ghost" href="/collection.html">Enter collection</a></p>
 </section>
 
+<div class="gate" aria-hidden="true"><span class="gl"></span><span class="gm"><i></i>§ II</span><span class="gl r"></span></div>
 <section>
   <div class="thead"><h2>Faces of Register</h2><span class="tn">PLATES III · VI</span></div>
   <div class="gallery">
-    <div class="gitem" data-lb><img src="/img/agent-1.webp" alt="Officer class Agent in an embroidered coat"><div class="cap"><span>AGENT Nº 0417</span><b>OFFICER</b></div></div>
-    <div class="gitem" data-lb><img src="/img/agent-2.webp" alt="Officer class Agent with gold tower fins, arms crossed"><div class="cap"><span>AGENT Nº 1102</span><b>OFFICER</b></div></div>
-    <div class="gitem" data-lb><img src="/img/agent-3.webp" alt="Citizen class Agent in a dark suit, hand raised"><div class="cap"><span>AGENT Nº 1688</span><b>CITIZEN</b></div></div>
-    <div class="gitem" data-lb><img src="/img/agent-4.webp" alt="Sovereign class Agent seated, wearing a skyline crown"><div class="cap"><span>AGENT Nº 0007</span><b>SOVEREIGN</b></div></div>
+    <div class="gitem" data-lb><img width="1120" height="2240" src="/img/agent-1.webp" alt="Officer class Agent in an embroidered coat"><div class="cap"><span>AGENT Nº 0417</span><b>OFFICER</b></div></div>
+    <div class="gitem" data-lb><img width="1120" height="2240" src="/img/agent-2.webp" alt="Officer class Agent with gold tower fins, arms crossed"><div class="cap"><span>AGENT Nº 1102</span><b>OFFICER</b></div></div>
+    <div class="gitem" data-lb><img width="1600" height="1600" src="/img/agent-3.webp" alt="Citizen class Agent in a dark suit, hand raised"><div class="cap"><span>AGENT Nº 1688</span><b>CITIZEN</b></div></div>
+    <div class="gitem" data-lb><img width="1600" height="1600" src="/img/agent-4.webp" alt="Sovereign class Agent seated, wearing a skyline crown"><div class="cap"><span>AGENT Nº 0007</span><b>SOVEREIGN</b></div></div>
   </div>
 </section>
 
+<div class="gate" aria-hidden="true"><span class="gl"></span><span class="gm"><i></i>§ III</span><span class="gl r"></span></div>
+<section class="parade-sec">
+  <div class="thead"><h2>Parade of Citizens</h2><span class="tn">FILMSTRIP · SIX PLATES</span></div>
+  <div class="parade" id="parade"><div class="parade-track"><div class="pitem" data-lb><img width="1120" height="2240" src="/img/sovereign.webp" alt="Sovereign Agent Nº 0001 standing over a miniature city"><div class="cap"><span>AGENT Nº 0001</span><b>SOVEREIGN</b></div></div><div class="pitem" data-lb><img width="1920" height="1280" src="/img/classes.webp" alt="Citizen, Officer and Sovereign class Agents in ascending rank"><div class="cap"><span>FIG. II</span><b>THREE CLASSES</b></div></div><div class="pitem" data-lb><img width="1600" height="1600" src="/img/agent-4.webp" alt="Sovereign Agent Nº 0007 seated, wearing a skyline crown"><div class="cap"><span>AGENT Nº 0007</span><b>SOVEREIGN</b></div></div><div class="pitem" data-lb><img width="1120" height="2240" src="/img/agent-1.webp" alt="Officer Agent Nº 0417 in an embroidered coat"><div class="cap"><span>AGENT Nº 0417</span><b>OFFICER</b></div></div><div class="pitem" data-lb><img width="1120" height="2240" src="/img/agent-2.webp" alt="Officer Agent Nº 1102 with gold tower fins, arms crossed"><div class="cap"><span>AGENT Nº 1102</span><b>OFFICER</b></div></div><div class="pitem" data-lb><img width="1600" height="1600" src="/img/agent-3.webp" alt="Citizen Agent Nº 1688 in a dark suit, hand raised"><div class="cap"><span>AGENT Nº 1688</span><b>CITIZEN</b></div></div><div class="pitem" data-lb aria-hidden="true"><img width="1120" height="2240" src="/img/sovereign.webp" alt="Sovereign Agent Nº 0001 standing over a miniature city"><div class="cap"><span>AGENT Nº 0001</span><b>SOVEREIGN</b></div></div><div class="pitem" data-lb aria-hidden="true"><img width="1920" height="1280" src="/img/classes.webp" alt="Citizen, Officer and Sovereign class Agents in ascending rank"><div class="cap"><span>FIG. II</span><b>THREE CLASSES</b></div></div><div class="pitem" data-lb aria-hidden="true"><img width="1600" height="1600" src="/img/agent-4.webp" alt="Sovereign Agent Nº 0007 seated, wearing a skyline crown"><div class="cap"><span>AGENT Nº 0007</span><b>SOVEREIGN</b></div></div><div class="pitem" data-lb aria-hidden="true"><img width="1120" height="2240" src="/img/agent-1.webp" alt="Officer Agent Nº 0417 in an embroidered coat"><div class="cap"><span>AGENT Nº 0417</span><b>OFFICER</b></div></div><div class="pitem" data-lb aria-hidden="true"><img width="1120" height="2240" src="/img/agent-2.webp" alt="Officer Agent Nº 1102 with gold tower fins, arms crossed"><div class="cap"><span>AGENT Nº 1102</span><b>OFFICER</b></div></div><div class="pitem" data-lb aria-hidden="true"><img width="1600" height="1600" src="/img/agent-3.webp" alt="Citizen Agent Nº 1688 in a dark suit, hand raised"><div class="cap"><span>AGENT Nº 1688</span><b>CITIZEN</b></div></div></div></div>
+  <p class="body" style="margin-top:16px">Six specimen plates in procession, drawn from one art system. Tap any plate for a full view.</p>
+</section>
+<div class="gate" aria-hidden="true"><span class="gl"></span><span class="gm"><i></i>§ IV</span><span class="gl r"></span></div>
 <section>
   <div class="thead"><h2>Hall of Citizens</h2><span class="tn">SEAT WALL · 2,222 PLATES</span></div>
   <p class="body">Every seat in Register is a numbered plate on a city wall. Gold marks a seat already claimed on-chain. Dark plates await a name.</p>
@@ -86,6 +98,7 @@
   <p class="body" style="margin-top:16px">Seats claimed so far: <b class="gold" data-seats-claimed>0</b> of 2,222. <a href="/register.html">Visit Register desk</a></p>
 </section>
 
+<div class="gate" aria-hidden="true"><span class="gl"></span><span class="gm"><i></i>§ V</span><span class="gl r"></span></div>
 <section class="reg" style="margin-left:0;margin-right:0">
   <div class="kick" style="margin-bottom:12px">REGISTER</div>
   <h2>Seats are written on-chain</h2>
@@ -96,9 +109,10 @@
     <div class="step"><div class="sn">STEP 03</div><div class="st">Register on-chain</div><div class="sd">Confirm a seat in Register contract, verifiable by anyone.</div></div>
     <span class="btn disabled">REGISTRATION OPENS SOON</span>
   </div>
-  <p style="margin-top:20px;font-size:14px"><a href="/register.html">How registration works</a></p>
+  <p class="more" style="margin-top:20px;font-size:14px"><a href="/register.html">How registration works</a></p>
 </section>
 
+<div class="gate" aria-hidden="true"><span class="gl"></span><span class="gm"><i></i>§ VI</span><span class="gl r"></span></div>
 <section>
   <div class="thead"><h2>Road to mint</h2><span class="tn">FOUR PHASES</span></div>
   <div class="phases">
@@ -107,9 +121,10 @@
     <div class="phase"><div class="pn">III</div><div><div class="pt">Public Mint</div><div class="pd">Remaining Agents open to everyone at $1.50 each, until supply runs out.</div><div class="ps">AFTER GTD</div></div></div>
     <div class="phase"><div class="pn">IV</div><div><div class="pt">Reveal</div><div class="pd">Classes, ranks and faces are unveiled in full, and Register becomes a permanent city roll.</div><div class="ps">AFTER MINT</div></div></div>
   </div>
-  <p style="margin-top:18px"><a href="/roadmap.html">Full roadmap</a></p>
+  <p class="more"><a href="/roadmap.html">Full roadmap</a></p>
 </section>
 
+<div class="gate" aria-hidden="true"><span class="gl"></span><span class="gm"><i></i>§ VII</span><span class="gl r"></span></div>
 <section>
   <div class="thead"><h2>Asked often</h2><span class="tn">FROM FAQ</span></div>
   <div class="qa">
@@ -117,7 +132,7 @@
     <div class="q"><div class="qt">What does a registered wallet get?</div><div class="at">A GTD seat: one free mint, one Agent per wallet, before public sale at $1.50.</div></div>
     <div class="q"><div class="qt">Which chain?</div><div class="at">Robinhood Chain, chain ID 4663. Registration and mint both live there.</div></div>
   </div>
-  <p style="margin-top:18px"><a href="/faq.html">All questions</a></p>
+  <p class="more"><a href="/faq.html">All questions</a></p>
 </section>
 </main>
 <footer class="wrap">
@@ -126,7 +141,7 @@
   <div class="fcol">
     <div class="fbrand"><img src="/img/logo.svg" alt="" width="38" height="38"><span class="wm">AGENT <i>CITY</i></span></div>
     <p>2,222 automaton citizens on Robinhood Chain. Registration opens before mint.</p>
-    <p><a href="https://x.com/agentcityuk" target="_blank" rel="noopener" style="display:inline">X · @agentcityuk</a></p>
+    <p><a href="https://x.com/agentcityuk" target="_blank" rel="noopener">X · @agentcityuk</a></p>
   </div>
   <div class="fcol">
     <div class="fh">PROJECT</div>
@@ -155,7 +170,7 @@
 <div class="fbot"><span>AGENT CITY · ROBINHOOD CHAIN</span><span>EST. MMXXVI</span></div>
 </footer>
 <script src="/js/config.js?v=2"></script>
-<script src="/js/board.js?v=2"></script>
-<script src="/js/site.js?v=3"></script>
+<script src="/js/board.js?v=4"></script>
+<script src="/js/site.js?v=4"></script>
 </body>
 </html>

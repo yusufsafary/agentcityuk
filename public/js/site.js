@@ -16,6 +16,8 @@
   var timg = document.createElement("img");
   timg.src = "/img/logo.svg";
   timg.alt = "";
+  timg.width = 29;
+  timg.height = 29;
   totop.appendChild(timg);
   document.body.appendChild(totop);
   var onScrollTop = function () {
@@ -38,7 +40,7 @@
   });
 
   // ---- Reveal + rule draw-in -------------------------------------------
-  var revealSel = ".thead, .phase, .tl-phase, .cell, .gitem, .q, .note, .ledger, .plateimg, .wallbox, .desk, .reg, .hall, .prose h2, .prose p, .prose ul, .wp-cover, .toc, .mnote, .pull, .doc, .signoff, .lost-in";
+  var revealSel = ".thead, .phase, .tl-phase, .cell, .gitem, .q, .note, .ledger, .plateimg, .wallbox, .desk, .reg, .hall, .prose h2, .prose p, .prose ul, .wp-cover, .toc, .mnote, .pull, .doc, .signoff, .lost-in, .gate, .parade";
   var targets = document.querySelectorAll(revealSel);
   var rules = document.querySelectorAll(".rule");
   if (reduced || !("IntersectionObserver" in window)) {
@@ -130,4 +132,106 @@
       openLb(img.getAttribute("src"), capEl ? capTextOf(capEl) : img.getAttribute("alt"));
     });
   });
+
+  // ---- Parade of Citizens: pause offscreen and while touched -------------
+  var parade = document.getElementById("parade");
+  if (parade && !reduced && "IntersectionObserver" in window) {
+    var pio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        parade.classList.toggle("off", !en.isIntersecting);
+      });
+    }, { threshold: 0.02 });
+    pio.observe(parade);
+    var holdTimer = null;
+    parade.addEventListener("pointerdown", function () {
+      parade.classList.add("hold");
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    });
+    var releaseHold = function () {
+      if (holdTimer) clearTimeout(holdTimer);
+      holdTimer = setTimeout(function () { parade.classList.remove("hold"); }, 2400);
+    };
+    parade.addEventListener("pointerup", releaseHold);
+    parade.addEventListener("pointercancel", releaseHold);
+  }
+
+  // ---- Ken Burns: run only while a chapter plate is on screen ------------
+  var bleeds = document.querySelectorAll(".bleed");
+  if (bleeds.length && !reduced && "IntersectionObserver" in window) {
+    bleeds.forEach(function (f) { f.classList.add("kb-pause"); });
+    var bio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        en.target.classList.toggle("kb-pause", !en.isIntersecting);
+      });
+    }, { threshold: 0.02 });
+    bleeds.forEach(function (f) { bio.observe(f); });
+  }
+
+  // ---- Grand Hall gold dust ------------------------------------------------
+  var dust = document.querySelector(".hall-dust");
+  var hallIn = dust ? dust.closest(".hall-in") : null;
+  if (dust && hallIn && !reduced) {
+    var ctx2 = dust.getContext("2d");
+    if (ctx2) {
+      var W = 0, H = 0, parts = [], running = false, rafId = null, visible = false;
+      function sizeDust() {
+        var r = hallIn.getBoundingClientRect();
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        W = Math.max(1, Math.round(r.width));
+        H = Math.max(1, Math.round(r.height));
+        dust.width = Math.round(W * dpr);
+        dust.height = Math.round(H * dpr);
+        ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function seedDust() {
+        parts = [];
+        var n = Math.round(Math.min(42, Math.max(18, W / 14)));
+        for (var i = 0; i < n; i++) {
+          parts.push({
+            x: Math.random() * W, y: Math.random() * H,
+            r: 0.6 + Math.random() * 1.3,
+            vy: 0.08 + Math.random() * 0.22,
+            ph: Math.random() * Math.PI * 2,
+            sw: 0.15 + Math.random() * 0.4,
+            a: 0.25 + Math.random() * 0.5
+          });
+        }
+      }
+      function tickDust() {
+        if (!running) { rafId = null; return; }
+        ctx2.clearRect(0, 0, W, H);
+        var t = Date.now() / 1000;
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          p.y -= p.vy;
+          if (p.y < -3) { p.y = H + 3; p.x = Math.random() * W; }
+          var x = p.x + Math.sin(t * 0.6 + p.ph) * 9 * p.sw;
+          var tw = 0.55 + 0.45 * Math.sin(t * 1.4 + p.ph * 2.1);
+          ctx2.beginPath();
+          ctx2.arc(x, p.y, p.r, 0, Math.PI * 2);
+          ctx2.fillStyle = "rgba(216,182,74," + (p.a * tw).toFixed(3) + ")";
+          ctx2.fill();
+        }
+        rafId = window.requestAnimationFrame(tickDust);
+      }
+      function syncDust() {
+        var should = visible && !document.hidden;
+        if (should && !running) { running = true; if (!rafId) rafId = window.requestAnimationFrame(tickDust); }
+        else if (!should) { running = false; }
+      }
+      sizeDust();
+      seedDust();
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { visible = en.isIntersecting; syncDust(); });
+        }, { threshold: 0.02 }).observe(hallIn);
+      } else { visible = true; syncDust(); }
+      document.addEventListener("visibilitychange", syncDust);
+      var rzTimer = null;
+      window.addEventListener("resize", function () {
+        if (rzTimer) clearTimeout(rzTimer);
+        rzTimer = setTimeout(function () { sizeDust(); seedDust(); }, 220);
+      }, { passive: true });
+    }
+  }
 })();

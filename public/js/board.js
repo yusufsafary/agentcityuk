@@ -72,9 +72,74 @@
     var html = "";
     for (var i = 1; i <= WALL_N; i++) {
       var filled = state.live && i <= state.total;
-      html += '<span class="plate' + (filled ? " filled" : "") + '" data-seat="' + i + '">Nº ' + pad4(i) + "</span>";
+      html += '<button type="button" class="plate' + (filled ? " filled" : "") + '" data-seat="' + i +
+        '" aria-label="Seat Nº ' + pad4(i) + (filled ? ", claimed" : ", awaiting name") + '">Nº ' + pad4(i) + "</button>";
     }
     wall.innerHTML = html;
+    initTip(wall);
+  }
+
+  // ---- Seat tooltip: one engraved card, follows plates, no layout shift ---
+  var tip = null, tipPlate = null;
+  function initTip(wall) {
+    var box = wall.closest(".wallbox") || wall.parentElement;
+    if (!box || tip) return;
+    tip = document.createElement("div");
+    tip.className = "sealtip";
+    tip.setAttribute("aria-hidden", "true");
+    box.appendChild(tip);
+    function place(plate) {
+      var br = box.getBoundingClientRect();
+      var pr = plate.getBoundingClientRect();
+      var cx = pr.left - br.left + pr.width / 2;
+      var half = tip.offsetWidth / 2;
+      cx = Math.max(half + 2, Math.min(br.width - half - 2, cx));
+      var top = pr.top - br.top - tip.offsetHeight - 8;
+      if (top < 0) top = pr.bottom - br.top + 8;
+      tip.style.left = cx + "px";
+      tip.style.top = top + "px";
+    }
+    function show(plate) {
+      var seat = parseInt(plate.getAttribute("data-seat"), 10);
+      if (!seat) return;
+      tipPlate = plate;
+      var filled = plate.classList.contains("filled");
+      tip.innerHTML = '<span class="tt1">SEAT Nº ' + pad4(seat) + "</span>" +
+        '<span class="tt2">STATUS · ' + (filled ? "CLAIMED ON-CHAIN" : "AWAITING NAME") + "</span>" +
+        '<span class="tt3">CLASS · REVEALED AT REVEAL</span>';
+      tip.classList.add("show");
+      place(plate);
+    }
+    function hide() { tipPlate = null; if (tip) tip.classList.remove("show"); }
+    wall.addEventListener("pointerover", function (e) {
+      var p = e.target.closest ? e.target.closest(".plate") : null;
+      if (p) show(p);
+    });
+    wall.addEventListener("click", function (e) {
+      var p = e.target.closest ? e.target.closest(".plate") : null;
+      if (p) show(p);
+    });
+    wall.addEventListener("focusin", function (e) {
+      var p = e.target.closest ? e.target.closest(".plate") : null;
+      if (p) show(p);
+    });
+    box.addEventListener("pointerleave", hide);
+    wall.addEventListener("focusout", function (e) {
+      if (!wall.contains(e.relatedTarget)) hide();
+    });
+    var scrollTick = false;
+    window.addEventListener("scroll", function () {
+      if (!tipPlate || scrollTick) return;
+      scrollTick = true;
+      window.requestAnimationFrame(function () {
+        scrollTick = false;
+        if (!tipPlate) return;
+        var pr = tipPlate.getBoundingClientRect();
+        if (pr.bottom < 0 || pr.top > window.innerHeight) hide();
+        else place(tipPlate);
+      });
+    }, { passive: true });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
   }
 
   function applyState() {
@@ -94,8 +159,10 @@
       var plates = wall.childNodes;
       for (var p = 0; p < plates.length; p++) {
         var seat = parseInt(plates[p].getAttribute("data-seat"), 10);
-        if (state.live && seat <= state.total) plates[p].classList.add("filled");
+        var isFilled = state.live && seat <= state.total;
+        if (isFilled) plates[p].classList.add("filled");
         else plates[p].classList.remove("filled");
+        plates[p].setAttribute("aria-label", "Seat Nº " + pad4(seat) + (isFilled ? ", claimed" : ", awaiting name"));
       }
     }
     var recentBox = document.querySelector("[data-recent]");
