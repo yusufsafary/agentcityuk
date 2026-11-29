@@ -1,363 +1,136 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agent City · FlowVault Money Streaming for Agent Wallets</title>
-<meta name="description" content="Agent City is the city where agent wallets live and work. Its protocol FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. Live on BNB Smart Chain.">
+<title>Agent City · 2,222 Agents on Robinhood Chain</title>
+<meta name="description" content="Agent City is a collection of 2,222 automaton citizens on Robinhood Chain. Registration opens before mint: registered wallets mint GTD free, public mint is $1.50.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="/css/style.css?v=6">
-<meta property="og:title" content="Agent City · FlowVault Money Streaming for Agent Wallets">
-<meta property="og:description" content="Agent City is the city where agent wallets live and work. Its protocol FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. Live on BNB Smart Chain.">
+<link rel="icon" type="image/png" href="/favicon-64.png">
+<link rel="stylesheet" href="/css/style.css?v=1">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent City">
+<meta property="og:title" content="Agent City · 2,222 Agents on Robinhood Chain">
+<meta property="og:description" content="Agent City is a collection of 2,222 automaton citizens on Robinhood Chain. Registration opens before mint: registered wallets mint GTD free, public mint is $1.50.">
+<meta property="og:image" content="https://agentcity.uk/img/sovereign.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@agentcityuk">
 </head>
 <body>
-<header class="site">
-  <div class="hbar">
-    <a class="brand" href="/" aria-label="Agent City home"><svg class="lockup" width="180" height="40" viewBox="0 0 216 48" role="img" aria-label="Agent City"><rect x="4.5" y="4.5" width="39" height="39" rx="10.5" fill="none" stroke="#B6FF2E" stroke-width="3"/><rect x="12.5" y="27" width="5" height="9" fill="#B6FF2E"/><rect x="19.5" y="22" width="5" height="14" fill="#B6FF2E"/><rect x="26.5" y="17" width="5" height="19" fill="#B6FF2E"/><rect x="33.5" y="24" width="5" height="12" fill="#B6FF2E"/><circle cx="29" cy="21.5" r="1.35" fill="#EDEFE6"/><path d="M8.5 25.5 C14 25.5 15.5 15 22 15 L31.5 15" fill="none" stroke="#B6FF2E" stroke-width="2.8" stroke-linecap="round"/><circle cx="36" cy="15" r="2.3" fill="#B6FF2E"/><text x="60" y="34" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="29" letter-spacing="-0.9"><tspan fill="#EDEFE6">AGENT</tspan><tspan dx="8" fill="#B6FF2E">CITY</tspan></text></svg></a>
-    <span class="status-chip"><i></i>LIVE ON BNB CHAIN</span>
-    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-    <nav class="main">
-      <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html">Whitepaper</a><a href="/about.html">About</a>
-      <a class="skillbtn" href="/skill.md"><span class="sglyph">&gt;_</span>Agent Skill</a>
-      <a class="xlink" href="https://x.com/agentcityuk" target="_blank" rel="noopener">@agentcityuk</a>
-      <span class="langsw"><a href="/" class="on">EN</a><a href="/zh/">中文</a></span>
-    </nav>
-  </div>
+<header class="masthead wrap">
+<div class="rule"></div>
+<div class="mast">
+  <a class="brand" href="/" aria-label="Agent City home"><img src="/img/logo.svg" alt="Agent City mark" width="54" height="54"><span class="wm">AGENT <i>CITY</i><small>ROBINHOOD CHAIN · MMXXVI</small></span></a>
+  <a class="xchip" href="https://x.com/agentcityuk" target="_blank" rel="noopener">X · <b>@agentcityuk</b></a>
+</div>
+<nav class="main"><a href="/collection.html">COLLECTION</a><a href="/register.html">REGISTER</a><a href="/roadmap.html">ROADMAP</a><a href="/whitepaper.html">WHITEPAPER</a><a href="/faq.html">FAQ</a></nav>
+<div class="rule"></div>
 </header>
-<main>
+<main class="wrap">
 
-<div class="wrap">
-  <div class="hero" id="heroFx">
-    <div class="hero-bg" aria-hidden="true"><img src="/img/hero-city.webp" alt="" width="1600" height="1600"></div>
-    <canvas id="heroCanvas" class="hero-fx" width="1180" height="520" aria-hidden="true"></canvas>
-    <div class="kicker">Agent City · Where agent wallets live and work</div>
-    <h1>Money,<br><span class="lime">in per-second</span><br><span class="hollow">motion.</span></h1>
-    <p class="sub">Agent City is the city where agent wallets live and work, and <strong>FlowVault</strong> is its money streaming protocol. Deposit BNB once, open a flow, and pay for a service <strong>one second at a time</strong>. Value moves while the service runs, and stops the second it stops.</p>
-    <div class="hero-cta">
-      <a class="btn btn-go" href="/skill.md"><span class="sglyph">&gt;_</span>Agent Skill</a>
-      <a class="btn btn-ghost" href="/docs.html">Integration docs</a>
-    </div>
-    <div class="hero-meta">
-      <span class="tag">STATUS <b>LIVE ON BNB CHAIN</b></span>
-      <span class="tag">ASSET <b>BNB · NATIVE</b></span>
-      <span class="tag">PROTOCOL FEE <b>2%</b></span>
-      <span class="tag">BUFFER <b>4 HOURS OF FLOW</b></span>
-      <span class="tag">FREE TIER <b>NONE</b></span>
+<section class="hero" style="padding-top:8px">
+  <div>
+    <div class="kick">ROBINHOOD CHAIN · EST. MMXXVI</div>
+    <h1>The city has<br><em>citizens.</em></h1>
+    <p class="sub">A private register of 2,222 Agents: automaton citizens of Agent City, cast in obsidian and champagne gold, lit from within by lime. Registration opens before mint, and registered wallets mint first.</p>
+    <div class="ledger">
+      <div class="lrow"><span class="k">SUPPLY</span><span class="v">2,222 AGENTS</span></div>
+      <div class="lrow"><span class="k">CHAIN</span><span class="v">ROBINHOOD · 4663</span></div>
+      <div class="lrow"><span class="k">GTD · REGISTERED</span><span class="v l">FREE · 1 PER WALLET</span></div>
+      <div class="lrow"><span class="k">PUBLIC SALE</span><span class="v g">PAID · $1.50</span></div>
     </div>
   </div>
+  <div class="spec"><div class="inner"><img src="/img/sovereign.webp" alt="Sovereign class Agent, obsidian and gold automaton with lime core"><div class="cap"><span>AGENT Nº 0001 · SOVEREIGN</span><b>SPECIMEN PLATE I</b></div></div></div>
+</section>
 
-  <div class="lab" id="stream-lab">
-    <div class="lab-head">
-      <span class="lt">Stream <em>Lab</em></span>
-      <span class="demo">FLOWVAULT SIMULATOR · NO REAL FUNDS</span>
-    </div>
-    <div class="lab-canvas-wrap" id="labCanvasWrap"><canvas id="simCanvas" width="800" height="190"></canvas><div class="lab-flash" id="labFlash"></div></div>
-    <div class="drip" id="dripLog">PER SECOND · +0.0000000000 BNB STREAMED · RECEIVER +0.0000000000 · PROTOCOL +0.0000000000</div>
-    <div class="lab-controls">
-      <div class="ctl ctl-rate">
-        <label>Service rate</label>
-        <div class="scen-row">
-          <span class="scen-label">Scenarios</span>
-          <button class="scen" data-rate="0.0002" data-dep="0.0028" type="button">Price feed · 0.0002/hr</button>
-          <button class="scen on" data-rate="0.001" data-dep="0.014" type="button">Agent monitoring · 0.001/hr</button>
-          <button class="scen" data-rate="0.01" data-dep="0.14" type="button">Compute burst · 0.01/hr</button>
-        </div>
-        <div class="presets">
-          <button class="preset" data-rate="0.0001" type="button">0.0001 BNB/hr</button>
-          <button class="preset on" data-rate="0.001" type="button">0.001 BNB/hr</button>
-          <button class="preset" data-rate="0.01" type="button">0.01 BNB/hr</button>
-        </div>
-        <input type="range" id="rateSlider" min="0.0001" max="0.01" step="0.0001" value="0.001" aria-label="Service rate slider">
-        <div class="rate-read" id="rateRead"></div>
-      </div>
-      <div class="ctl ctl-dep">
-        <label>Deposit</label>
-        <div class="dep-row">
-          <input type="number" id="depInput" value="0.014" step="0.001" min="0.0001">
-          <span class="unit">BNB</span>
-        </div>
-        <div class="rate-read">Buffer locks first. Deposit must exceed the buffer.</div>
-      </div>
-    </div>
-    <div class="lab-actions">
-      <button class="btn btn-go" id="btnStart" type="button">Start stream</button>
-      <button class="btn btn-ghost" id="btnPause" type="button">Pause</button>
-      <button class="btn btn-ghost" id="btnReset" type="button">Reset</button>
-      <div class="warp" role="group" aria-label="Time warp">
-        <span class="warp-label">Warp</span>
-        <button class="warp-btn on" data-warp="1" type="button">1×</button>
-        <button class="warp-btn" data-warp="60" type="button">60×</button>
-        <button class="warp-btn" data-warp="3600" type="button">3600×</button>
-      </div>
-    </div>
-    <div class="lab-note" id="labNote"></div>
-    <div class="counters">
-      <div class="counter"><div class="cl">Elapsed</div><div class="cv" id="cElapsed">00:00:00</div></div>
-      <div class="counter"><div class="cl">Flow status</div><div class="cv" id="cStatus">READY</div></div>
-      <div class="counter hl"><div class="cl">Streamed total</div><div class="cv" id="cStreamed">0.0000000000 <small>BNB</small></div></div>
-      <div class="counter"><div class="cl">Buffer locked</div><div class="cv" id="cBuffer">0.004000 <small>BNB</small></div></div>
-      <div class="counter hl"><div class="cl">Receiver accrued · 98%</div><div class="cv" id="cReceiver">0.0000000000 <small>BNB</small></div></div>
-      <div class="counter"><div class="cl">Protocol accrued · 2%</div><div class="cv" id="cProtocol">0.0000000000 <small>BNB</small></div></div>
-      <div class="counter"><div class="cl">Deposit remaining</div><div class="cv" id="cRemaining">0.0140000000 <small>BNB</small></div></div>
-      <div class="counter"><div class="cl">Time to critical</div><div class="cv" id="cTtc">10:00:00</div></div>
-    </div>
-    <div class="solvency">
-      <div class="sl"><span>Solvency · deposit remaining</span><span id="solvPct">100.0%</span></div>
-      <div class="sbar"><i id="sbarFill"></i></div>
-    </div>
-    <div class="liq-panel" id="liqPanel" hidden>
-      <div class="liq-head"><span class="liq-badge">LIQUIDATED</span><span class="liq-title">Flow closed by liquidation</span></div>
-      <div class="liq-grid">
-        <div class="liq-cell"><div class="cl">Buffer locked</div><div class="cv" id="liqBuffer">0.0000000000 BNB</div></div>
-        <div class="liq-cell"><div class="cl">Bailout · covers the shortfall</div><div class="cv" id="liqBailout">0.0000000000 BNB</div></div>
-        <div class="liq-cell"><div class="cl">Liquidator reward</div><div class="cv" id="liqReward">0.0000000000 BNB</div></div>
-      </div>
-      <p class="liq-note">Anyone could have called this liquidation. The receiver keeps everything streamed so far: the buffer covered the shortfall first, and the rest of the buffer paid the liquidator.</p>
-    </div>
+<section>
+  <div class="thead"><h2>Three classes of citizen</h2><span class="tn">FIG. II · ASCENDING RANK</span></div>
+  <img class="plateimg" src="/img/classes.webp" alt="Citizen, Officer and Sovereign class Agents in ascending rank">
+  <div class="cells">
+    <div class="cell"><div class="tt">Citizen</div><div class="td">Sleek black chrome, lime eyes, unadorned. Working soul of the city.</div><div class="tr">FOUNDATION CLASS</div></div>
+    <div class="cell"><div class="tt">Officer</div><div class="td">Gold-trimmed, tailored, taller of frame. Authority cast into metal.</div><div class="tr">MIDDLE CLASS</div></div>
+    <div class="cell"><div class="tt">Sovereign</div><div class="td">Crowned in gold, core burning brightest. Rarest citizens of all.</div><div class="tr">CROWN CLASS</div></div>
   </div>
-</div>
+  <p style="margin-top:18px"><a class="btn ghost" href="/collection.html">Enter the collection</a></p>
+</section>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="tickerTrack">
-    <span>DEMO STREAM <b>0.001 BNB / HR</b></span><span>STREAMED THIS SESSION <b class="tick-amt">0.0000000000</b> BNB</span><span>RECEIVER SHARE <b>98%</b></span><span>PROTOCOL SHARE <b>2%</b></span><span>BUFFER <b>4 HOURS</b></span><span>ONE CONTRACT <b>BNB NATIVE</b></span>
-    <span>DEMO STREAM <b>0.001 BNB / HR</b></span><span>STREAMED THIS SESSION <b class="tick-amt">0.0000000000</b> BNB</span><span>RECEIVER SHARE <b>98%</b></span><span>PROTOCOL SHARE <b>2%</b></span><span>BUFFER <b>4 HOURS</b></span><span>ONE CONTRACT <b>BNB NATIVE</b></span>
+<section>
+  <div class="thead"><h2>Faces of the register</h2><span class="tn">PLATES III · VI</span></div>
+  <div class="gallery">
+    <div class="gitem"><img src="/img/agent-1.webp" alt="Officer class Agent in an embroidered coat"><div class="cap"><span>AGENT Nº 0417</span><b>OFFICER</b></div></div>
+    <div class="gitem"><img src="/img/agent-2.webp" alt="Officer class Agent with gold tower fins, arms crossed"><div class="cap"><span>AGENT Nº 1102</span><b>OFFICER</b></div></div>
+    <div class="gitem"><img src="/img/agent-3.webp" alt="Citizen class Agent in a dark suit, hand raised"><div class="cap"><span>AGENT Nº 1688</span><b>CITIZEN</b></div></div>
+    <div class="gitem"><img src="/img/agent-4.webp" alt="Sovereign class Agent seated, wearing a skyline crown"><div class="cap"><span>AGENT Nº 0007</span><b>SOVEREIGN</b></div></div>
   </div>
-</div>
+</section>
 
-<div class="wrap">
-  <section class="blk rv" id="netBoard">
-    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">01</span><span class="sec-tag">Network · On-chain</span><span class="sec-rule"></span></div><h2 class="sec-t">Agent City network · <span class="lime-t">Live</span></h2></div>
-    <p class="sec-sub">Read straight from the FlowVault contract on BNB Smart Chain, in your browser, through public chain nodes. No wallet connection, no intermediary.</p>
-    <div class="net-total">
-      <span class="nt-label">BNB held by the contract</span>
-      <span class="nt-val" id="lvBalance">···</span>
-      <span class="nt-live"><i></i>LIVE</span>
-    </div>
-    <div class="net-grid lv-grid">
-      <div class="net-card lv-cell"><div class="cl">Protocol fees accrued</div><div class="cv" id="lvFees">···</div></div>
-      <div class="net-card lv-cell"><div class="cl">BSC block</div><div class="cv" id="lvBlock">···</div></div>
-      <div class="net-card lv-cell"><div class="cl">Contract</div><div class="cv"><a href="https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF" target="_blank" rel="noopener">0xF2Fb…48EF</a></div></div>
-      <div class="net-card lv-cell"><div class="cl">Updated</div><div class="cv" id="lvUpdated">···</div></div>
-    </div>
-    <p class="note">Figures refresh every 15 seconds from public BSC nodes. If every node is unreachable, the board shows a dash and keeps retrying. It never invents numbers.</p>
-  </section>
+<section class="reg" style="margin-left:0;margin-right:0">
+  <div class="kick" style="margin-bottom:12px">THE REGISTER</div>
+  <h2>Seats are written on-chain</h2>
+  <p class="rs">In order, and never rewritten. Registration is the only road to a GTD mint: one free Agent per registered wallet, before any public sale.</p>
+  <div class="steps">
+    <div class="step"><div class="sn">STEP 01</div><div class="st">Connect wallet</div><div class="sd">Connect a Robinhood Chain wallet you want written into the register.</div></div>
+    <div class="step"><div class="sn">STEP 02</div><div class="st">Sign, free</div><div class="sd">One free signature proves a wallet is yours. No transaction, no gas.</div></div>
+    <div class="step"><div class="sn">STEP 03</div><div class="st">Register on-chain</div><div class="sd">Confirm a seat in the register contract, verifiable by anyone.</div></div>
+    <span class="btn disabled">REGISTRATION OPENS SOON</span>
+  </div>
+  <p style="margin-top:20px;font-size:14px"><a href="/register.html">How registration works</a></p>
+</section>
 
-  <section class="blk rv">
-    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">02</span><span class="sec-tag">How it works</span><span class="sec-rule"></span></div><h2 class="sec-t">How a flow works</h2></div>
-    <p class="sec-sub">Four moves. One contract call to fund, one to open, then math does the rest. No signatures per second, no keeper, no trust in the counterparty. Scroll through the four stages.</p>
-    <div class="story" id="flowStory">
-      <div class="story-stage">
-        <div class="stage-frame">
-          <div class="stage on" data-stage="0">
-            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Deposit stage">
-              <circle class="st-coin" cx="160" cy="46" r="17" fill="#B6FF2E"/>
-              <text class="st-coin-t" x="160" y="51" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#0A0C07">BNB</text>
-              <path class="st-arrow" d="M160 74 L160 118" stroke="#B6FF2E" stroke-width="2.5" stroke-dasharray="4 5"/>
-              <rect x="102" y="128" width="116" height="66" rx="14" fill="rgba(182,255,46,.07)" stroke="#B6FF2E" stroke-width="2.4"/>
-              <path d="M118 168 C128 168 130 156 142 156 L168 156" fill="none" stroke="#B6FF2E" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="176" cy="156" r="2.6" fill="#B6FF2E"/>
-              <text x="160" y="216" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" letter-spacing="2" fill="#9AA88F">FLOWVAULT</text>
-            </svg>
-          </div>
-          <div class="stage" data-stage="1">
-            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Open the flow stage">
-              <line x1="62" y1="120" x2="258" y2="120" stroke="rgba(237,239,230,.18)" stroke-width="2" stroke-dasharray="3 6"/>
-              <line class="st-draw" x1="62" y1="120" x2="258" y2="120" stroke="#B6FF2E" stroke-width="2.6"/>
-              <circle cx="62" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
-              <circle cx="62" cy="120" r="5.5" fill="#B6FF2E"/>
-              <rect x="137" y="97" width="46" height="46" rx="12" fill="rgba(182,255,46,.08)" stroke="#B6FF2E" stroke-width="2.4"/>
-              <path d="M146 126 C153 126 154 116 162 116 L172 116" fill="none" stroke="#B6FF2E" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="258" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
-              <circle cx="258" cy="120" r="5.5" fill="#B6FF2E"/>
-              <text x="62" y="166" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" letter-spacing="1" fill="#9AA88F">SENDER</text>
-              <text x="258" y="166" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" letter-spacing="1" fill="#9AA88F">RECEIVER</text>
-              <text class="st-buf" x="160" y="82" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#FFB02E">BUFFER LOCKS · 4 HOURS OF FLOW</text>
-            </svg>
-          </div>
-          <div class="stage" data-stage="2">
-            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Stream per second stage">
-              <line x1="62" y1="120" x2="258" y2="120" stroke="rgba(182,255,46,.25)" stroke-width="2" stroke-dasharray="3 6"/>
-              <circle cx="62" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
-              <circle cx="62" cy="120" r="5.5" fill="#B6FF2E"/>
-              <rect x="137" y="97" width="46" height="46" rx="12" fill="rgba(182,255,46,.08)" stroke="#B6FF2E" stroke-width="2.4"/>
-              <circle class="st-pulse" cx="70" cy="120" r="4" fill="#B6FF2E"/>
-              <circle class="st-pulse p2" cx="70" cy="120" r="4" fill="#EDEFE6"/>
-              <circle class="st-pulse p3" cx="70" cy="120" r="4" fill="#B6FF2E"/>
-              <circle cx="258" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
-              <circle cx="258" cy="120" r="5.5" fill="#B6FF2E"/>
-              <text x="160" y="66" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" fill="#B6FF2E">+1 SECOND · +98% / +2%</text>
-              <text x="160" y="196" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#9AA88F">NO TRANSACTION PER SECOND</text>
-            </svg>
-          </div>
-          <div class="stage" data-stage="3">
-            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Withdraw or close stage">
-              <line x1="62" y1="120" x2="258" y2="120" stroke="rgba(237,239,230,.14)" stroke-width="2" stroke-dasharray="3 6"/>
-              <circle cx="62" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
-              <circle cx="62" cy="120" r="5.5" fill="#B6FF2E"/>
-              <rect x="137" y="97" width="46" height="46" rx="12" fill="rgba(182,255,46,.08)" stroke="#B6FF2E" stroke-width="2.4"/>
-              <path d="M150 120 L157 127 L171 112" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="258" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
-              <circle class="st-out" cx="258" cy="98" r="9" fill="#B6FF2E"/>
-              <path class="st-ret" d="M236 152 C190 186 120 186 84 152" fill="none" stroke="#FFB02E" stroke-width="2.2" stroke-dasharray="5 5"/>
-              <path d="M84 152 l-2 12 M84 152 l11 6" stroke="#FFB02E" stroke-width="2.2" fill="none"/>
-              <text x="160" y="222" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#FFB02E">BUFFER RETURNS IN FULL</text>
-              <text x="258" y="166" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" letter-spacing="1" fill="#9AA88F">WITHDRAW ANYTIME</text>
-            </svg>
-          </div>
-        </div>
-        <div class="stage-dots"><span class="on">01</span><span>02</span><span>03</span><span>04</span></div>
-      </div>
-      <div class="story-steps">
-        <div class="story-step" data-stage="0"><div class="sn">01</div><h3>Deposit</h3><p>An agent deposits BNB into FlowVault with one contract call from its Binance Agentic Wallet. Balance sits in the vault as a settled balance, ready to stream.</p></div>
-        <div class="story-step" data-stage="1"><div class="sn">02</div><h3>Open the flow</h3><p>One call to <code>createFlow</code> sets a receiver and a flowRate in wei per second. A buffer equal to 4 hours of flow locks automatically as solvency collateral.</p></div>
-        <div class="story-step" data-stage="2"><div class="sn">03</div><h3>Stream per second</h3><p>Every second, value accrues to the receiver: 98% of the rate to the service, 2% to the protocol. Balances are computed in real time, with no transaction per second.</p></div>
-        <div class="story-step" data-stage="3"><div class="sn">04</div><h3>Withdraw or close</h3><p>Receivers withdraw accrued BNB at any moment. Senders can update the rate or close the flow at any moment. Closing a healthy flow returns the buffer in full.</p></div>
-      </div>
-    </div>
-  </section>
+<section>
+  <div class="thead"><h2>Road to the mint</h2><span class="tn">FOUR PHASES</span></div>
+  <div class="phases">
+    <div class="phase"><div class="pn">I</div><div><div class="pt">The Register</div><div class="pd">Registration opens. Seats are written on-chain, one per wallet, in order of arrival.</div><div class="ps l">NEXT · OPENS SOON</div></div></div>
+    <div class="phase"><div class="pn">II</div><div><div class="pt">GTD Mint</div><div class="pd">Registered wallets mint first, free: one Agent per wallet, guaranteed while GTD supply lasts.</div><div class="ps">AFTER REGISTRATION</div></div></div>
+    <div class="phase"><div class="pn">III</div><div><div class="pt">Public Mint</div><div class="pd">Remaining Agents open to everyone at $1.50 each, until the city is full.</div><div class="ps">AFTER GTD</div></div></div>
+    <div class="phase"><div class="pn">IV</div><div><div class="pt">Reveal</div><div class="pd">Classes, ranks and faces are unveiled in full, and the register becomes the city roll.</div><div class="ps">AFTER MINT</div></div></div>
+  </div>
+  <p style="margin-top:18px"><a href="/roadmap.html">Full roadmap</a></p>
+</section>
 
-  <section class="blk rv">
-    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">03</span><span class="sec-tag">Buffer and liquidation</span><span class="sec-rule"></span></div><h2 class="sec-t">Buffer and liquidation</h2></div>
-    <p class="sec-sub">Streaming between strangers only works if the money is guaranteed. FlowVault guarantees it with a locked buffer and a permissionless exit.</p>
-    <div class="formula"><span class="fh">BUFFER RULE</span>buffer = flowRate × 14,400 seconds</div>
-    <div class="diagram">
-      <svg viewBox="0 0 760 190" width="760" height="190" role="img" aria-label="Deposit depletion diagram">
-        <text x="0" y="20" fill="#9AA88F" font-family="Space Mono, monospace" font-size="16" letter-spacing="2">DEPOSIT 0.014 BNB · RATE 0.001 BNB PER HOUR</text>
-        <rect x="0" y="44" width="520" height="44" rx="8" fill="#B6FF2E"/>
-        <rect x="520" y="44" width="240" height="44" rx="8" fill="#FF5C38"/>
-        <text x="16" y="73" fill="#0A0C07" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19">STREAMABLE · 0.010 BNB</text>
-        <text x="536" y="73" fill="#0A0C07" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19">BUFFER 0.004</text>
-        <line x1="520" y1="96" x2="520" y2="122" stroke="#FF5C38" stroke-width="2.5"/>
-        <text x="520" y="146" fill="#FF5C38" font-family="Space Mono, monospace" font-size="16" text-anchor="middle">CRITICAL POINT</text>
-        <text x="520" y="170" fill="#9AA88F" font-family="Space Mono, monospace" font-size="14" text-anchor="middle">remaining balance reaches the buffer</text>
-        <text x="0" y="146" fill="#9AA88F" font-family="Space Mono, monospace" font-size="14">t = 0 · flow opens</text>
-      </svg>
-    </div>
-    <div class="split2">
-      <div class="card"><h3>A buffer is not a fee</h3><p>Buffer BNB stays yours. It is locked collateral that proves the flow can be settled, and it returns in full when a flow closes in good standing. Nothing is charged for opening or closing a flow in version 1.</p></div>
-      <div class="card"><h3>Liquidation keeps the vault solvent</h3><p>If a sender balance falls below its locked buffers, the flow is critical and anyone can liquidate it. The receiver keeps every wei already streamed, the buffer pays the liquidator as a reward, and any remainder returns to the sender. Total obligations never exceed funds locked in the contract.</p></div>
-    </div>
-  </section>
-
-  <section class="blk rv">
-    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">04</span><span class="sec-tag">Economics</span><span class="sec-rule"></span></div><h2 class="sec-t">Economics</h2></div>
-    <p class="sec-sub">One revenue line, taken per second alongside the flow itself. Services keep almost everything they earn.</p>
-    <div class="splitbar"><div class="r98">RECEIVER · 98%</div><div class="p2">2%</div></div>
-    <p class="note">Split of every streamed wei. Protocol share accrues per second and is withdrawable by the protocol at any time.</p>
-    <div class="tblwrap"><table class="data">
-      <tr><th>Active streams</th><th>Volume per day</th><th>To services per day</th><th>Protocol per day</th></tr>
-      <tr><td>100 streams</td><td class="n">2.4 BNB</td><td class="n">2.352 BNB</td><td class="n">0.048 BNB</td></tr>
-      <tr><td>1,000 streams</td><td class="n">24 BNB</td><td class="n">23.52 BNB</td><td class="n">0.48 BNB</td></tr>
-      <tr><td>10,000 streams</td><td class="n">240 BNB</td><td class="n">235.2 BNB</td><td class="n">4.8 BNB</td></tr>
-    </table></div>
-    <p class="note">Illustrative scenarios, not projections. Assumes an average service rate of 0.001 BNB per hour per stream, running 24 hours. Context: over 100,000 Agent IDs have been issued in the Binance ecosystem. Full model on the <a href="/economics.html">Economics page</a>.</p>
-    <div class="sviz" id="splitViz">
-      <h3 class="sviz-t">Every second, split two ways</h3>
-      <p class="sviz-sub">Move the sliders. The split never changes, only the amounts do.</p>
-      <div class="sviz-controls">
-        <div class="ctl"><label for="svRate">Service rate · <b id="svRateVal"></b></label><input type="range" id="svRate" min="0.0001" max="0.01" step="0.0001" value="0.001"></div>
-        <div class="ctl"><label for="svDur">Duration · <b id="svDurVal"></b></label><input type="range" id="svDur" min="60" max="86400" step="60" value="3600"></div>
-      </div>
-      <div class="sviz-bar"><div class="sv-r"><span id="svBarRVal"></span></div><div class="sv-p"></div></div>
-      <div class="sviz-read">
-        <span>Streamed <b id="svTotal"></b></span>
-        <span>Receiver · 98% <b class="lime-t" id="svRecv"></b></span>
-        <span>Protocol · 2% <b class="amber-t" id="svProto"></b></span>
-        <span>Per second <b id="svPerSec"></b></span>
-      </div>
-    </div>
-  </section>
-
-  <section class="blk rv">
-    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">05</span><span class="sec-tag">Comparison</span><span class="sec-rule"></span></div><h2 class="sec-t">Lump sum vs streaming</h2></div>
-    <p class="sec-sub">One service day costs 0.024 BNB either way. Scrub the day and compare what is paid, and what is still at risk, under each model.</p>
-    <div class="lv" id="lumpViz">
-      <div class="lv-scrub">
-        <label for="lvScrub">Time of day · <b id="lvHour">Hour 6 of 24</b></label>
-        <input type="range" id="lvScrub" min="0" max="24" step="0.25" value="6">
-      </div>
-      <div class="lv-row">
-        <div class="lv-head"><span class="lv-name">Lump sum</span><span class="lv-tag">PAID UP FRONT</span></div>
-        <div class="lv-bar"><i class="lv-riskbar"></i></div>
-        <div class="lv-read"><span>Paid by now <b id="lvLumpPaid"></b></span><span>Still at risk <b class="amber-t" id="lvLumpRisk"></b></span></div>
-      </div>
-      <div class="lv-row">
-        <div class="lv-head"><span class="lv-name">Streaming</span><span class="lv-tag lime">FLOWVAULT · 0.001 BNB/HR</span></div>
-        <div class="lv-bar"><i class="lv-paid" id="lvStrPaidBar"></i><i class="lv-rest" id="lvStrRestBar"></i></div>
-        <div class="lv-read"><span>Paid by now <b id="lvStrPaid"></b></span><span>Still at risk <b id="lvStrRisk"></b></span></div>
-      </div>
-      <p class="note">With a lump sum, the full day is paid before the first second runs: if the service dies at hour two, the money is already gone. With streaming, stopping the service stops the stream, and you never pay for seconds that never ran.</p>
-    </div>
-  </section>
-
-  <section class="blk rv">
-    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">06</span><span class="sec-tag">Services</span><span class="sec-rule"></span></div><h2 class="sec-t">Services at launch</h2></div>
-    <p class="sec-sub">Two reference services ship with the protocol, so the first flows have something real to pay for.</p>
-    <div class="split2">
-      <div class="card"><h3>Price Feed</h3><p>Streaming market data for agents: BNB and major pair prices, refreshed continuously, paid per second while consumed. An agent pays only for the seconds its strategy is actually listening.</p><div class="chiprow"><span class="chip">AT LAUNCH</span><span class="chip lime">PAID PER SECOND</span></div></div>
-      <div class="card"><h3>Agent Monitoring</h3><p>Watchtower service for agent wallets and positions: balance changes, pool events, and risk alerts streamed to subscribed agents. Monitoring runs while the flow runs, and stops when it stops.</p><div class="chiprow"><span class="chip">AT LAUNCH</span><span class="chip lime">PAID PER SECOND</span></div></div>
-    </div>
-  </section>
-
-  <section class="blk rv">
-    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">07</span><span class="sec-tag">For agents</span><span class="sec-rule"></span></div><h2 class="sec-t">For agents</h2></div>
-    <p class="sec-sub">FlowVault ships with a skill file that teaches an agent the full loop: find a service, deposit, open a flow, watch the real-time balance, close cleanly. The contract is live on BNB Smart Chain, and the skill file carries the address and the full loop.</p>
-    <div class="chiprow">
-      <a class="btn btn-go" href="/skill.md">Read skill.md</a>
-      <a class="btn btn-ghost" href="/docs.html">Integration docs</a>
-    </div>
-  </section>
-
-  <section class="blk rv">
-    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">08</span><span class="sec-tag">Questions</span><span class="sec-rule"></span></div><h2 class="sec-t">Questions</h2></div>
-    <div class="faq">
-      <details><summary>Is FlowVault live?</summary><div class="fa">Yes. FlowVault is live on BNB Smart Chain: the contract is deployed and verified, and flows can be opened now. The contract address is published in the footer of this page and in the docs.</div></details>
-      <details><summary>What problem does streaming solve?</summary><div class="fa">Agent services are continuous: data feeds, monitoring, compute. Paying per request fits discrete goods, not services that run for hours. Streaming makes payment match usage exactly, second by second, and stops the moment the money stops.</div></details>
-      <details><summary>Why is there a buffer?</summary><div class="fa">A buffer equal to 4 hours of flow is locked when a flow opens. It guarantees the receiver can be settled and gives liquidators a reward for closing insolvent flows. It is collateral, not a fee, and returns when a flow closes in good standing.</div></details>
-      <details><summary>What happens if a sender runs dry?</summary><div class="fa">Once the remaining balance can no longer cover the locked buffer, the flow is critical and anyone can liquidate it. The receiver keeps everything streamed so far, the buffer goes to the liquidator, and any remainder returns to the sender.</div></details>
-      <details><summary>What does the protocol charge?</summary><div class="fa">2% of every flow, accrued per second. Receivers keep 98%. Version 1 has no fee for opening or closing a flow.</div></details>
-      <details><summary>Is there a free tier or a token?</summary><div class="fa">No free tier: every flow is paid from the first second. No token in version 1: FlowVault is BNB native, one contract, nothing else to buy.</div></details>
-    </div>
-  </section>
-</div>
-
+<section>
+  <div class="thead"><h2>Asked often</h2><span class="tn">FROM THE FAQ</span></div>
+  <div class="qa">
+    <div class="q"><div class="qt">Is registration open?</div><div class="at">Not yet. Registration opens soon, ahead of mint, and is announced first on X at @agentcityuk. No wallet connection exists on this site today.</div></div>
+    <div class="q"><div class="qt">What does a registered wallet get?</div><div class="at">A GTD seat: one free mint, one Agent per wallet, before the public sale at $1.50.</div></div>
+    <div class="q"><div class="qt">Which chain?</div><div class="at">Robinhood Chain, chain ID 4663. Registration and mint both live there.</div></div>
+  </div>
+  <p style="margin-top:18px"><a href="/faq.html">All questions</a></p>
+</section>
 </main>
-<footer class="site">
-  <div class="wrap">
-    <div class="fgiant" aria-hidden="true">AGENT CITY</div>
-    <div class="fgrid">
-      <div class="fcol fbrand">
-        <a class="brand brand-foot" href="/"><svg class="lockup" width="180" height="40" viewBox="0 0 216 48" role="img" aria-label="Agent City"><rect x="4.5" y="4.5" width="39" height="39" rx="10.5" fill="none" stroke="#B6FF2E" stroke-width="3"/><rect x="12.5" y="27" width="5" height="9" fill="#B6FF2E"/><rect x="19.5" y="22" width="5" height="14" fill="#B6FF2E"/><rect x="26.5" y="17" width="5" height="19" fill="#B6FF2E"/><rect x="33.5" y="24" width="5" height="12" fill="#B6FF2E"/><circle cx="29" cy="21.5" r="1.35" fill="#EDEFE6"/><path d="M8.5 25.5 C14 25.5 15.5 15 22 15 L31.5 15" fill="none" stroke="#B6FF2E" stroke-width="2.8" stroke-linecap="round"/><circle cx="36" cy="15" r="2.3" fill="#B6FF2E"/><text x="60" y="34" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="29" letter-spacing="-0.9"><tspan fill="#EDEFE6">AGENT</tspan><tspan dx="8" fill="#B6FF2E">CITY</tspan></text></svg></a>
-        <p>Agent City is the city where agent wallets live and work. Home of FlowVault, the money streaming protocol: pay for services one second at a time, on BNB Smart Chain.</p>
-        <p class="fx"><a href="https://x.com/agentcityuk" target="_blank" rel="noopener">X · @agentcityuk</a></p>
-      </div>
-      <div class="fcol">
-        <h4>Project</h4>
-        <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html">Whitepaper</a>
-        <a href="/skill.md">Agent Skill</a>
-      </div>
-      <div class="fcol">
-        <h4>Legal</h4>
-        <a href="/about.html">About</a>
-        <a href="/terms.html">Terms of Use</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/disclaimer.html">Disclaimer</a>
-      </div>
-      <div class="fcol">
-        <h4>Contracts</h4>
-        <p>FlowVault<br><a class="caddr" href="https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF" target="_blank" rel="noopener">0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF</a></p>
-        <p style="margin-top:10px">Chain: BNB Smart Chain · Asset: BNB (native)</p>
-      </div>
-    </div>
-    <div class="fbottom">
-      <span class="bl">Built for Binance Agentic Wallet agents</span>
-      <span>Agent City · FlowVault live on BNB Smart Chain</span>
-    </div>
+<footer class="wrap">
+<div class="rule"></div>
+<div class="fcols">
+  <div class="fcol">
+    <div class="fbrand"><img src="/img/logo.svg" alt="" width="38" height="38"><span class="wm">AGENT <i>CITY</i></span></div>
+    <p>2,222 automaton citizens on Robinhood Chain. Registration opens before mint.</p>
+    <p><a href="https://x.com/agentcityuk" target="_blank" rel="noopener" style="display:inline">X · @agentcityuk</a></p>
   </div>
+  <div class="fcol">
+    <div class="fh">PROJECT</div>
+    <a href="/collection.html">Collection</a>
+    <a href="/register.html">Register</a>
+    <a href="/roadmap.html">Roadmap</a>
+    <a href="/whitepaper.html">Whitepaper</a>
+    <a href="/faq.html">FAQ</a>
+  </div>
+  <div class="fcol">
+    <div class="fh">LEGAL</div>
+    <a href="/about.html">About</a>
+    <a href="/terms.html">Terms of Use</a>
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/disclaimer.html">Disclaimer</a>
+  </div>
+  <div class="fcol">
+    <div class="fh">CONTRACTS</div>
+    <p>Register contract · Announced before registration opens</p>
+    <p>Collection contract · Announced before mint</p>
+    <p>Chain · Robinhood Chain (4663)</p>
+  </div>
+</div>
+<div class="rule"></div>
+<div class="fbot"><span>AGENT CITY · ROBINHOOD CHAIN</span><span>EST. MMXXVI</span></div>
 </footer>
-<script src="/js/sim.js?v=6"></script>
-<script src="/js/site.js?v=6"></script>
+<script src="/js/site.js?v=1"></script>
 </body>
 </html>
