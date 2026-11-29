@@ -8,8 +8,37 @@
   var y = document.querySelectorAll("[data-year]");
   for (var i = 0; i < y.length; i++) { y[i].textContent = new Date().getFullYear(); }
 
+  // ---- Back-to-top seal --------------------------------------------------
+  var totop = document.createElement("button");
+  totop.className = "totop";
+  totop.type = "button";
+  totop.setAttribute("aria-label", "Back to top");
+  var timg = document.createElement("img");
+  timg.src = "/img/logo.svg";
+  timg.alt = "";
+  totop.appendChild(timg);
+  document.body.appendChild(totop);
+  var onScrollTop = function () {
+    if (window.scrollY > 640) totop.classList.add("show");
+    else totop.classList.remove("show");
+  };
+  window.addEventListener("scroll", onScrollTop, { passive: true });
+  onScrollTop();
+  totop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+
+  // ---- FAQ accordion: opening one answer closes others -------------------
+  var acc = document.querySelectorAll(".qa details.q");
+  acc.forEach(function (dt) {
+    dt.addEventListener("toggle", function () {
+      if (!dt.open) return;
+      acc.forEach(function (o) { if (o !== dt) o.open = false; });
+    });
+  });
+
   // ---- Reveal + rule draw-in -------------------------------------------
-  var revealSel = ".thead, .phase, .cell, .gitem, .q, .note, .ledger, .plateimg, .wallbox, .desk, .reg, .hall, .prose h2, .prose p, .prose ul";
+  var revealSel = ".thead, .phase, .tl-phase, .cell, .gitem, .q, .note, .ledger, .plateimg, .wallbox, .desk, .reg, .hall, .prose h2, .prose p, .prose ul, .wp-cover, .toc, .mnote, .pull, .doc, .signoff, .lost-in";
   var targets = document.querySelectorAll(revealSel);
   var rules = document.querySelectorAll(".rule");
   if (reduced || !("IntersectionObserver" in window)) {

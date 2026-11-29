@@ -223,10 +223,135 @@ footer{margin-top:56px}
   .bleed img{height:76vh}
   .bleed .cap{padding:0 40px}
 }
+/* ---------- upgrade pass 2 · global finish ---------- */
+html{scrollbar-width:thin;scrollbar-color:var(--gold-dim) var(--ink)}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:var(--ink2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold-dim),#5d4c16);border:2px solid var(--ink2);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline-color:var(--lime)}
+body{animation:pagein .55s ease-out both}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+.kick{display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex:none;box-shadow:0 0 0 3px rgba(201,162,39,.16)}
+/* back-to-top seal */
+.totop{position:fixed;right:16px;bottom:16px;z-index:60;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:rgba(14,15,12,.94);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease,border-color .3s}
+.totop img{width:29px;height:29px;display:block}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{border-color:var(--lime)}
+/* engraved seal medallion */
+.seal{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;flex:none;background:radial-gradient(circle at 50% 36%,#16180f 0%,var(--ink2) 72%);box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 5px var(--gold-dim),0 2px 10px rgba(0,0,0,.5)}
+.seal span{font-family:var(--serif);font-size:21px;color:var(--gold);line-height:1}
+.seal.lime{border-color:var(--lime);box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 5px #5c7a1c,0 2px 10px rgba(0,0,0,.5)}
+.seal.lime span{color:var(--lime)}
+.seal img{width:34px;height:34px;display:block}
+/* footer colophon */
+.colophon{text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;color:#77816a;padding:20px 2px 0;line-height:2}
+.colophon b{color:var(--gold);font-weight:400}
+/* ---------- roadmap · brass timeline ---------- */
+.tl{position:relative;margin-top:4px}
+.tl::before{content:"";position:absolute;left:31px;top:18px;bottom:18px;width:2px;background:linear-gradient(180deg,var(--lime) 0%,var(--gold) 22%,var(--gold-dim) 60%,var(--line2) 100%)}
+.tl-phase{position:relative;display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0 26px}
+.tl-phase:last-child{padding-bottom:8px}
+.tl-phase .seal{position:relative;z-index:1}
+.tl-phase .pt{font-family:var(--serif);font-size:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tl-phase .pd{font-size:14.5px;color:var(--body);line-height:1.65;margin-top:6px;max-width:640px}
+.tl-phase .ps{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;margin-top:10px;color:var(--mut)}
+.tl-phase .ps.l{color:var(--lime)}
+.statechip{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--ink);background:var(--lime);padding:4px 9px;font-weight:700}
+.statechip.dim{background:transparent;color:var(--mut);border:1px solid var(--line2);font-weight:400}
+/* ---------- whitepaper · book treatment ---------- */
+.wp-cover{border:1px solid var(--gold);padding:9px;background:var(--ink2);margin-bottom:30px}
+.wp-cover-in{border:1px solid var(--line2);padding:42px 24px 36px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#14160e 0%,var(--ink2) 62%)}
+.wp-cover img{width:86px;height:86px;margin:0 auto 20px;display:block}
+.wp-cover .wt{font-family:var(--serif);font-size:36px;line-height:1.08}
+.wp-cover .wt em{color:var(--lime);font-style:italic}
+.wp-cover .wsub{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--body);margin-top:10px}
+.wp-cover .wm2{font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:var(--gold);margin-top:16px}
+.prose ul.dc li:first-child::first-letter{font-family:var(--serif);font-size:40px;line-height:.85;color:var(--gold)}
+.desk-seal{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--mut);margin-bottom:20px;text-align:center;flex-wrap:wrap}
+.desk-seal img{width:26px;height:26px}
+.desk-seal b{color:var(--gold);font-weight:400}
+.wp-cover .wm3{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--mut);margin-top:8px;line-height:2}
+.toc{border:1px solid var(--line2);background:var(--ink2);margin-bottom:38px}
+.toc .th{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--gold);padding:14px 18px 10px}
+.toc a{display:flex;align-items:baseline;gap:14px;padding:10px 18px;border-top:1px solid var(--line);color:var(--body);font-size:14.5px}
+.toc a:hover{color:var(--lime)}
+.toc .no{font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:.1em;flex:none}
+.toc .dots{flex:1;border-bottom:1px dotted var(--line2);transform:translateY(-4px)}
+.chap{display:grid;grid-template-columns:1fr;gap:2px;margin-top:36px}
+.chap:first-of-type{margin-top:6px}
+.chap h2{margin:0 0 10px}
+.prose h2 .no,.doc h2 .no{color:var(--gold);font-family:var(--mono);font-size:.72em;letter-spacing:.08em;margin-right:12px;font-weight:400}
+.prose p.dc::first-letter{font-family:var(--serif);font-size:54px;line-height:.82;float:left;padding:7px 11px 0 0;color:var(--gold)}
+.mnote{font-family:var(--mono);font-size:11px;line-height:1.75;letter-spacing:.03em;color:var(--mut);border-left:2px solid var(--gold-dim);padding:2px 0 2px 14px;margin:4px 0 20px;max-width:420px}
+.mnote b{display:block;color:var(--gold);font-weight:400;letter-spacing:.24em;font-size:9.5px;margin-bottom:6px}
+.wp-colophon{margin-top:46px;text-align:center}
+.wp-colophon img{width:52px;height:52px;margin:0 auto 14px;display:block;opacity:.92}
+.wp-colophon .cl{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--mut);line-height:2.1}
+.wp-colophon .cl b{color:var(--gold);font-weight:400}
+/* ---------- faq · numbered accordion ---------- */
+.qa details.q{padding:0}
+.qa summary.qt{display:flex;align-items:baseline;gap:13px;padding:18px 2px;cursor:pointer;list-style:none;font-family:var(--serif);font-size:19px;color:var(--ivory)}
+.qa summary.qt::-webkit-details-marker{display:none}
+.qa .qn{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.12em;flex:none}
+.qa .qx{margin-left:auto;font-family:var(--mono);color:var(--gold);font-size:19px;line-height:1;flex:none;transition:transform .3s ease}
+.qa details[open ] summary .qx{transform:rotate(45deg);color:var(--lime)}
+.qa details .at{padding:0 2px 19px 41px;margin-top:0;animation:qaopen .38s ease both}
+@keyframes qaopen{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+/* ---------- about · manifesto ---------- */
+.pull{font-family:var(--serif);font-size:29px;line-height:1.28;margin:34px 0;max-width:820px}
+.pull em{color:var(--lime);font-style:italic}
+.pull .g{color:var(--gold)}
+.signoff{text-align:center;padding:40px 0 4px}
+.signoff .seal{width:92px;height:92px;margin:0 auto 18px}
+.signoff .seal img{width:50px;height:50px}
+.signoff .sl{font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;color:var(--mut);line-height:2.1}
+.signoff .sl b{color:var(--gold);font-weight:400}
+/* ---------- legal · document plate ---------- */
+.doc{border:1px solid var(--gold);padding:9px;background:var(--ink2)}
+.doc-in{border:1px solid var(--line2);padding:28px 20px 12px}
+.doc-head{text-align:center;border-bottom:1px solid var(--line2);padding-bottom:22px;margin-bottom:6px}
+.doc-head img{width:58px;height:58px;margin:0 auto 13px;display:block}
+.doc-head .dt{font-family:var(--serif);font-size:25px;letter-spacing:.05em}
+.doc-head .dm{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--mut);margin-top:10px;line-height:2}
+.doc-head .dm b{color:var(--gold);font-weight:400}
+.doc .prose{max-width:none}
+.doc-end{margin-top:30px;border-top:1px solid var(--line2);padding:16px 0 8px;text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;color:#77816a;line-height:2}
+/* ---------- 404 ---------- */
+.lost{min-height:52vh;display:flex;align-items:center;justify-content:center;padding:44px 0 10px}
+.lost-in{text-align:center;padding:46px 24px 40px}
+.lost .seal{width:104px;height:104px;margin:0 auto 22px}
+.lost .seal img{width:56px;height:56px}
+.lost-kick{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--gold);text-align:center}
+.lost .big{font-family:var(--serif);font-size:84px;line-height:1;color:var(--gold)}
+.lost .lt{font-family:var(--serif);font-size:26px;margin-top:14px}
+.lost .ld{color:var(--body);font-size:15px;line-height:1.65;max-width:440px;margin:12px auto 0}
+.lost .lbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+/* ---------- desktop · upgrade pass 2 ---------- */
+@media(min-width:861px){
+  .tl::before{left:37px}
+  .tl-phase{grid-template-columns:76px 1fr;gap:26px;padding:26px 0 32px}
+  .tl-phase .seal{width:76px;height:76px}
+  .tl-phase .seal span{font-size:25px}
+  .tl-phase .pt{font-size:25px}
+  .chap{grid-template-columns:minmax(0,1fr) 208px;gap:38px}
+  .mnote{margin:46px 0 0}
+  .pull{font-size:41px}
+  .doc-in{padding:40px 46px 18px}
+  .doc-head .dt{font-size:30px}
+  .wp-cover .wt{font-size:46px}
+  .lost .big{font-size:120px}
+}
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .rv,.rvl{opacity:1;transform:none;transition:none}
   .hall-sweep::before{animation:none}
   .statuschip i{animation:none}
+  body{animation:none}
+  .qa details .at{animation:none}
+  .qa .qx{transition:none}
+  .totop{transition:none}
 }
