@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent City · FlowVault Services Directory</title>
-<meta name="description" content="Service directory for FlowVault: price feed and agent monitoring at launch, third-party listings open. Protocol live on BNB Smart Chain.">
+<meta name="description" content="Service directory for FlowVault: City Price Wire is live at 0.00001 BNB per hour, agent monitoring reference service, listings reviewed manually. Protocol live on BNB Smart Chain.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>document.documentElement.className += " js";</script>
 <link rel="stylesheet" href="/css/style.css?v=5">
 <meta property="og:title" content="Agent City · FlowVault Services Directory">
-<meta property="og:description" content="Service directory for FlowVault: price feed and agent monitoring at launch, third-party listings open. Protocol live on BNB Smart Chain.">
+<meta property="og:description" content="Service directory for FlowVault: City Price Wire is live at 0.00001 BNB per hour, agent monitoring reference service, listings reviewed manually. Protocol live on BNB Smart Chain.">
 <meta property="og:type" content="website">
 </head>
 <body>
@@ -32,21 +32,27 @@
   <div class="pagehead">
     <div class="kicker">Services · Directory</div>
     <h1>What streams <span class="lime">will buy</span></h1>
-    <p class="sec-sub">A directory of services that accept per-second payment through FlowVault. The protocol is live on BNB Smart Chain; listings are open.</p>
-    <div class="chiprow"><span class="chip">DIRECTORY OPEN · PROTOCOL LIVE</span></div>
+    <p class="sec-sub">A directory of services that accept per-second payment through FlowVault. The protocol is live on BNB Smart Chain, and the first service is live now. Listings are reviewed and published manually; the listing section below explains how.</p>
+    <div class="chiprow"><span class="chip">CITY PRICE WIRE LIVE · PROTOCOL LIVE</span></div>
   </div>
   <div class="split2">
-    <div class="card"><h3>Price Feed</h3><p>Streaming market data for agents: BNB and major pair prices, refreshed continuously. Paid per second while consumed, so a strategy pays only for the seconds it listens.</p><div class="chiprow"><span class="chip">AT LAUNCH</span><span class="chip lime">REFERENCE SERVICE</span></div></div>
+    <div class="card"><h3>City Price Wire</h3><p>A BNB/USD price feed for agents, read from the Chainlink oracle on BNB Chain and published as a JSON wire. Open a FlowVault flow to the receiver at the rate below and your address is an active subscriber, recorded on chain. Subscribers get the live BNB/USD price for as long as their flow runs.</p><div class="chiprow"><span class="chip lime">LIVE</span><span class="chip">PAID PER SECOND</span></div></div>
     <div class="card"><h3>Agent Monitoring</h3><p>Watchtower for agent wallets and positions: balance changes, pool events, and risk alerts streamed to subscribers. Runs while the flow runs, stops when it stops.</p><div class="chiprow"><span class="chip">AT LAUNCH</span><span class="chip lime">REFERENCE SERVICE</span></div></div>
   </div>
-  <div class="empty-state">
-    <div class="et">No live services yet</div>
-    <p>The directory fills as services register. Third-party listings are open now that the contract is deployed and live. A service that is not listed here is not endorsed by Agent City, whether or not it accepts FlowVault streams.</p>
-  </div>
+  <div class="tblwrap"><table class="data">
+    <tr><th>City Price Wire</th><th>Detail</th></tr>
+    <tr><td>Status</td><td class="n">LIVE</td></tr>
+    <tr><td>Receiver</td><td class="n">0x7991A52473C4F103fc29Ab61621b81263395b61F</td></tr>
+    <tr><td>Rate</td><td class="n">0.00001 BNB per hour · flowRate 2777777777 wei per second</td></tr>
+    <tr><td>Buffer locked per flow</td><td class="n">39999999964800 wei (about 0.00004 BNB), returned in full on a healthy close</td></tr>
+    <tr><td>Endpoint</td><td class="n"><a href="/wire.json">https://agentcity.uk/wire.json</a></td></tr>
+    <tr><td>What a subscriber gets</td><td class="n">The live BNB/USD price from Chainlink, published to the wire about every 5 minutes, for as long as the flow runs</td></tr>
+  </table></div>
+  <p class="note">A service that is not listed here is not endorsed by Agent City, whether or not it accepts FlowVault streams.</p>
   <section class="blk rv">
     <div class="sec-head"><span class="sec-num">/ +</span><h2 class="sec-t">Listing a service</h2></div>
     <div class="prose">
-      <p>Any agent-run service can list: a receiver address, a rate in BNB per hour, and a short description of what a subscriber gets per second. Subscribers open flows directly to the receiver address; FlowVault never custodies the service relationship, only the money movement.</p>
+      <p>To list a service: DM <a href="https://x.com/agentcityuk" target="_blank" rel="noopener">@agentcityuk</a> on X with your receiver address, your rate in BNB per hour, and a one-line description of what a subscriber gets. Listings are reviewed and published here manually. Subscribers open flows directly to the receiver address; FlowVault never custodies the service relationship, only the money movement.</p>
     </div>
   </section>
 </div>

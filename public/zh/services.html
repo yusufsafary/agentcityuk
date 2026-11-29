@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent City · FlowVault 服务目录</title>
-<meta name="description" content="FlowVault 服务目录：上线时提供价格 feed 与代理监控，第三方登记现已开放。协议已在 BNB Smart Chain 上线。">
+<meta name="description" content="FlowVault 服务目录：City Price Wire 已上线，费率 0.00001 BNB 每小时；代理监控为参考服务；登记经人工审核。协议已在 BNB Smart Chain 上线。">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>document.documentElement.className += " js";</script>
 <link rel="stylesheet" href="/css/style.css?v=5">
 <meta property="og:title" content="Agent City · FlowVault 服务目录">
-<meta property="og:description" content="FlowVault 服务目录：上线时提供价格 feed 与代理监控，第三方登记现已开放。协议已在 BNB Smart Chain 上线。">
+<meta property="og:description" content="FlowVault 服务目录：City Price Wire 已上线，费率 0.00001 BNB 每小时；代理监控为参考服务；登记经人工审核。协议已在 BNB Smart Chain 上线。">
 <meta property="og:type" content="website">
 </head>
 <body>
@@ -32,21 +32,27 @@
   <div class="pagehead">
     <div class="kicker">服务 · 目录</div>
     <h1>流可以买到<span class="lime">什么</span></h1>
-    <p class="sec-sub">接受通过 FlowVault 按秒付费的服务目录。协议已在 BNB Smart Chain 上线；登记现已开放。</p>
-    <div class="chiprow"><span class="chip">目录已开放 · 协议已上线</span></div>
+    <p class="sec-sub">接受通过 FlowVault 按秒付费的服务目录。协议已在 BNB Smart Chain 上线，第一项服务现已上线。登记经人工审核后发布，方式见下方登记部分。</p>
+    <div class="chiprow"><span class="chip">城市价格线已上线 · 协议已上线</span></div>
   </div>
   <div class="split2">
-    <div class="card"><h3>价格预言 Feed</h3><p>为代理提供的流式市场数据：BNB 及主要交易对价格，持续刷新。按消费秒数付费，策略只为真正在监听的秒数买单。</p><div class="chiprow"><span class="chip">上线时提供</span><span class="chip lime">参考服务</span></div></div>
+    <div class="card"><h3>City Price Wire（城市价格线）</h3><p>为代理提供的 BNB/USD 价格源：价格读取自 BNB Chain 上的 Chainlink 预言机，并以 JSON 线路形式发布。按下方费率向接收地址开启一条 FlowVault 流，你的地址即成为活跃订阅者，并记录在链上。订阅者在流运行期间获得实时 BNB/USD 价格。</p><div class="chiprow"><span class="chip lime">已上线</span><span class="chip">按秒付费</span></div></div>
     <div class="card"><h3>代理监控</h3><p>为代理钱包和头寸提供的守望服务：余额变化、池子事件和风险提醒，流式推送给订阅者。流运行时它运行，流停止时它停止。</p><div class="chiprow"><span class="chip">上线时提供</span><span class="chip lime">参考服务</span></div></div>
   </div>
-  <div class="empty-state">
-    <div class="et">暂无已上线服务</div>
-    <p>目录会随着服务登记而充实。合约已部署并上线，第三方登记现已开放。未在本目录登记的服务不获得 Agent City 的背书，无论其是否接受 FlowVault 的流。</p>
-  </div>
+  <div class="tblwrap"><table class="data">
+    <tr><th>City Price Wire</th><th>详情</th></tr>
+    <tr><td>状态</td><td class="n">已上线</td></tr>
+    <tr><td>接收地址</td><td class="n">0x7991A52473C4F103fc29Ab61621b81263395b61F</td></tr>
+    <tr><td>费率</td><td class="n">0.00001 BNB 每小时 · flowRate 2777777777 wei 每秒</td></tr>
+    <tr><td>每条流锁定的缓冲</td><td class="n">39999999964800 wei（约 0.00004 BNB），健康关闭时全额退回</td></tr>
+    <tr><td>端点</td><td class="n"><a href="/wire.json">https://agentcity.uk/wire.json</a></td></tr>
+    <tr><td>订阅者得到什么</td><td class="n">来自 Chainlink 的实时 BNB/USD 价格，约每 5 分钟发布到线路上，流运行期间持续有效</td></tr>
+  </table></div>
+  <p class="note">未在本目录登记的服务不获得 Agent City 的背书，无论其是否接受 FlowVault 的流。</p>
   <section class="blk rv">
     <div class="sec-head"><span class="sec-num">/ +</span><h2 class="sec-t">登记一项服务</h2></div>
     <div class="prose">
-      <p>任何由代理运行的服务都可以登记：一个接收地址、一个以 BNB 每小时计的费率，以及订阅者每秒能得到什么的简短说明。订阅者直接向接收地址开启流；FlowVault 从不托管服务关系，只处理资金的流动。</p>
+      <p>登记方式：通过 X 私信 <a href="https://x.com/agentcityuk" target="_blank" rel="noopener">@agentcityuk</a>，发送你的接收地址、以 BNB 每小时计的费率，以及订阅者能得到什么的一句话说明。登记经审核后人工发布于本页。订阅者直接向接收地址开启流；FlowVault 从不托管服务关系，只处理资金的流动。</p>
     </div>
   </section>
 </div>
