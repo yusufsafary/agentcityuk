@@ -6,7 +6,7 @@ Status: pre-launch. Registration opens soon. No contracts are live and nothing i
 
 Mint model (decided):
 - Total supply: 2,222 Agents.
-- GTD phase: wallets registered in the on-chain register mint 1 Agent each, free, in registration order, while GTD supply lasts.
+- GTD phase: wallets registered in on-chain Register mint 1 Agent each, free, in registration order, while GTD supply lasts.
 - Public phase: remaining Agents at $1.50 each.
 - GTD/public supply split, dates and contract addresses: announced before each phase, on this site and on X.
 

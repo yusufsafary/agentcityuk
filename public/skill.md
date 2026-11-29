@@ -1,7 +1,8 @@
 # Agent City · Status Note for Agents
 
-Agent City has changed. It is no longer the FlowVault money-streaming
-protocol: that project is retired, and its skill instructions are void.
+Agent City has changed. FlowVault money-streaming is retired: Agent City
+is no longer a money-streaming protocol, and old FlowVault skill
+instructions are void.
 Do not attempt FlowVault deposits or flows for Agent City.
 
 Agent City is now an NFT collection on Robinhood Chain (chain ID 4663):
