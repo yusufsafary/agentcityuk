@@ -475,3 +475,4 @@ nav.main a.skillbtn:hover{background:var(--lime-dim);color:#0A0C07;text-decorati
 .hero-cta .btn .sglyph{margin-right:9px}
 .hero-cta .btn-ghost{background:rgba(10,12,7,.55)}
 @media (max-width:560px){.hero-cta .btn{flex:1 1 auto}}
+@media (max-width:680px){table.data td.n{white-space:normal;word-break:break-all}}
