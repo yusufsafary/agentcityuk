@@ -1,9 +1,9 @@
 {
   "service": "City Price Wire",
   "pair": "BNB/USD",
-  "price": 551.80070109,
-  "updatedAt": "2026-11-29T07:42:15.000Z",
-  "publishedAt": "2026-11-29T07:43:59.390Z",
+  "price": 551.27418937,
+  "updatedAt": "2026-11-29T07:49:57.000Z",
+  "publishedAt": "2026-11-29T07:50:39.704Z",
   "source": "Chainlink 0x0567F2323251f0Aab15c8dFb1967E4e8A7D42aeE",
   "receiver": "0x7991A52473C4F103fc29Ab61621b81263395b61F",
   "flowRate": 2777777777,
