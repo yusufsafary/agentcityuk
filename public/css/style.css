@@ -150,3 +150,83 @@ footer{margin-top:56px}
   .xchip{font-size:10px;letter-spacing:.06em;padding:8px 9px}
   .mast{gap:10px}
 }
+
+/* ---------- motion system ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .85s cubic-bezier(.22,.61,.21,1),transform .85s cubic-bezier(.22,.61,.21,1)}
+.rv.in{opacity:1;transform:none}
+.rvl{transform:scaleX(0);transform-origin:left center;transition:transform 1.1s cubic-bezier(.22,.61,.21,1)}
+.rvl.in{transform:scaleX(1)}
+/* ---------- grand hall hero ---------- */
+.hall{border:1px solid var(--gold);padding:9px;background:var(--ink2)}
+.hall-in{position:relative;overflow:hidden;border:1px solid var(--line2);min-height:600px;display:flex;align-items:flex-end;background:#060705}
+.hall-media{position:absolute;left:0;right:0;top:-64px;bottom:-64px;will-change:transform}
+.hall-media img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 16%}
+.hall-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,9,.52) 0%,rgba(10,11,9,.18) 34%,rgba(10,11,9,.55) 68%,rgba(10,11,9,.95) 100%)}
+.hall-shade2{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,9,.88) 0%,rgba(10,11,9,.45) 46%,rgba(10,11,9,0) 78%)}
+.hall-sweep{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hall-sweep::before{content:"";position:absolute;top:-25%;bottom:-25%;width:32%;left:-48%;background:linear-gradient(100deg,rgba(201,162,39,0) 0%,rgba(201,162,39,.13) 42%,rgba(237,234,226,.10) 55%,rgba(201,162,39,0) 100%);transform:skewX(-12deg);animation:sweep 10s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes sweep{0%,52%{left:-48%}88%,100%{left:118%}}
+.hall-content{position:relative;width:100%;padding:30px 20px 26px}
+.hall-content .sub{max-width:520px}
+.hall-content .ledger{border-top-color:rgba(237,234,226,.28)}
+.hall-content .lrow{border-bottom-color:rgba(237,234,226,.14)}
+.hall > .cap{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--mut);margin-top:11px;flex-wrap:wrap}
+.hall > .cap b{color:var(--gold);font-weight:400}
+/* ---------- register counter band ---------- */
+.regband{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);margin-top:24px;background:rgba(10,11,9,.78)}
+.regband .rb{padding:13px 15px;border-right:1px solid var(--line)}
+.regband .rb:last-child{border-right:0}
+.regband .rb.wide{grid-column:1 / -1;border-top:1px solid var(--line)}
+.regband .k{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--mut)}
+.regband .n{display:block;font-family:var(--serif);font-size:25px;line-height:1.15;margin-top:4px}
+.regband .n.gold{color:var(--gold)}
+/* ---------- hall of citizens: seat wall ---------- */
+.wallbox{border:1px solid var(--line2);padding:14px;background:var(--ink2)}
+.wall{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.plate{aspect-ratio:1.45;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#0c0d0a;color:#6d7560;font-family:var(--mono);font-size:7px;letter-spacing:0;white-space:nowrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(237,234,226,.05),inset 0 -6px 10px rgba(0,0,0,.45)}
+.plate.filled{background:linear-gradient(160deg,#e8c95e 0%,var(--gold) 58%,#97791d 100%);border-color:#e8c95e;color:#171204;font-weight:700}
+.wallbox .cap{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--mut);margin-top:12px;flex-wrap:wrap}
+.wallbox .cap b{color:var(--gold);font-weight:400}
+/* ---------- register desk ---------- */
+.desk{border:1px solid var(--gold);padding:9px;background:var(--ink2)}
+.desk-in{border:1px solid var(--line2);padding:22px 18px}
+.desk .regband{margin-top:0;background:transparent}
+.dsteps{display:grid;grid-template-columns:1fr;gap:16px;margin-top:22px}
+.dstep{border:1px solid var(--line);padding:16px}
+.dstep .dhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:12px;flex-wrap:wrap}
+.dstep .sn{font-family:var(--mono);color:var(--gold);font-size:11px;letter-spacing:.26em}
+.dstep .dstat{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--mut)}
+.dstep .btn{width:100%}
+.dnote{margin-top:20px;font-size:13.5px;color:var(--body);line-height:1.6}
+.rrow{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.12em}
+.rrow .raddr{color:var(--mut)}
+/* ---------- full-bleed chapter plates + lightbox ---------- */
+.bleed{width:100vw;margin-left:calc(50% - 50vw);margin-top:28px}
+.bleed img{width:100%;display:block;height:62vh;object-fit:cover;object-position:center 20%}
+.bleed .cap{max-width:1240px;margin:11px auto 0;padding:0 20px;display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--mut);flex-wrap:wrap}
+.bleed .cap b{color:var(--gold);font-weight:400}
+[data-lb]{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(5,6,4,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;cursor:zoom-out}
+.lb img{max-width:min(1060px,94vw);max-height:78vh;border:1px solid var(--gold);padding:8px;background:var(--ink2);cursor:default}
+.lb .cap{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--mut);text-align:center}
+.lb .x{position:absolute;top:16px;right:18px;background:transparent;border:1px solid var(--line2);color:var(--ivory);font-size:20px;line-height:1;width:42px;height:42px;cursor:pointer}
+.lb .x:hover{border-color:var(--gold);color:var(--gold)}
+/* ---------- desktop additions ---------- */
+@media(min-width:861px){
+  .hall-in{min-height:min(880px,90vh)}
+  .hall-content{max-width:660px;padding:48px 44px 42px}
+  .regband{grid-template-columns:1fr 1fr 1.35fr}
+  .regband .rb.wide{grid-column:auto;border-top:0}
+  .wall{grid-template-columns:repeat(12,1fr)}
+  .plate{font-size:9.5px;letter-spacing:.05em}
+  .dsteps{grid-template-columns:1fr 1fr 1fr}
+  .bleed img{height:76vh}
+  .bleed .cap{padding:0 40px}
+}
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .rv,.rvl{opacity:1;transform:none;transition:none}
+  .hall-sweep::before{animation:none}
+  .statuschip i{animation:none}
+}

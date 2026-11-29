@@ -7,7 +7,7 @@
 <meta name="description" content="Agent City is a collection of 2,222 automaton citizens on Robinhood Chain. Registration opens before mint: registered wallets mint GTD free, public mint is $1.50.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/favicon-64.png">
-<link rel="stylesheet" href="/css/style.css?v=1">
+<link rel="stylesheet" href="/css/style.css?v=2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agent City">
 <meta property="og:title" content="Agent City · 2,222 Agents on Robinhood Chain">
@@ -28,19 +28,30 @@
 </header>
 <main class="wrap">
 
-<section class="hero" style="padding-top:8px">
-  <div>
-    <div class="kick">ROBINHOOD CHAIN · EST. MMXXVI</div>
-    <h1>City has<br><em>citizens.</em></h1>
-    <p class="sub">A private register of 2,222 Agents: automaton citizens of Agent City, cast in obsidian and champagne gold, lit from within by lime. Registration opens before mint, and registered wallets mint first.</p>
-    <div class="ledger">
-      <div class="lrow"><span class="k">SUPPLY</span><span class="v">2,222 AGENTS</span></div>
-      <div class="lrow"><span class="k">CHAIN</span><span class="v">ROBINHOOD · 4663</span></div>
-      <div class="lrow"><span class="k">GTD · REGISTERED</span><span class="v l">FREE · 1 PER WALLET</span></div>
-      <div class="lrow"><span class="k">PUBLIC SALE</span><span class="v g">PAID · $1.50</span></div>
+<section class="hall" style="margin-top:8px">
+  <div class="hall-in">
+    <div class="hall-media" data-plx><img src="/img/sovereign.webp" alt="Sovereign class Agent, obsidian and gold automaton with lime core"></div>
+    <div class="hall-shade"></div>
+    <div class="hall-shade2"></div>
+    <div class="hall-sweep"></div>
+    <div class="hall-content">
+      <div class="kick">ROBINHOOD CHAIN · EST. MMXXVI</div>
+      <h1>City has<br><em>citizens.</em></h1>
+      <p class="sub">A private register of 2,222 Agents: automaton citizens of Agent City, cast in obsidian and champagne gold, lit from within by lime. Registration opens before mint, and registered wallets mint first.</p>
+      <div class="ledger">
+        <div class="lrow"><span class="k">SUPPLY</span><span class="v">2,222 AGENTS</span></div>
+        <div class="lrow"><span class="k">CHAIN</span><span class="v">ROBINHOOD · 4663</span></div>
+        <div class="lrow"><span class="k">GTD · REGISTERED</span><span class="v l">FREE · 1 PER WALLET</span></div>
+        <div class="lrow"><span class="k">PUBLIC SALE</span><span class="v g">PAID · $1.50</span></div>
+      </div>
+      <div class="regband">
+        <div class="rb"><span class="k">SEATS CLAIMED</span><span class="n" data-seats-claimed>0</span></div>
+        <div class="rb"><span class="k">SEATS AWAITING NAMES</span><span class="n" data-seats-open>2,222</span></div>
+        <div class="rb wide"><span class="k">REGISTER STATUS</span><span class="n gold" data-reg-status>OPENS SOON</span></div>
+      </div>
     </div>
   </div>
-  <div class="spec"><div class="inner"><img src="/img/sovereign.webp" alt="Sovereign class Agent, obsidian and gold automaton with lime core"><div class="cap"><span>AGENT Nº 0001 · SOVEREIGN</span><b>SPECIMEN PLATE I</b></div></div></div>
+  <div class="cap"><span>AGENT Nº 0001 · SOVEREIGN</span><b>SPECIMEN PLATE I · GRAND HALL</b></div>
 </section>
 
 <section>
@@ -57,11 +68,21 @@
 <section>
   <div class="thead"><h2>Faces of Register</h2><span class="tn">PLATES III · VI</span></div>
   <div class="gallery">
-    <div class="gitem"><img src="/img/agent-1.webp" alt="Officer class Agent in an embroidered coat"><div class="cap"><span>AGENT Nº 0417</span><b>OFFICER</b></div></div>
-    <div class="gitem"><img src="/img/agent-2.webp" alt="Officer class Agent with gold tower fins, arms crossed"><div class="cap"><span>AGENT Nº 1102</span><b>OFFICER</b></div></div>
-    <div class="gitem"><img src="/img/agent-3.webp" alt="Citizen class Agent in a dark suit, hand raised"><div class="cap"><span>AGENT Nº 1688</span><b>CITIZEN</b></div></div>
-    <div class="gitem"><img src="/img/agent-4.webp" alt="Sovereign class Agent seated, wearing a skyline crown"><div class="cap"><span>AGENT Nº 0007</span><b>SOVEREIGN</b></div></div>
+    <div class="gitem" data-lb><img src="/img/agent-1.webp" alt="Officer class Agent in an embroidered coat"><div class="cap"><span>AGENT Nº 0417</span><b>OFFICER</b></div></div>
+    <div class="gitem" data-lb><img src="/img/agent-2.webp" alt="Officer class Agent with gold tower fins, arms crossed"><div class="cap"><span>AGENT Nº 1102</span><b>OFFICER</b></div></div>
+    <div class="gitem" data-lb><img src="/img/agent-3.webp" alt="Citizen class Agent in a dark suit, hand raised"><div class="cap"><span>AGENT Nº 1688</span><b>CITIZEN</b></div></div>
+    <div class="gitem" data-lb><img src="/img/agent-4.webp" alt="Sovereign class Agent seated, wearing a skyline crown"><div class="cap"><span>AGENT Nº 0007</span><b>SOVEREIGN</b></div></div>
   </div>
+</section>
+
+<section>
+  <div class="thead"><h2>Hall of Citizens</h2><span class="tn">SEAT WALL · 2,222 PLATES</span></div>
+  <p class="body">Every seat in Register is a numbered plate on a city wall. Gold marks a seat already claimed on-chain. Dark plates await a name.</p>
+  <div class="wallbox" style="margin-top:20px">
+    <div class="wall" id="seatwall"></div>
+    <div class="cap"><span>PLATES Nº 0001 TO Nº 0144 · A FIRST BAND</span><b data-wall-note>FOUNDING SEATS AWAIT NAMES</b></div>
+  </div>
+  <p class="body" style="margin-top:16px">Seats claimed so far: <b class="gold" data-seats-claimed>0</b> of 2,222. <a href="/register.html">Visit Register desk</a></p>
 </section>
 
 <section class="reg" style="margin-left:0;margin-right:0">
@@ -131,6 +152,8 @@
 <div class="rule"></div>
 <div class="fbot"><span>AGENT CITY · ROBINHOOD CHAIN</span><span>EST. MMXXVI</span></div>
 </footer>
-<script src="/js/site.js?v=1"></script>
+<script src="/js/config.js?v=2"></script>
+<script src="/js/board.js?v=2"></script>
+<script src="/js/site.js?v=2"></script>
 </body>
 </html>
