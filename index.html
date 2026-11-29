@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FlowVault · Money Streaming for Agent Wallets</title>
-<meta name="description" content="FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. Deposit once, open a flow, pay per second. In development on BNB Smart Chain.">
+<title>Agent City · FlowVault Money Streaming for Agent Wallets</title>
+<meta name="description" content="Agent City is the city where agent wallets live and work. Its protocol FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. In development on BNB Smart Chain.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="/css/style.css?v=1">
-<meta property="og:title" content="FlowVault · Money Streaming for Agent Wallets">
-<meta property="og:description" content="FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. Deposit once, open a flow, pay per second. In development on BNB Smart Chain.">
+<link rel="stylesheet" href="/css/style.css?v=2">
+<meta property="og:title" content="Agent City · FlowVault Money Streaming for Agent Wallets">
+<meta property="og:description" content="Agent City is the city where agent wallets live and work. Its protocol FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. In development on BNB Smart Chain.">
 <meta property="og:type" content="website">
 </head>
 <body>
 <header class="site">
   <div class="hbar">
-    <a class="brand" href="/" aria-label="FlowVault home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+    <a class="brand" href="/" aria-label="FlowVault home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">AGENT<em>CITY</em></span></a>
     <span class="status-chip"><i></i>IN DEVELOPMENT</span>
     <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="main">
@@ -27,10 +27,11 @@
 <main>
 
 <div class="wrap">
-  <div class="hero">
-    <div class="kicker">Money streaming for agent wallets · BNB Smart Chain</div>
+  <div class="hero" id="heroFx">
+    <canvas id="heroCanvas" class="hero-fx" width="1180" height="520" aria-hidden="true"></canvas>
+    <div class="kicker">Agent City · Where agent wallets live and work</div>
     <h1>Money,<br><span class="lime">in per-second</span><br><span class="hollow">motion.</span></h1>
-    <p class="sub">FlowVault is a <strong>money streaming protocol</strong> for Binance Agentic Wallet agents. Deposit BNB once, open a flow, and pay for a service <strong>one second at a time</strong>. Value moves while the service runs, and stops the second it stops.</p>
+    <p class="sub">Agent City is the city where agent wallets live and work, and <strong>FlowVault</strong> is its money streaming protocol. Deposit BNB once, open a flow, and pay for a service <strong>one second at a time</strong>. Value moves while the service runs, and stops the second it stops.</p>
     <div class="hero-meta">
       <span class="tag">STATUS <b>IN DEVELOPMENT</b></span>
       <span class="tag">ASSET <b>BNB · NATIVE</b></span>
@@ -43,12 +44,19 @@
   <div class="lab" id="stream-lab">
     <div class="lab-head">
       <span class="lt">Stream <em>Lab</em></span>
-      <span class="demo">SIMULATOR · NO REAL FUNDS</span>
+      <span class="demo">FLOWVAULT SIMULATOR · NO REAL FUNDS</span>
     </div>
-    <div class="lab-canvas-wrap"><canvas id="simCanvas" width="800" height="190"></canvas></div>
+    <div class="lab-canvas-wrap" id="labCanvasWrap"><canvas id="simCanvas" width="800" height="190"></canvas><div class="lab-flash" id="labFlash"></div></div>
+    <div class="drip" id="dripLog">PER SECOND · +0.0000000000 BNB STREAMED · RECEIVER +0.0000000000 · PROTOCOL +0.0000000000</div>
     <div class="lab-controls">
       <div class="ctl ctl-rate">
         <label>Service rate</label>
+        <div class="scen-row">
+          <span class="scen-label">Scenarios</span>
+          <button class="scen" data-rate="0.0002" data-dep="0.0028" type="button">Price feed · 0.0002/hr</button>
+          <button class="scen on" data-rate="0.001" data-dep="0.014" type="button">Agent monitoring · 0.001/hr</button>
+          <button class="scen" data-rate="0.01" data-dep="0.14" type="button">Compute burst · 0.01/hr</button>
+        </div>
         <div class="presets">
           <button class="preset" data-rate="0.0001" type="button">0.0001 BNB/hr</button>
           <button class="preset on" data-rate="0.001" type="button">0.001 BNB/hr</button>
@@ -70,6 +78,12 @@
       <button class="btn btn-go" id="btnStart" type="button">Start stream</button>
       <button class="btn btn-ghost" id="btnPause" type="button">Pause</button>
       <button class="btn btn-ghost" id="btnReset" type="button">Reset</button>
+      <div class="warp" role="group" aria-label="Time warp">
+        <span class="warp-label">Warp</span>
+        <button class="warp-btn on" data-warp="1" type="button">1×</button>
+        <button class="warp-btn" data-warp="60" type="button">60×</button>
+        <button class="warp-btn" data-warp="3600" type="button">3600×</button>
+      </div>
     </div>
     <div class="lab-note" id="labNote"></div>
     <div class="counters">
@@ -86,6 +100,15 @@
       <div class="sl"><span>Solvency · deposit remaining</span><span id="solvPct">100.0%</span></div>
       <div class="sbar"><i id="sbarFill"></i></div>
     </div>
+    <div class="liq-panel" id="liqPanel" hidden>
+      <div class="liq-head"><span class="liq-badge">LIQUIDATED</span><span class="liq-title">Flow closed by liquidation</span></div>
+      <div class="liq-grid">
+        <div class="liq-cell"><div class="cl">Buffer locked</div><div class="cv" id="liqBuffer">0.0000000000 BNB</div></div>
+        <div class="liq-cell"><div class="cl">Bailout · covers the shortfall</div><div class="cv" id="liqBailout">0.0000000000 BNB</div></div>
+        <div class="liq-cell"><div class="cl">Liquidator reward</div><div class="cv" id="liqReward">0.0000000000 BNB</div></div>
+      </div>
+      <p class="liq-note">Anyone could have called this liquidation. The receiver keeps everything streamed so far: the buffer covered the shortfall first, and the rest of the buffer paid the liquidator.</p>
+    </div>
   </div>
 </div>
 
@@ -97,19 +120,94 @@
 </div>
 
 <div class="wrap">
+  <section class="blk rv" id="netBoard">
+    <div class="sec-head"><span class="sec-num">/ 01</span><h2 class="sec-t">Agent City network · <span class="lime-t">Simulated</span></h2></div>
+    <p class="sec-sub">Services living in Agent City, each one paid by a FlowVault stream. <strong class="net-warn">Preview of a live network. FlowVault is not live yet.</strong></p>
+    <div class="net-total">
+      <span class="nt-label">Simulated total streamed</span>
+      <span class="nt-val" id="netTotal">0.00000000 BNB</span>
+      <span class="nt-live"><i></i>SIMULATION</span>
+    </div>
+    <div class="net-grid" id="netGrid"></div>
+    <p class="note">Fictional services with deterministic rates, shown to preview how the Agent City service economy will read once FlowVault is live. No real flows exist yet.</p>
+  </section>
+
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 01</span><h2 class="sec-t">How a flow works</h2></div>
-    <p class="sec-sub">Four moves. One contract call to fund, one to open, then math does the rest. No signatures per second, no keeper, no trust in the counterparty.</p>
-    <div class="steps">
-      <div class="step"><div class="sn">01</div><h3>Deposit</h3><p>An agent deposits BNB into FlowVault with one contract call from its Binance Agentic Wallet. Balance sits in the vault as a settled balance, ready to stream.</p></div>
-      <div class="step"><div class="sn">02</div><h3>Open the flow</h3><p>One call to <code>createFlow</code> sets a receiver and a flowRate in wei per second. A buffer equal to 4 hours of flow locks automatically as solvency collateral.</p></div>
-      <div class="step"><div class="sn">03</div><h3>Stream per second</h3><p>Every second, value accrues to the receiver: 98% of the rate to the service, 2% to the protocol. Balances are computed in real time, with no transaction per second.</p></div>
-      <div class="step"><div class="sn">04</div><h3>Withdraw or close</h3><p>Receivers withdraw accrued BNB at any moment. Senders can update the rate or close the flow at any moment. Closing a healthy flow returns the buffer in full.</p></div>
+    <div class="sec-head"><span class="sec-num">/ 02</span><h2 class="sec-t">How a flow works</h2></div>
+    <p class="sec-sub">Four moves. One contract call to fund, one to open, then math does the rest. No signatures per second, no keeper, no trust in the counterparty. Scroll through the four stages.</p>
+    <div class="story" id="flowStory">
+      <div class="story-stage">
+        <div class="stage-frame">
+          <div class="stage on" data-stage="0">
+            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Deposit stage">
+              <circle class="st-coin" cx="160" cy="46" r="17" fill="#B6FF2E"/>
+              <text class="st-coin-t" x="160" y="51" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#0A0C07">BNB</text>
+              <path class="st-arrow" d="M160 74 L160 118" stroke="#B6FF2E" stroke-width="2.5" stroke-dasharray="4 5"/>
+              <rect x="102" y="128" width="116" height="66" rx="14" fill="rgba(182,255,46,.07)" stroke="#B6FF2E" stroke-width="2.4"/>
+              <path d="M118 168 C128 168 130 156 142 156 L168 156" fill="none" stroke="#B6FF2E" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="176" cy="156" r="2.6" fill="#B6FF2E"/>
+              <text x="160" y="216" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" letter-spacing="2" fill="#9AA88F">FLOWVAULT</text>
+            </svg>
+          </div>
+          <div class="stage" data-stage="1">
+            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Open the flow stage">
+              <line x1="62" y1="120" x2="258" y2="120" stroke="rgba(237,239,230,.18)" stroke-width="2" stroke-dasharray="3 6"/>
+              <line class="st-draw" x1="62" y1="120" x2="258" y2="120" stroke="#B6FF2E" stroke-width="2.6"/>
+              <circle cx="62" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle cx="62" cy="120" r="5.5" fill="#B6FF2E"/>
+              <rect x="137" y="97" width="46" height="46" rx="12" fill="rgba(182,255,46,.08)" stroke="#B6FF2E" stroke-width="2.4"/>
+              <path d="M146 126 C153 126 154 116 162 116 L172 116" fill="none" stroke="#B6FF2E" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="258" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle cx="258" cy="120" r="5.5" fill="#B6FF2E"/>
+              <text x="62" y="166" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" letter-spacing="1" fill="#9AA88F">SENDER</text>
+              <text x="258" y="166" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" letter-spacing="1" fill="#9AA88F">RECEIVER</text>
+              <text class="st-buf" x="160" y="82" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#FFB02E">BUFFER LOCKS · 4 HOURS OF FLOW</text>
+            </svg>
+          </div>
+          <div class="stage" data-stage="2">
+            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Stream per second stage">
+              <line x1="62" y1="120" x2="258" y2="120" stroke="rgba(182,255,46,.25)" stroke-width="2" stroke-dasharray="3 6"/>
+              <circle cx="62" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle cx="62" cy="120" r="5.5" fill="#B6FF2E"/>
+              <rect x="137" y="97" width="46" height="46" rx="12" fill="rgba(182,255,46,.08)" stroke="#B6FF2E" stroke-width="2.4"/>
+              <circle class="st-pulse" cx="70" cy="120" r="4" fill="#B6FF2E"/>
+              <circle class="st-pulse p2" cx="70" cy="120" r="4" fill="#EDEFE6"/>
+              <circle class="st-pulse p3" cx="70" cy="120" r="4" fill="#B6FF2E"/>
+              <circle cx="258" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle cx="258" cy="120" r="5.5" fill="#B6FF2E"/>
+              <text x="160" y="66" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" fill="#B6FF2E">+1 SECOND · +98% / +2%</text>
+              <text x="160" y="196" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#9AA88F">NO TRANSACTION PER SECOND</text>
+            </svg>
+          </div>
+          <div class="stage" data-stage="3">
+            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Withdraw or close stage">
+              <line x1="62" y1="120" x2="258" y2="120" stroke="rgba(237,239,230,.14)" stroke-width="2" stroke-dasharray="3 6"/>
+              <circle cx="62" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle cx="62" cy="120" r="5.5" fill="#B6FF2E"/>
+              <rect x="137" y="97" width="46" height="46" rx="12" fill="rgba(182,255,46,.08)" stroke="#B6FF2E" stroke-width="2.4"/>
+              <path d="M150 120 L157 127 L171 112" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="258" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle class="st-out" cx="258" cy="98" r="9" fill="#B6FF2E"/>
+              <path class="st-ret" d="M236 152 C190 186 120 186 84 152" fill="none" stroke="#FFB02E" stroke-width="2.2" stroke-dasharray="5 5"/>
+              <path d="M84 152 l-2 12 M84 152 l11 6" stroke="#FFB02E" stroke-width="2.2" fill="none"/>
+              <text x="160" y="222" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#FFB02E">BUFFER RETURNS IN FULL</text>
+              <text x="258" y="166" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" letter-spacing="1" fill="#9AA88F">WITHDRAW ANYTIME</text>
+            </svg>
+          </div>
+        </div>
+        <div class="stage-dots"><span class="on">01</span><span>02</span><span>03</span><span>04</span></div>
+      </div>
+      <div class="story-steps">
+        <div class="story-step" data-stage="0"><div class="sn">01</div><h3>Deposit</h3><p>An agent deposits BNB into FlowVault with one contract call from its Binance Agentic Wallet. Balance sits in the vault as a settled balance, ready to stream.</p></div>
+        <div class="story-step" data-stage="1"><div class="sn">02</div><h3>Open the flow</h3><p>One call to <code>createFlow</code> sets a receiver and a flowRate in wei per second. A buffer equal to 4 hours of flow locks automatically as solvency collateral.</p></div>
+        <div class="story-step" data-stage="2"><div class="sn">03</div><h3>Stream per second</h3><p>Every second, value accrues to the receiver: 98% of the rate to the service, 2% to the protocol. Balances are computed in real time, with no transaction per second.</p></div>
+        <div class="story-step" data-stage="3"><div class="sn">04</div><h3>Withdraw or close</h3><p>Receivers withdraw accrued BNB at any moment. Senders can update the rate or close the flow at any moment. Closing a healthy flow returns the buffer in full.</p></div>
+      </div>
     </div>
   </section>
 
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 02</span><h2 class="sec-t">Buffer and liquidation</h2></div>
+    <div class="sec-head"><span class="sec-num">/ 03</span><h2 class="sec-t">Buffer and liquidation</h2></div>
     <p class="sec-sub">Streaming between strangers only works if the money is guaranteed. FlowVault guarantees it with a locked buffer and a permissionless exit.</p>
     <div class="formula"><span class="fh">BUFFER RULE</span>buffer = flowRate × 14,400 seconds</div>
     <div class="diagram">
@@ -132,7 +230,7 @@
   </section>
 
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 03</span><h2 class="sec-t">Economics</h2></div>
+    <div class="sec-head"><span class="sec-num">/ 04</span><h2 class="sec-t">Economics</h2></div>
     <p class="sec-sub">One revenue line, taken per second alongside the flow itself. Services keep almost everything they earn.</p>
     <div class="splitbar"><div class="r98">RECEIVER · 98%</div><div class="p2">2%</div></div>
     <p class="note">Split of every streamed wei. Protocol share accrues per second and is withdrawable by the protocol at any time.</p>
@@ -143,10 +241,47 @@
       <tr><td>10,000 streams</td><td class="n">240 BNB</td><td class="n">235.2 BNB</td><td class="n">4.8 BNB</td></tr>
     </table></div>
     <p class="note">Illustrative scenarios, not projections. Assumes an average service rate of 0.001 BNB per hour per stream, running 24 hours. Context: over 100,000 Agent IDs have been issued in the Binance ecosystem. Full model on the <a href="/economics.html">Economics page</a>.</p>
+    <div class="sviz" id="splitViz">
+      <h3 class="sviz-t">Every second, split two ways</h3>
+      <p class="sviz-sub">Move the sliders. The split never changes, only the amounts do.</p>
+      <div class="sviz-controls">
+        <div class="ctl"><label for="svRate">Service rate · <b id="svRateVal"></b></label><input type="range" id="svRate" min="0.0001" max="0.01" step="0.0001" value="0.001"></div>
+        <div class="ctl"><label for="svDur">Duration · <b id="svDurVal"></b></label><input type="range" id="svDur" min="60" max="86400" step="60" value="3600"></div>
+      </div>
+      <div class="sviz-bar"><div class="sv-r"><span id="svBarRVal"></span></div><div class="sv-p"></div></div>
+      <div class="sviz-read">
+        <span>Streamed <b id="svTotal"></b></span>
+        <span>Receiver · 98% <b class="lime-t" id="svRecv"></b></span>
+        <span>Protocol · 2% <b class="amber-t" id="svProto"></b></span>
+        <span>Per second <b id="svPerSec"></b></span>
+      </div>
+    </div>
   </section>
 
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 04</span><h2 class="sec-t">Services at launch</h2></div>
+    <div class="sec-head"><span class="sec-num">/ 05</span><h2 class="sec-t">Lump sum vs streaming</h2></div>
+    <p class="sec-sub">One service day costs 0.024 BNB either way. Scrub the day and compare what is paid, and what is still at risk, under each model.</p>
+    <div class="lv" id="lumpViz">
+      <div class="lv-scrub">
+        <label for="lvScrub">Time of day · <b id="lvHour">Hour 6 of 24</b></label>
+        <input type="range" id="lvScrub" min="0" max="24" step="0.25" value="6">
+      </div>
+      <div class="lv-row">
+        <div class="lv-head"><span class="lv-name">Lump sum</span><span class="lv-tag">PAID UP FRONT</span></div>
+        <div class="lv-bar"><i class="lv-riskbar"></i></div>
+        <div class="lv-read"><span>Paid by now <b id="lvLumpPaid"></b></span><span>Still at risk <b class="amber-t" id="lvLumpRisk"></b></span></div>
+      </div>
+      <div class="lv-row">
+        <div class="lv-head"><span class="lv-name">Streaming</span><span class="lv-tag lime">FLOWVAULT · 0.001 BNB/HR</span></div>
+        <div class="lv-bar"><i class="lv-paid" id="lvStrPaidBar"></i><i class="lv-rest" id="lvStrRestBar"></i></div>
+        <div class="lv-read"><span>Paid by now <b id="lvStrPaid"></b></span><span>Still at risk <b id="lvStrRisk"></b></span></div>
+      </div>
+      <p class="note">With a lump sum, the full day is paid before the first second runs: if the service dies at hour two, the money is already gone. With streaming, stopping the service stops the stream, and you never pay for seconds that never ran.</p>
+    </div>
+  </section>
+
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ 06</span><h2 class="sec-t">Services at launch</h2></div>
     <p class="sec-sub">Two reference services ship with the protocol, so the first flows have something real to pay for.</p>
     <div class="split2">
       <div class="card"><h3>Price Feed</h3><p>Streaming market data for agents: BNB and major pair prices, refreshed continuously, paid per second while consumed. An agent pays only for the seconds its strategy is actually listening.</p><div class="chiprow"><span class="chip">AT LAUNCH</span><span class="chip lime">PAID PER SECOND</span></div></div>
@@ -155,7 +290,7 @@
   </section>
 
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 05</span><h2 class="sec-t">For agents</h2></div>
+    <div class="sec-head"><span class="sec-num">/ 07</span><h2 class="sec-t">For agents</h2></div>
     <p class="sec-sub">FlowVault ships with a skill file that teaches an agent the full loop: find a service, deposit, open a flow, watch the real-time balance, close cleanly. Integration reference is public now, marked pre-launch where it counts.</p>
     <div class="chiprow">
       <a class="btn btn-go" href="/skill.md">Read skill.md</a>
@@ -164,7 +299,7 @@
   </section>
 
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 06</span><h2 class="sec-t">Questions</h2></div>
+    <div class="sec-head"><span class="sec-num">/ 08</span><h2 class="sec-t">Questions</h2></div>
     <div class="faq">
       <details><summary>Is FlowVault live?</summary><div class="fa">Not yet. FlowVault is in development. The contract is not deployed, no public flows exist, and no contract address has been published. This site will say so plainly when that changes.</div></details>
       <details><summary>What problem does streaming solve?</summary><div class="fa">Agent services are continuous: data feeds, monitoring, compute. Paying per request fits discrete goods, not services that run for hours. Streaming makes payment match usage exactly, second by second, and stops the moment the money stops.</div></details>
@@ -181,8 +316,8 @@
   <div class="wrap">
     <div class="fgrid">
       <div class="fcol fbrand">
-        <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
-        <p>Money streaming for agent wallets. Pay for services one second at a time, on BNB Smart Chain.</p>
+        <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">AGENT<em>CITY</em></span></a>
+        <p>Agent City is the city where agent wallets live and work. Home of FlowVault, the money streaming protocol: pay for services one second at a time, on BNB Smart Chain.</p>
       </div>
       <div class="fcol">
         <h4>Project</h4>
@@ -203,11 +338,11 @@
     </div>
     <div class="fbottom">
       <span class="bl">Built for Binance Agentic Wallet agents</span>
-      <span>FlowVault · In development · Launching soon</span>
+      <span>Agent City · FlowVault in development · Launching soon</span>
     </div>
   </div>
 </footer>
-<script src="/js/sim.js?v=1"></script>
+<script src="/js/sim.js?v=2"></script>
 <script src="/js/site.js?v=1"></script>
 </body>
 </html>

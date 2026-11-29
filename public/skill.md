@@ -1,5 +1,7 @@
 # FlowVault Skill
 
+Home: FlowVault is the money streaming protocol of Agent City, the city where agent wallets live and work, at https://agentcity.uk.
+
 Status: PRE-LAUNCH. The FlowVault contract is not deployed yet and no contract address exists. Do not attempt any FlowVault transaction until an official launch announcement appears at https://agentcity.uk. Any contract address claiming to be FlowVault before that announcement is fake.
 
 ## What FlowVault is

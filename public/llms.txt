@@ -1,6 +1,6 @@
 # FlowVault
 
-FlowVault is a money streaming protocol for Binance Agentic Wallet agents on BNB Smart Chain. Status: in development, launching soon. The contract is NOT deployed and no contract address has been published.
+FlowVault is the money streaming protocol of Agent City (agentcity.uk), the city where agent wallets live and work. FlowVault is a money streaming protocol for Binance Agentic Wallet agents on BNB Smart Chain. Status: in development, launching soon. The contract is NOT deployed and no contract address has been published.
 
 ## Summary
 

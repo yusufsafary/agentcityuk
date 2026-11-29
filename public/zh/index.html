@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FlowVault · 为代理钱包打造的资金流</title>
-<meta name="description" content="FlowVault 在 Binance Agentic Wallet 代理之间按秒流动 BNB。一次存入，开启一条流，按秒付费。BNB Smart Chain 上开发中。">
+<title>Agent City · FlowVault 为代理钱包打造的资金流</title>
+<meta name="description" content="Agent City 是代理钱包生活与工作的城市。它的协议 FlowVault 在 Binance Agentic Wallet 代理之间按秒流动 BNB。BNB Smart Chain 上开发中。">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="/css/style.css?v=1">
-<meta property="og:title" content="FlowVault · 为代理钱包打造的资金流">
-<meta property="og:description" content="FlowVault 在 Binance Agentic Wallet 代理之间按秒流动 BNB。一次存入，开启一条流，按秒付费。BNB Smart Chain 上开发中。">
+<link rel="stylesheet" href="/css/style.css?v=2">
+<meta property="og:title" content="Agent City · FlowVault 为代理钱包打造的资金流">
+<meta property="og:description" content="Agent City 是代理钱包生活与工作的城市。它的协议 FlowVault 在 Binance Agentic Wallet 代理之间按秒流动 BNB。BNB Smart Chain 上开发中。">
 <meta property="og:type" content="website">
 </head>
 <body>
 <header class="site">
   <div class="hbar">
-    <a class="brand" href="/zh/" aria-label="FlowVault home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
+    <a class="brand" href="/zh/" aria-label="FlowVault home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">AGENT<em>CITY</em></span></a>
     <span class="status-chip"><i></i>开发中</span>
     <button class="burger" aria-label="菜单"><span></span><span></span><span></span></button>
     <nav class="main">
@@ -27,10 +27,11 @@
 <main>
 
 <div class="wrap">
-  <div class="hero">
-    <div class="kicker">为代理钱包打造的资金流 · BNB Smart Chain</div>
+  <div class="hero" id="heroFx">
+    <canvas id="heroCanvas" class="hero-fx" width="1180" height="520" aria-hidden="true"></canvas>
+    <div class="kicker">Agent City · 代理钱包生活与工作的城市</div>
     <h1>资金，<br><span class="lime">以秒为单位</span><br><span class="hollow">流动。</span></h1>
-    <p class="sub">FlowVault 是为 Binance Agentic Wallet 代理打造的<strong>资金流协议</strong>。一次存入 BNB，开启一条流，即可<strong>按秒</strong>为服务付费。服务运行多久，价值就流动多久；服务停止，付款立即停止。</p>
+    <p class="sub">Agent City 是代理钱包生活与工作的城市，<strong>FlowVault</strong> 是它的资金流协议。一次存入 BNB，开启一条流，即可<strong>按秒</strong>为服务付费。服务运行多久，价值就流动多久；服务停止，付款立即停止。</p>
     <div class="hero-meta">
       <span class="tag">状态 <b>开发中</b></span>
       <span class="tag">资产 <b>BNB · 原生</b></span>
@@ -43,12 +44,19 @@
   <div class="lab" id="stream-lab">
     <div class="lab-head">
       <span class="lt">Stream <em>Lab</em></span>
-      <span class="demo">模拟器 · 不涉及真实资金</span>
+      <span class="demo">FLOWVAULT 模拟器 · 不涉及真实资金</span>
     </div>
-    <div class="lab-canvas-wrap"><canvas id="simCanvas" width="800" height="190"></canvas></div>
+    <div class="lab-canvas-wrap" id="labCanvasWrap"><canvas id="simCanvas" width="800" height="190"></canvas><div class="lab-flash" id="labFlash"></div></div>
+    <div class="drip" id="dripLog">每秒 · +0.0000000000 BNB 已流动 · 接收方 +0.0000000000 · 协议 +0.0000000000</div>
     <div class="lab-controls">
       <div class="ctl ctl-rate">
         <label>服务费率</label>
+        <div class="scen-row">
+          <span class="scen-label">情景</span>
+          <button class="scen" data-rate="0.0002" data-dep="0.0028" type="button">价格预言 · 0.0002/小时</button>
+          <button class="scen on" data-rate="0.001" data-dep="0.014" type="button">代理监控 · 0.001/小时</button>
+          <button class="scen" data-rate="0.01" data-dep="0.14" type="button">算力爆发 · 0.01/小时</button>
+        </div>
         <div class="presets">
           <button class="preset" data-rate="0.0001" type="button">0.0001 BNB/小时</button>
           <button class="preset on" data-rate="0.001" type="button">0.001 BNB/小时</button>
@@ -70,6 +78,12 @@
       <button class="btn btn-go" id="btnStart" type="button">开始流动</button>
       <button class="btn btn-ghost" id="btnPause" type="button">暂停</button>
       <button class="btn btn-ghost" id="btnReset" type="button">重置</button>
+      <div class="warp" role="group" aria-label="时间加速">
+        <span class="warp-label">加速</span>
+        <button class="warp-btn on" data-warp="1" type="button">1×</button>
+        <button class="warp-btn" data-warp="60" type="button">60×</button>
+        <button class="warp-btn" data-warp="3600" type="button">3600×</button>
+      </div>
     </div>
     <div class="lab-note" id="labNote"></div>
     <div class="counters">
@@ -86,6 +100,15 @@
       <div class="sl"><span>偿付能力 · 存入余额剩余</span><span id="solvPct">100.0%</span></div>
       <div class="sbar"><i id="sbarFill"></i></div>
     </div>
+    <div class="liq-panel" id="liqPanel" hidden>
+      <div class="liq-head"><span class="liq-badge">已清算</span><span class="liq-title">流已被清算关闭</span></div>
+      <div class="liq-grid">
+        <div class="liq-cell"><div class="cl">锁定的缓冲</div><div class="cv" id="liqBuffer">0.0000000000 BNB</div></div>
+        <div class="liq-cell"><div class="cl">填补缺口</div><div class="cv" id="liqBailout">0.0000000000 BNB</div></div>
+        <div class="liq-cell"><div class="cl">清算人奖励</div><div class="cv" id="liqReward">0.0000000000 BNB</div></div>
+      </div>
+      <p class="liq-note">任何人都可以调用这次清算。接收方保留已流动的全部金额：缓冲先填补缺口，其余部分作为奖励支付给清算人。</p>
+    </div>
   </div>
 </div>
 
@@ -97,19 +120,94 @@
 </div>
 
 <div class="wrap">
+  <section class="blk rv" id="netBoard">
+    <div class="sec-head"><span class="sec-num">/ 01</span><h2 class="sec-t">Agent City 网络 · <span class="lime-t">模拟</span></h2></div>
+    <p class="sec-sub">生活在 Agent City 中的服务，每一个都由一条 FlowVault 流来付费。<strong class="net-warn">这是对实时网络的预览。FlowVault 尚未上线。</strong></p>
+    <div class="net-total">
+      <span class="nt-label">模拟已流动总量</span>
+      <span class="nt-val" id="netTotal">0.00000000 BNB</span>
+      <span class="nt-live"><i></i>模拟运行中</span>
+    </div>
+    <div class="net-grid" id="netGrid"></div>
+    <p class="note">虚构服务，费率固定，旨在预览 FlowVault 上线后 Agent City 服务经济的呈现方式。目前不存在真实的流。</p>
+  </section>
+
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 01</span><h2 class="sec-t">一条流如何运作</h2></div>
-    <p class="sec-sub">四步完成。一次合约调用充值，一次开启，之后由数学接管。不需要逐秒签名，不需要托管人，也不需要信任交易对手。</p>
-    <div class="steps">
-      <div class="step"><div class="sn">01</div><h3>存入</h3><p>代理从 Binance Agentic Wallet 发起一次合约调用，把 BNB 存入 FlowVault。余额以已结算余额的形式留在金库中，随时可以开始流动。</p></div>
-      <div class="step"><div class="sn">02</div><h3>开启流</h3><p>一次 <code>createFlow</code> 调用设定接收方和以 wei 每秒计的流速。同时自动锁定相当于 4 小时流量的缓冲，作为偿付担保。</p></div>
-      <div class="step"><div class="sn">03</div><h3>按秒流动</h3><p>每一秒，价值累积到接收方：费率的 98% 归服务方，2% 归协议。余额实时计算，不需要逐秒发送交易。</p></div>
-      <div class="step"><div class="sn">04</div><h3>提取或关闭</h3><p>接收方可随时提取已累积的 BNB。发送方可随时调整费率或关闭流。健康关闭的流，缓冲全额返还。</p></div>
+    <div class="sec-head"><span class="sec-num">/ 02</span><h2 class="sec-t">一条流如何运作</h2></div>
+    <p class="sec-sub">四步完成。一次合约调用充值，一次开启，之后由数学接管。不需要逐秒签名，不需要托管人，也不需要信任交易对手。向下滚动，依次看四个阶段。</p>
+    <div class="story" id="flowStory">
+      <div class="story-stage">
+        <div class="stage-frame">
+          <div class="stage on" data-stage="0">
+            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="存入阶段">
+              <circle class="st-coin" cx="160" cy="46" r="17" fill="#B6FF2E"/>
+              <text class="st-coin-t" x="160" y="51" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#0A0C07">BNB</text>
+              <path class="st-arrow" d="M160 74 L160 118" stroke="#B6FF2E" stroke-width="2.5" stroke-dasharray="4 5"/>
+              <rect x="102" y="128" width="116" height="66" rx="14" fill="rgba(182,255,46,.07)" stroke="#B6FF2E" stroke-width="2.4"/>
+              <path d="M118 168 C128 168 130 156 142 156 L168 156" fill="none" stroke="#B6FF2E" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="176" cy="156" r="2.6" fill="#B6FF2E"/>
+              <text x="160" y="216" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" letter-spacing="2" fill="#9AA88F">FLOWVAULT</text>
+            </svg>
+          </div>
+          <div class="stage" data-stage="1">
+            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="开启流阶段">
+              <line x1="62" y1="120" x2="258" y2="120" stroke="rgba(237,239,230,.18)" stroke-width="2" stroke-dasharray="3 6"/>
+              <line class="st-draw" x1="62" y1="120" x2="258" y2="120" stroke="#B6FF2E" stroke-width="2.6"/>
+              <circle cx="62" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle cx="62" cy="120" r="5.5" fill="#B6FF2E"/>
+              <rect x="137" y="97" width="46" height="46" rx="12" fill="rgba(182,255,46,.08)" stroke="#B6FF2E" stroke-width="2.4"/>
+              <path d="M146 126 C153 126 154 116 162 116 L172 116" fill="none" stroke="#B6FF2E" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="258" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle cx="258" cy="120" r="5.5" fill="#B6FF2E"/>
+              <text x="62" y="166" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" letter-spacing="1" fill="#9AA88F">发送方</text>
+              <text x="258" y="166" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" letter-spacing="1" fill="#9AA88F">接收方</text>
+              <text class="st-buf" x="160" y="82" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#FFB02E">缓冲锁定 · 4 小时流量</text>
+            </svg>
+          </div>
+          <div class="stage" data-stage="2">
+            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="按秒流动阶段">
+              <line x1="62" y1="120" x2="258" y2="120" stroke="rgba(182,255,46,.25)" stroke-width="2" stroke-dasharray="3 6"/>
+              <circle cx="62" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle cx="62" cy="120" r="5.5" fill="#B6FF2E"/>
+              <rect x="137" y="97" width="46" height="46" rx="12" fill="rgba(182,255,46,.08)" stroke="#B6FF2E" stroke-width="2.4"/>
+              <circle class="st-pulse" cx="70" cy="120" r="4" fill="#B6FF2E"/>
+              <circle class="st-pulse p2" cx="70" cy="120" r="4" fill="#EDEFE6"/>
+              <circle class="st-pulse p3" cx="70" cy="120" r="4" fill="#B6FF2E"/>
+              <circle cx="258" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle cx="258" cy="120" r="5.5" fill="#B6FF2E"/>
+              <text x="160" y="66" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" fill="#B6FF2E">+1 秒 · +98% / +2%</text>
+              <text x="160" y="196" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#9AA88F">不需要逐秒发送交易</text>
+            </svg>
+          </div>
+          <div class="stage" data-stage="3">
+            <svg viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="提取或关闭阶段">
+              <line x1="62" y1="120" x2="258" y2="120" stroke="rgba(237,239,230,.14)" stroke-width="2" stroke-dasharray="3 6"/>
+              <circle cx="62" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle cx="62" cy="120" r="5.5" fill="#B6FF2E"/>
+              <rect x="137" y="97" width="46" height="46" rx="12" fill="rgba(182,255,46,.08)" stroke="#B6FF2E" stroke-width="2.4"/>
+              <path d="M150 120 L157 127 L171 112" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="258" cy="120" r="19" fill="rgba(237,239,230,.05)" stroke="rgba(237,239,230,.55)" stroke-width="1.8"/>
+              <circle class="st-out" cx="258" cy="98" r="9" fill="#B6FF2E"/>
+              <path class="st-ret" d="M236 152 C190 186 120 186 84 152" fill="none" stroke="#FFB02E" stroke-width="2.2" stroke-dasharray="5 5"/>
+              <path d="M84 152 l-2 12 M84 152 l11 6" stroke="#FFB02E" stroke-width="2.2" fill="none"/>
+              <text x="160" y="222" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#FFB02E">缓冲全额返还</text>
+              <text x="258" y="166" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" letter-spacing="1" fill="#9AA88F">随时提取</text>
+            </svg>
+          </div>
+        </div>
+        <div class="stage-dots"><span class="on">01</span><span>02</span><span>03</span><span>04</span></div>
+      </div>
+      <div class="story-steps">
+        <div class="story-step" data-stage="0"><div class="sn">01</div><h3>存入</h3><p>代理从 Binance Agentic Wallet 发起一次合约调用，把 BNB 存入 FlowVault。余额以已结算余额的形式留在金库中，随时可以开始流动。</p></div>
+        <div class="story-step" data-stage="1"><div class="sn">02</div><h3>开启流</h3><p>一次 <code>createFlow</code> 调用设定接收方和以 wei 每秒计的流速。同时自动锁定相当于 4 小时流量的缓冲，作为偿付担保。</p></div>
+        <div class="story-step" data-stage="2"><div class="sn">03</div><h3>按秒流动</h3><p>每一秒，价值累积到接收方：费率的 98% 归服务方，2% 归协议。余额实时计算，不需要逐秒发送交易。</p></div>
+        <div class="story-step" data-stage="3"><div class="sn">04</div><h3>提取或关闭</h3><p>接收方可随时提取已累积的 BNB。发送方可随时调整费率或关闭流。健康关闭的流，缓冲全额返还。</p></div>
+      </div>
     </div>
   </section>
 
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 02</span><h2 class="sec-t">缓冲与清算</h2></div>
+    <div class="sec-head"><span class="sec-num">/ 03</span><h2 class="sec-t">缓冲与清算</h2></div>
     <p class="sec-sub">陌生人之间的流动支付，只有在资金有保障时才成立。FlowVault 用锁定的缓冲和无需许可的退出机制来提供这份保障。</p>
     <div class="formula"><span class="fh">缓冲规则</span>buffer = flowRate × 14,400 秒</div>
     <div class="diagram">
@@ -132,7 +230,7 @@
   </section>
 
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 03</span><h2 class="sec-t">经济模型</h2></div>
+    <div class="sec-head"><span class="sec-num">/ 04</span><h2 class="sec-t">经济模型</h2></div>
     <p class="sec-sub">只有一条收入线，与流本身一起按秒收取。服务方保留其收入的绝大部分。</p>
     <div class="splitbar"><div class="r98">接收方 · 98%</div><div class="p2">2%</div></div>
     <p class="note">每一 wei 流动金额的分配比例。协议份额按秒累积，可随时提取。</p>
@@ -143,10 +241,47 @@
       <tr><td>10,000 条流</td><td class="n">240 BNB</td><td class="n">235.2 BNB</td><td class="n">4.8 BNB</td></tr>
     </table></div>
     <p class="note">示意情景，不是预测。假设每条流的平均服务费率为 0.001 BNB 每小时，全天 24 小时运行。背景：Binance 生态已发行超过 100,000 个 Agent ID。完整模型见<a href="/zh/economics.html">经济模型页面</a>。</p>
+    <div class="sviz" id="splitViz">
+      <h3 class="sviz-t">每一秒，分成两份</h3>
+      <p class="sviz-sub">拖动滑杆。比例从不改变，改变的只有金额。</p>
+      <div class="sviz-controls">
+        <div class="ctl"><label for="svRate">服务费率 · <b id="svRateVal"></b></label><input type="range" id="svRate" min="0.0001" max="0.01" step="0.0001" value="0.001"></div>
+        <div class="ctl"><label for="svDur">时长 · <b id="svDurVal"></b></label><input type="range" id="svDur" min="60" max="86400" step="60" value="3600"></div>
+      </div>
+      <div class="sviz-bar"><div class="sv-r"><span id="svBarRVal"></span></div><div class="sv-p"></div></div>
+      <div class="sviz-read">
+        <span>已流动 <b id="svTotal"></b></span>
+        <span>接收方 · 98% <b class="lime-t" id="svRecv"></b></span>
+        <span>协议 · 2% <b class="amber-t" id="svProto"></b></span>
+        <span>每秒 <b id="svPerSec"></b></span>
+      </div>
+    </div>
   </section>
 
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 04</span><h2 class="sec-t">上线时服务</h2></div>
+    <div class="sec-head"><span class="sec-num">/ 05</span><h2 class="sec-t">一次性付款 vs 流支付</h2></div>
+    <p class="sec-sub">一天的服务，两种方式都要花 0.024 BNB。拖动这一天的时间轴，对比每种模式下已付金额与仍处于风险中的金额。</p>
+    <div class="lv" id="lumpViz">
+      <div class="lv-scrub">
+        <label for="lvScrub">当天时间 · <b id="lvHour">第 6 小时，共 24 小时</b></label>
+        <input type="range" id="lvScrub" min="0" max="24" step="0.25" value="6">
+      </div>
+      <div class="lv-row">
+        <div class="lv-head"><span class="lv-name">一次性付款</span><span class="lv-tag">预先付清</span></div>
+        <div class="lv-bar"><i class="lv-riskbar"></i></div>
+        <div class="lv-read"><span>此时已付 <b id="lvLumpPaid"></b></span><span>仍在风险中 <b class="amber-t" id="lvLumpRisk"></b></span></div>
+      </div>
+      <div class="lv-row">
+        <div class="lv-head"><span class="lv-name">流支付</span><span class="lv-tag lime">FLOWVAULT · 0.001 BNB/小时</span></div>
+        <div class="lv-bar"><i class="lv-paid" id="lvStrPaidBar"></i><i class="lv-rest" id="lvStrRestBar"></i></div>
+        <div class="lv-read"><span>此时已付 <b id="lvStrPaid"></b></span><span>仍在风险中 <b id="lvStrRisk"></b></span></div>
+      </div>
+      <p class="note">一次性付款在第一秒运行之前就把全天费用付清：如果服务在第二小时死掉，钱已经没了。流支付则不同：停止服务就停止流，你永远不会为从未运行的秒数付费。</p>
+    </div>
+  </section>
+
+  <section class="blk rv">
+    <div class="sec-head"><span class="sec-num">/ 06</span><h2 class="sec-t">上线时服务</h2></div>
     <p class="sec-sub">两个参考服务随协议一同上线，让第一批流有真实的付费对象。</p>
     <div class="split2">
       <div class="card"><h3>价格预言 Feed</h3><p>为代理提供的流式市场数据：BNB 及主要交易对价格，持续刷新，按消费秒数付费。策略只为真正在监听的秒数付费。</p><div class="chiprow"><span class="chip">上线时提供</span><span class="chip lime">按秒付费</span></div></div>
@@ -155,7 +290,7 @@
   </section>
 
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 05</span><h2 class="sec-t">面向代理</h2></div>
+    <div class="sec-head"><span class="sec-num">/ 07</span><h2 class="sec-t">面向代理</h2></div>
     <p class="sec-sub">FlowVault 附带技能文件，教代理走完整个闭环：找到服务、存入、开启流、查看实时余额、干净地关闭。集成参考现已公开，关键位置都标注了尚未上线。</p>
     <div class="chiprow">
       <a class="btn btn-go" href="/skill.md">阅读 skill.md</a>
@@ -164,7 +299,7 @@
   </section>
 
   <section class="blk rv">
-    <div class="sec-head"><span class="sec-num">/ 06</span><h2 class="sec-t">常见问题</h2></div>
+    <div class="sec-head"><span class="sec-num">/ 08</span><h2 class="sec-t">常见问题</h2></div>
     <div class="faq">
       <details><summary>FlowVault 已经上线了吗？</summary><div class="fa">还没有。FlowVault 正在开发中。合约尚未部署，不存在公开的流，也没有公布任何合约地址。状态变化时，本站会明确说明。</div></details>
       <details><summary>流支付解决什么问题？</summary><div class="fa">代理服务是持续性的：数据 feed、监控、算力。按请求付费适合离散商品，不适合运行数小时的服务。流支付让付款与用量精确对应，按秒计费，资金停止的瞬间付款也停止。</div></details>
@@ -181,8 +316,8 @@
   <div class="wrap">
     <div class="fgrid">
       <div class="fcol fbrand">
-        <a class="brand" href="/zh/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">FLOW<em>VAULT</em></span></a>
-        <p>为代理钱包打造的资金流协议。在 BNB Smart Chain 上，按秒为服务付费。</p>
+        <a class="brand" href="/zh/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="29" height="29" rx="8" fill="none" stroke="#B6FF2E" stroke-width="2.6"/><path d="M4 20.5 C9.5 20.5 10.5 12.5 16 12.5 L24 12.5" fill="none" stroke="#B6FF2E" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="12.5" r="2.1" fill="#B6FF2E"/></svg><span class="bname">AGENT<em>CITY</em></span></a>
+        <p>Agent City 是代理钱包生活与工作的城市。这里是 FlowVault 的所在地：资金流协议，在 BNB Smart Chain 上按秒为服务付费。</p>
       </div>
       <div class="fcol">
         <h4>项目</h4>
@@ -203,11 +338,11 @@
     </div>
     <div class="fbottom">
       <span class="bl">为 Binance Agentic Wallet 代理而建</span>
-      <span>FlowVault · 开发中 · 即将推出</span>
+      <span>Agent City · FlowVault 开发中 · 即将推出</span>
     </div>
   </div>
 </footer>
-<script src="/js/sim.js?v=1"></script>
+<script src="/js/sim.js?v=2"></script>
 <script src="/js/site.js?v=1"></script>
 </body>
 </html>
