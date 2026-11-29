@@ -313,11 +313,6 @@
         var dt = Math.min(0.1, (ts - state.lastTs) / 1000);
         state.elapsed += dt * state.warp;
         state.skyAcc += dt * state.warp;
-        var wholeSec = Math.floor(state.skyAcc);
-        if (wholeSec > 0) {
-          state.skyAcc -= wholeSec;
-          if (window.FVSky) window.FVSky.paidSecond(wholeSec);
-        }
         stepParticles(dt);
         if (state.elapsed - state.lastDripElapsed >= 1) updateDrip();
         var c = currentCompute();
@@ -514,114 +509,6 @@
     } else {
       heroStart();
     }
-  }
-
-  /* ================= hero skyline =================
-     Procedural city silhouette along the hero bottom edge. Windows light up
-     as the Stream Lab pays simulated seconds (window.FVSky.paidSecond),
-     and slowly dim back when the stream is idle. */
-  var skyCanvas = document.getElementById("skyCanvas");
-  if (skyCanvas) {
-    var sctx = skyCanvas.getContext("2d");
-    var SW = 0, SH = 0, SDPR = 1;
-    var buildings = [], litQueue = 0;
-    var skyVisible = true, skyRaf = null, skyLastTs = null;
-    var rngState = 987654321;
-    function rnd() { rngState = (rngState * 1103515245 + 12345) & 0x7fffffff; return rngState / 0x7fffffff; }
-
-    function skyBuild() {
-      buildings = [];
-      var x = -6;
-      while (x < SW + 12) {
-        var bw = 26 + rnd() * 42;
-        var bh = 24 + rnd() * Math.max(18, SH - 36);
-        var wins = [];
-        var cols = Math.max(1, Math.floor((bw - 8) / 10));
-        var rows = Math.max(1, Math.floor((bh - 9) / 12));
-        for (var cx = 0; cx < cols; cx++) {
-          for (var cy = 0; cy < rows; cy++) {
-            var pre = rnd() < 0.16;
-            wins.push({ x: x + 6 + cx * 10, y: SH - bh + 7 + cy * 12, b: pre ? 0.5 : 0, base: pre ? 0.5 : 0 });
-          }
-        }
-        buildings.push({ x: x, w: bw, h: bh, wins: wins });
-        x += bw + 3 + rnd() * 7;
-      }
-    }
-    function skyLight(n) {
-      var dark = [];
-      buildings.forEach(function (bd) {
-        bd.wins.forEach(function (w) { if (w.b < 0.9) dark.push(w); });
-      });
-      for (var i = 0; i < n && dark.length; i++) {
-        var idx = Math.floor(Math.random() * dark.length);
-        dark[idx].b = 1; dark[idx].base = 0;
-        dark.splice(idx, 1);
-      }
-    }
-    function skyDraw(dt) {
-      if (!SW) return;
-      var st = window.FVSim.state();
-      var streaming = !!(st && st.running && !st.liquidated);
-      if (litQueue > 0) {
-        var take = Math.min(litQueue, 140);
-        skyLight(take);
-        litQueue -= take;
-      }
-      sctx.clearRect(0, 0, SW, SH);
-      for (var i = 0; i < buildings.length; i++) {
-        var bd = buildings[i];
-        sctx.fillStyle = "#11150C";
-        sctx.fillRect(bd.x, SH - bd.h, bd.w, bd.h);
-        sctx.fillStyle = "rgba(182,255,46,.30)";
-        sctx.fillRect(bd.x, SH - bd.h, bd.w, 1.4);
-        for (var j = 0; j < bd.wins.length; j++) {
-          var w = bd.wins[j];
-          if (!streaming && dt > 0 && w.b > w.base) {
-            w.b = Math.max(w.base, w.b - dt * 0.045);
-          }
-          if (w.b > 0.02) {
-            sctx.fillStyle = "rgba(182,255,46," + (w.b * 0.95).toFixed(3) + ")";
-            sctx.fillRect(w.x, w.y, 3.4, 5);
-          }
-        }
-      }
-      sctx.fillStyle = "rgba(182,255,46,.16)";
-      sctx.fillRect(0, SH - 1, SW, 1);
-    }
-    function skyLoop(ts) {
-      if (!skyVisible || document.hidden) { skyRaf = null; skyLastTs = null; return; }
-      var dt = skyLastTs == null ? 0.016 : Math.min(0.05, (ts - skyLastTs) / 1000);
-      skyLastTs = ts;
-      skyDraw(dt);
-      skyRaf = requestAnimationFrame(skyLoop);
-    }
-    function skyStart() {
-      if (skyRaf == null && !REDUCED) skyRaf = requestAnimationFrame(skyLoop);
-    }
-    function skyResize() {
-      SDPR = Math.min(2, window.devicePixelRatio || 1);
-      SW = skyCanvas.clientWidth; SH = skyCanvas.clientHeight;
-      skyCanvas.width = SW * SDPR; skyCanvas.height = SH * SDPR;
-      sctx.setTransform(SDPR, 0, 0, SDPR, 0, 0);
-      skyBuild();
-      if (REDUCED) skyDraw(0);
-    }
-    window.FVSky = { paidSecond: function (n) { litQueue += n; } };
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        skyVisible = entries[0].isIntersecting;
-        if (skyVisible) skyStart();
-      }, { threshold: 0.02 }).observe(skyCanvas);
-    }
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) skyStart(); });
-    var skyResizeT = null;
-    window.addEventListener("resize", function () {
-      clearTimeout(skyResizeT);
-      skyResizeT = setTimeout(skyResize, 180);
-    });
-    skyResize();
-    if (!REDUCED) skyStart();
   }
 
   /* ================= live on-chain board ================= */

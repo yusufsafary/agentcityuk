@@ -296,11 +296,11 @@ html.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ticker-track{animation:none}}
 
 /* ---------- homepage v2 · Agent City (additive, homepage-scoped) ---------- */
-.hero{position:relative}
+.hero{position:relative;overflow:hidden}
 .hero-fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
   -webkit-mask-image:radial-gradient(115% 100% at 50% 38%,#000 52%,transparent 96%);
   mask-image:radial-gradient(115% 100% at 50% 38%,#000 52%,transparent 96%)}
-.hero>:not(.hero-fx){position:relative;z-index:1}
+.hero>:not(.hero-fx):not(.hero-bg){position:relative;z-index:1}
 .lime-t{color:var(--lime)}
 .amber-t{color:var(--warn)}
 
@@ -429,9 +429,7 @@ html.js .rv.in{opacity:1;transform:none}
   .stage .st-draw{stroke-dashoffset:0}
 }
 
-/* ---------- homepage v3 · skyline + editorial section headers ---------- */
-.hero-sky{display:block;width:100%;height:104px;margin-top:38px}
-@media (max-width:560px){.hero-sky{height:82px;margin-top:30px}}
+/* ---------- homepage v3 · editorial section headers ---------- */
 .sec-head.hp{display:block;margin-bottom:14px}
 .sec-kick{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage2)}
 .sec-head.hp .sec-num{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;color:#0A0C07;background:var(--lime);border-radius:7px;padding:3px 8px}
@@ -447,3 +445,33 @@ a.chip{text-decoration:none}
 .lv-cell .cl{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.13em;color:var(--sage);text-transform:uppercase}
 .lv-cell .cv{font-family:"Space Mono",monospace;font-variant-numeric:tabular-nums;font-size:16.5px;color:var(--bone);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .lv-cell .cv a{color:var(--lime)}
+
+/* ---------- v5 · Agent Skill button + real hero city ---------- */
+.sglyph{font-family:"Space Mono",monospace;font-weight:700;letter-spacing:-.04em}
+nav.main a.skillbtn{
+  background:var(--lime);color:#0A0C07;font-weight:700;border-radius:999px;
+  padding:8px 15px;margin-left:6px;text-decoration:none;
+}
+nav.main a.skillbtn .sglyph{margin-right:7px}
+nav.main a.skillbtn:hover{background:var(--lime-dim);color:#0A0C07;text-decoration:none}
+@media (max-width:900px){
+  nav.main a.skillbtn{margin:10px 0 6px;padding:13px 15px;font-size:16px;text-align:center;border-bottom:none}
+}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hero-bg img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center 72%;
+  animation:heroZoom 24s ease-in-out infinite alternate;
+}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(10,12,7,.68) 0%,rgba(10,12,7,.30) 34%,rgba(10,12,7,.16) 60%,rgba(10,12,7,.90) 100%),
+    linear-gradient(96deg,rgba(10,12,7,.92) 0%,rgba(10,12,7,.74) 44%,rgba(10,12,7,.34) 74%,rgba(10,12,7,.44) 100%);
+}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.hero-bg img{animation:none}}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-cta .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 26px;font-size:16px;text-decoration:none}
+.hero-cta .btn .sglyph{margin-right:9px}
+.hero-cta .btn-ghost{background:rgba(10,12,7,.55)}
+@media (max-width:560px){.hero-cta .btn{flex:1 1 auto}}
