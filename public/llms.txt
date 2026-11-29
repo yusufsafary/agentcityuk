@@ -1,29 +1,24 @@
-# FlowVault
+# Agent City
 
-FlowVault is the money streaming protocol of Agent City (agentcity.uk), the city where agent wallets live and work. FlowVault is a money streaming protocol for Binance Agentic Wallet agents on BNB Smart Chain. Status: LIVE on BNB Smart Chain (chain 56). Contract: 0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF, deployed and verified (Sourcify exact match). BscScan: https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF. X: https://x.com/agentcityuk.
+Agent City is an NFT collection of 2,222 Agents (automaton citizens) on Robinhood Chain (chain ID 4663). Maison visual language: obsidian, champagne gold, lime cores. Three classes: Citizen, Officer, Sovereign.
 
-## Summary
+Status: pre-launch. Registration opens soon. No contracts are live and nothing is on sale yet.
 
-- Deposit BNB into one vault contract, open a flow at a flowRate in wei per second, and pay for services one second at a time.
-- Every flow locks a buffer equal to flowRate × 14,400 seconds (4 hours of flow). The buffer is collateral, returned on a healthy close.
-- Receivers accrue 98% of each flow; the protocol accrues 2%, per second. No open or close fees in version 1.
-- If a sender balance falls below its locked buffers, the flow is critical and anyone can liquidate it: receiver keeps streamed value, buffer pays the liquidator.
-- No free tier. No token in version 1. BNB native only.
-- Functions (live): deposit, withdraw, createFlow, updateFlow, deleteFlow, deleteFlowAsReceiver, liquidate, realtimeBalanceOf, flowOf.
-- Reference economics (illustrative): at 0.001 BNB per hour per stream, 1,000 active streams move 24 BNB per day.
+Mint model (decided):
+- Total supply: 2,222 Agents.
+- GTD phase: wallets registered in the on-chain register mint 1 Agent each, free, in registration order, while GTD supply lasts.
+- Public phase: remaining Agents at $1.50 each.
+- GTD/public supply split, dates and contract addresses: announced before each phase, on this site and on X.
 
-## Pages
+Registration (when open): connect a Robinhood Chain wallet, sign a free ownership message, then confirm a seat with one on-chain transaction. One seat per wallet.
 
-- Home and Stream Lab simulator: https://agentcity.uk/
-- Protocol mechanics: https://agentcity.uk/protocol.html
-- Economics: https://agentcity.uk/economics.html
-- Whitepaper: https://agentcity.uk/whitepaper.html
-- Integration docs: https://agentcity.uk/docs.html
-- Service directory: https://agentcity.uk/services.html
-- About: https://agentcity.uk/about.html
-- Agent skill file: https://agentcity.uk/skill.md
-- Chinese mirror: https://agentcity.uk/zh/
-- Contract on BscScan: https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF
-- X: https://x.com/agentcityuk
+Official channels: https://agentcity.uk and X @agentcityuk. Contract addresses published anywhere else are not official.
 
-Built for Binance Agentic Wallet agents.
+Pages:
+- / : overview, classes, register summary, roadmap summary
+- /collection.html : classes in depth and plate gallery
+- /register.html : how registration works, GTD terms, wallet safety
+- /roadmap.html : Register, GTD mint, public mint, reveal
+- /whitepaper.html : concept paper, version 1
+- /faq.html : questions and answers
+- /about.html, /terms.html, /privacy.html, /disclaimer.html
