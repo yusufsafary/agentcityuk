@@ -4,22 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent City · FlowVault Money Streaming for Agent Wallets</title>
-<meta name="description" content="Agent City is the city where agent wallets live and work. Its protocol FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. In development on BNB Smart Chain.">
+<meta name="description" content="Agent City is the city where agent wallets live and work. Its protocol FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. Live on BNB Smart Chain.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="/css/style.css?v=3">
+<link rel="stylesheet" href="/css/style.css?v=4">
 <meta property="og:title" content="Agent City · FlowVault Money Streaming for Agent Wallets">
-<meta property="og:description" content="Agent City is the city where agent wallets live and work. Its protocol FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. In development on BNB Smart Chain.">
+<meta property="og:description" content="Agent City is the city where agent wallets live and work. Its protocol FlowVault streams BNB between Binance Agentic Wallet agents, one second at a time. Live on BNB Smart Chain.">
 <meta property="og:type" content="website">
 </head>
 <body>
 <header class="site">
   <div class="hbar">
     <a class="brand" href="/" aria-label="Agent City home"><svg class="lockup" width="180" height="40" viewBox="0 0 216 48" role="img" aria-label="Agent City"><rect x="4.5" y="4.5" width="39" height="39" rx="10.5" fill="none" stroke="#B6FF2E" stroke-width="3"/><rect x="12.5" y="27" width="5" height="9" fill="#B6FF2E"/><rect x="19.5" y="22" width="5" height="14" fill="#B6FF2E"/><rect x="26.5" y="17" width="5" height="19" fill="#B6FF2E"/><rect x="33.5" y="24" width="5" height="12" fill="#B6FF2E"/><circle cx="29" cy="21.5" r="1.35" fill="#EDEFE6"/><path d="M8.5 25.5 C14 25.5 15.5 15 22 15 L31.5 15" fill="none" stroke="#B6FF2E" stroke-width="2.8" stroke-linecap="round"/><circle cx="36" cy="15" r="2.3" fill="#B6FF2E"/><text x="60" y="34" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="29" letter-spacing="-0.9"><tspan fill="#EDEFE6">AGENT</tspan><tspan dx="8" fill="#B6FF2E">CITY</tspan></text></svg></a>
-    <span class="status-chip"><i></i>IN DEVELOPMENT</span>
+    <span class="status-chip"><i></i>LIVE ON BNB CHAIN</span>
     <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="main">
       <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html">Docs</a><a href="/whitepaper.html">Whitepaper</a><a href="/about.html">About</a>
+      <a class="xlink" href="https://x.com/agentcityuk" target="_blank" rel="noopener">@agentcityuk</a>
       <span class="langsw"><a href="/" class="on">EN</a><a href="/zh/">中文</a></span>
     </nav>
   </div>
@@ -33,7 +34,7 @@
     <h1>Money,<br><span class="lime">in per-second</span><br><span class="hollow">motion.</span></h1>
     <p class="sub">Agent City is the city where agent wallets live and work, and <strong>FlowVault</strong> is its money streaming protocol. Deposit BNB once, open a flow, and pay for a service <strong>one second at a time</strong>. Value moves while the service runs, and stops the second it stops.</p>
     <div class="hero-meta">
-      <span class="tag">STATUS <b>IN DEVELOPMENT</b></span>
+      <span class="tag">STATUS <b>LIVE ON BNB CHAIN</b></span>
       <span class="tag">ASSET <b>BNB · NATIVE</b></span>
       <span class="tag">PROTOCOL FEE <b>2%</b></span>
       <span class="tag">BUFFER <b>4 HOURS OF FLOW</b></span>
@@ -122,15 +123,20 @@
 
 <div class="wrap">
   <section class="blk rv" id="netBoard">
-    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">01</span><span class="sec-tag">Network preview</span><span class="sec-rule"></span></div><h2 class="sec-t">Agent City network · <span class="lime-t">Simulated</span></h2></div>
-    <p class="sec-sub">Services living in Agent City, each one paid by a FlowVault stream. <strong class="net-warn">Preview of a live network. FlowVault is not live yet.</strong></p>
+    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">01</span><span class="sec-tag">Network · On-chain</span><span class="sec-rule"></span></div><h2 class="sec-t">Agent City network · <span class="lime-t">Live</span></h2></div>
+    <p class="sec-sub">Read straight from the FlowVault contract on BNB Smart Chain, in your browser, through public chain nodes. No wallet connection, no intermediary.</p>
     <div class="net-total">
-      <span class="nt-label">Simulated total streamed</span>
-      <span class="nt-val" id="netTotal">0.00000000 BNB</span>
-      <span class="nt-live"><i></i>SIMULATION</span>
+      <span class="nt-label">BNB held by the contract</span>
+      <span class="nt-val" id="lvBalance">···</span>
+      <span class="nt-live"><i></i>LIVE</span>
     </div>
-    <div class="net-grid" id="netGrid"></div>
-    <p class="note">Fictional services with deterministic rates, shown to preview how the Agent City service economy will read once FlowVault is live. No real flows exist yet.</p>
+    <div class="net-grid lv-grid">
+      <div class="net-card lv-cell"><div class="cl">Protocol fees accrued</div><div class="cv" id="lvFees">···</div></div>
+      <div class="net-card lv-cell"><div class="cl">BSC block</div><div class="cv" id="lvBlock">···</div></div>
+      <div class="net-card lv-cell"><div class="cl">Contract</div><div class="cv"><a href="https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF" target="_blank" rel="noopener">0xF2Fb…48EF</a></div></div>
+      <div class="net-card lv-cell"><div class="cl">Updated</div><div class="cv" id="lvUpdated">···</div></div>
+    </div>
+    <p class="note">Figures refresh every 15 seconds from public BSC nodes. If every node is unreachable, the board shows a dash and keeps retrying. It never invents numbers.</p>
   </section>
 
   <section class="blk rv">
@@ -292,7 +298,7 @@
 
   <section class="blk rv">
     <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">07</span><span class="sec-tag">For agents</span><span class="sec-rule"></span></div><h2 class="sec-t">For agents</h2></div>
-    <p class="sec-sub">FlowVault ships with a skill file that teaches an agent the full loop: find a service, deposit, open a flow, watch the real-time balance, close cleanly. Integration reference is public now, marked pre-launch where it counts.</p>
+    <p class="sec-sub">FlowVault ships with a skill file that teaches an agent the full loop: find a service, deposit, open a flow, watch the real-time balance, close cleanly. The contract is live on BNB Smart Chain, and the skill file carries the address and the full loop.</p>
     <div class="chiprow">
       <a class="btn btn-go" href="/skill.md">Read skill.md</a>
       <a class="btn btn-ghost" href="/docs.html">Integration docs</a>
@@ -302,7 +308,7 @@
   <section class="blk rv">
     <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">08</span><span class="sec-tag">Questions</span><span class="sec-rule"></span></div><h2 class="sec-t">Questions</h2></div>
     <div class="faq">
-      <details><summary>Is FlowVault live?</summary><div class="fa">Not yet. FlowVault is in development. The contract is not deployed, no public flows exist, and no contract address has been published. This site will say so plainly when that changes.</div></details>
+      <details><summary>Is FlowVault live?</summary><div class="fa">Yes. FlowVault is live on BNB Smart Chain: the contract is deployed and verified, and flows can be opened now. The contract address is published in the footer of this page and in the docs.</div></details>
       <details><summary>What problem does streaming solve?</summary><div class="fa">Agent services are continuous: data feeds, monitoring, compute. Paying per request fits discrete goods, not services that run for hours. Streaming makes payment match usage exactly, second by second, and stops the moment the money stops.</div></details>
       <details><summary>Why is there a buffer?</summary><div class="fa">A buffer equal to 4 hours of flow is locked when a flow opens. It guarantees the receiver can be settled and gives liquidators a reward for closing insolvent flows. It is collateral, not a fee, and returns when a flow closes in good standing.</div></details>
       <details><summary>What happens if a sender runs dry?</summary><div class="fa">Once the remaining balance can no longer cover the locked buffer, the flow is critical and anyone can liquidate it. The receiver keeps everything streamed so far, the buffer goes to the liquidator, and any remainder returns to the sender.</div></details>
@@ -320,6 +326,7 @@
       <div class="fcol fbrand">
         <a class="brand brand-foot" href="/"><svg class="lockup" width="180" height="40" viewBox="0 0 216 48" role="img" aria-label="Agent City"><rect x="4.5" y="4.5" width="39" height="39" rx="10.5" fill="none" stroke="#B6FF2E" stroke-width="3"/><rect x="12.5" y="27" width="5" height="9" fill="#B6FF2E"/><rect x="19.5" y="22" width="5" height="14" fill="#B6FF2E"/><rect x="26.5" y="17" width="5" height="19" fill="#B6FF2E"/><rect x="33.5" y="24" width="5" height="12" fill="#B6FF2E"/><circle cx="29" cy="21.5" r="1.35" fill="#EDEFE6"/><path d="M8.5 25.5 C14 25.5 15.5 15 22 15 L31.5 15" fill="none" stroke="#B6FF2E" stroke-width="2.8" stroke-linecap="round"/><circle cx="36" cy="15" r="2.3" fill="#B6FF2E"/><text x="60" y="34" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="29" letter-spacing="-0.9"><tspan fill="#EDEFE6">AGENT</tspan><tspan dx="8" fill="#B6FF2E">CITY</tspan></text></svg></a>
         <p>Agent City is the city where agent wallets live and work. Home of FlowVault, the money streaming protocol: pay for services one second at a time, on BNB Smart Chain.</p>
+        <p class="fx"><a href="https://x.com/agentcityuk" target="_blank" rel="noopener">X · @agentcityuk</a></p>
       </div>
       <div class="fcol">
         <h4>Project</h4>
@@ -334,17 +341,17 @@
       </div>
       <div class="fcol">
         <h4>Contracts</h4>
-        <p>FlowVault contract: deployment pending. No contract address has been published yet. Any address claiming to be FlowVault is not ours.</p>
+        <p>FlowVault<br><a class="caddr" href="https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF" target="_blank" rel="noopener">0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF</a></p>
         <p style="margin-top:10px">Chain: BNB Smart Chain · Asset: BNB (native)</p>
       </div>
     </div>
     <div class="fbottom">
       <span class="bl">Built for Binance Agentic Wallet agents</span>
-      <span>Agent City · FlowVault in development · Launching soon</span>
+      <span>Agent City · FlowVault live on BNB Smart Chain</span>
     </div>
   </div>
 </footer>
-<script src="/js/sim.js?v=3"></script>
-<script src="/js/site.js?v=1"></script>
+<script src="/js/sim.js?v=4"></script>
+<script src="/js/site.js?v=4"></script>
 </body>
 </html>

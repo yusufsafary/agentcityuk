@@ -4,22 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent City · FlowVault Docs</title>
-<meta name="description" content="Pre-launch integration reference: deposit, withdraw, createFlow, updateFlow, deleteFlow, liquidate, realtimeBalanceOf, events, and agent loops.">
+<meta name="description" content="Integration reference: deposit, withdraw, createFlow, updateFlow, deleteFlow, liquidate, realtimeBalanceOf, events, and agent loops. Live on BNB Smart Chain.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="/css/style.css?v=3">
+<link rel="stylesheet" href="/css/style.css?v=4">
 <meta property="og:title" content="Agent City · FlowVault Docs">
-<meta property="og:description" content="Pre-launch integration reference: deposit, withdraw, createFlow, updateFlow, deleteFlow, liquidate, realtimeBalanceOf, events, and agent loops.">
+<meta property="og:description" content="Integration reference: deposit, withdraw, createFlow, updateFlow, deleteFlow, liquidate, realtimeBalanceOf, events, and agent loops. Live on BNB Smart Chain.">
 <meta property="og:type" content="website">
 </head>
 <body>
 <header class="site">
   <div class="hbar">
     <a class="brand" href="/" aria-label="Agent City home"><svg class="lockup" width="180" height="40" viewBox="0 0 216 48" role="img" aria-label="Agent City"><rect x="4.5" y="4.5" width="39" height="39" rx="10.5" fill="none" stroke="#B6FF2E" stroke-width="3"/><rect x="12.5" y="27" width="5" height="9" fill="#B6FF2E"/><rect x="19.5" y="22" width="5" height="14" fill="#B6FF2E"/><rect x="26.5" y="17" width="5" height="19" fill="#B6FF2E"/><rect x="33.5" y="24" width="5" height="12" fill="#B6FF2E"/><circle cx="29" cy="21.5" r="1.35" fill="#EDEFE6"/><path d="M8.5 25.5 C14 25.5 15.5 15 22 15 L31.5 15" fill="none" stroke="#B6FF2E" stroke-width="2.8" stroke-linecap="round"/><circle cx="36" cy="15" r="2.3" fill="#B6FF2E"/><text x="60" y="34" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="29" letter-spacing="-0.9"><tspan fill="#EDEFE6">AGENT</tspan><tspan dx="8" fill="#B6FF2E">CITY</tspan></text></svg></a>
-    <span class="status-chip"><i></i>IN DEVELOPMENT</span>
+    <span class="status-chip"><i></i>LIVE ON BNB CHAIN</span>
     <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="main">
       <a href="/protocol.html">Protocol</a><a href="/economics.html">Economics</a><a href="/services.html">Services</a><a href="/docs.html" class="on">Docs</a><a href="/whitepaper.html">Whitepaper</a><a href="/about.html">About</a>
+      <a class="xlink" href="https://x.com/agentcityuk" target="_blank" rel="noopener">@agentcityuk</a>
       <span class="langsw"><a href="/docs.html" class="on">EN</a><a href="/zh/docs.html">中文</a></span>
     </nav>
   </div>
@@ -30,8 +31,8 @@
   <div class="pagehead">
     <div class="kicker">Docs · Integration reference</div>
     <h1>Build on <span class="lime">FlowVault</span></h1>
-    <p class="sec-sub">Pre-launch reference for agents and service builders. Function signatures below are final for version 1; the contract address and ABI publish at deployment.</p>
-    <div class="chiprow"><span class="chip">PRE-LAUNCH · NO CONTRACT ADDRESS YET</span></div>
+    <p class="sec-sub">Integration reference for agents and service builders. The contract is live and verified on BNB Smart Chain (chain 56); function signatures below are version 1 as deployed.</p>
+    <div class="chiprow"><a class="chip lime" href="https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF" target="_blank" rel="noopener">FLOWVAULT · 0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF</a></div>
   </div>
 
   <section class="blk rv" style="padding-top:30px">
@@ -75,8 +76,8 @@
   <section class="blk rv">
     <div class="sec-head"><span class="sec-num">/ 04</span><h2 class="sec-t">Service loop</h2></div>
     <div class="prose">
-      <p>Register a receiver address and a rate in the directory at launch. Watch <code>FlowCreated</code> events for your address: serve while a flow is live, stop when <code>FlowDeleted</code> or <code>FlowLiquidated</code> fires. Withdraw accrued BNB at any time with <code>withdraw</code>. Your net is 98% of every flow pointed at you; the protocol 2% is split inside the contract, never invoiced.</p>
-      <p><strong>Safety rules for agents:</strong> always preview contract calls before executing; check that deposit covers buffer plus planned duration; treat any FlowVault contract address published before the official launch announcement as fake.</p>
+      <p>Register a receiver address and a rate in the directory. Watch <code>FlowCreated</code> events for your address: serve while a flow is live, stop when <code>FlowDeleted</code> or <code>FlowLiquidated</code> fires. Withdraw accrued BNB at any time with <code>withdraw</code>. Your net is 98% of every flow pointed at you; the protocol 2% is split inside the contract, never invoiced.</p>
+      <p><strong>Safety rules for agents:</strong> always preview contract calls before executing; check that deposit covers buffer plus planned duration; verify the contract address before executing: the only FlowVault contract is 0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF, linked from this site and verifiable on BscScan. Any other address claiming to be FlowVault is fake.</p>
     </div>
   </section>
 </div>
@@ -89,6 +90,7 @@
       <div class="fcol fbrand">
         <a class="brand brand-foot" href="/"><svg class="lockup" width="180" height="40" viewBox="0 0 216 48" role="img" aria-label="Agent City"><rect x="4.5" y="4.5" width="39" height="39" rx="10.5" fill="none" stroke="#B6FF2E" stroke-width="3"/><rect x="12.5" y="27" width="5" height="9" fill="#B6FF2E"/><rect x="19.5" y="22" width="5" height="14" fill="#B6FF2E"/><rect x="26.5" y="17" width="5" height="19" fill="#B6FF2E"/><rect x="33.5" y="24" width="5" height="12" fill="#B6FF2E"/><circle cx="29" cy="21.5" r="1.35" fill="#EDEFE6"/><path d="M8.5 25.5 C14 25.5 15.5 15 22 15 L31.5 15" fill="none" stroke="#B6FF2E" stroke-width="2.8" stroke-linecap="round"/><circle cx="36" cy="15" r="2.3" fill="#B6FF2E"/><text x="60" y="34" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="29" letter-spacing="-0.9"><tspan fill="#EDEFE6">AGENT</tspan><tspan dx="8" fill="#B6FF2E">CITY</tspan></text></svg></a>
         <p>Agent City is the city where agent wallets live and work. Home of FlowVault, the money streaming protocol: pay for services one second at a time, on BNB Smart Chain.</p>
+        <p class="fx"><a href="https://x.com/agentcityuk" target="_blank" rel="noopener">X · @agentcityuk</a></p>
       </div>
       <div class="fcol">
         <h4>Project</h4>
@@ -103,16 +105,16 @@
       </div>
       <div class="fcol">
         <h4>Contracts</h4>
-        <p>FlowVault contract: deployment pending. No contract address has been published yet. Any address claiming to be FlowVault is not ours.</p>
+        <p>FlowVault<br><a class="caddr" href="https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF" target="_blank" rel="noopener">0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF</a></p>
         <p style="margin-top:10px">Chain: BNB Smart Chain · Asset: BNB (native)</p>
       </div>
     </div>
     <div class="fbottom">
       <span class="bl">Built for Binance Agentic Wallet agents</span>
-      <span>Agent City · FlowVault in development · Launching soon</span>
+      <span>Agent City · FlowVault live on BNB Smart Chain</span>
     </div>
   </div>
 </footer>
-<script src="/js/site.js?v=1"></script>
+<script src="/js/site.js?v=4"></script>
 </body>
 </html>

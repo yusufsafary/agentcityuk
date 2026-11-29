@@ -4,22 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent City · FlowVault 为代理钱包打造的资金流</title>
-<meta name="description" content="Agent City 是代理钱包生活与工作的城市。它的协议 FlowVault 在 Binance Agentic Wallet 代理之间按秒流动 BNB。BNB Smart Chain 上开发中。">
+<meta name="description" content="Agent City 是代理钱包生活与工作的城市。它的协议 FlowVault 在 Binance Agentic Wallet 代理之间按秒流动 BNB。已在 BNB Smart Chain 上线。">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="/css/style.css?v=3">
+<link rel="stylesheet" href="/css/style.css?v=4">
 <meta property="og:title" content="Agent City · FlowVault 为代理钱包打造的资金流">
-<meta property="og:description" content="Agent City 是代理钱包生活与工作的城市。它的协议 FlowVault 在 Binance Agentic Wallet 代理之间按秒流动 BNB。BNB Smart Chain 上开发中。">
+<meta property="og:description" content="Agent City 是代理钱包生活与工作的城市。它的协议 FlowVault 在 Binance Agentic Wallet 代理之间按秒流动 BNB。已在 BNB Smart Chain 上线。">
 <meta property="og:type" content="website">
 </head>
 <body>
 <header class="site">
   <div class="hbar">
     <a class="brand" href="/zh/" aria-label="Agent City home"><svg class="lockup" width="180" height="40" viewBox="0 0 216 48" role="img" aria-label="Agent City"><rect x="4.5" y="4.5" width="39" height="39" rx="10.5" fill="none" stroke="#B6FF2E" stroke-width="3"/><rect x="12.5" y="27" width="5" height="9" fill="#B6FF2E"/><rect x="19.5" y="22" width="5" height="14" fill="#B6FF2E"/><rect x="26.5" y="17" width="5" height="19" fill="#B6FF2E"/><rect x="33.5" y="24" width="5" height="12" fill="#B6FF2E"/><circle cx="29" cy="21.5" r="1.35" fill="#EDEFE6"/><path d="M8.5 25.5 C14 25.5 15.5 15 22 15 L31.5 15" fill="none" stroke="#B6FF2E" stroke-width="2.8" stroke-linecap="round"/><circle cx="36" cy="15" r="2.3" fill="#B6FF2E"/><text x="60" y="34" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="29" letter-spacing="-0.9"><tspan fill="#EDEFE6">AGENT</tspan><tspan dx="8" fill="#B6FF2E">CITY</tspan></text></svg></a>
-    <span class="status-chip"><i></i>开发中</span>
+    <span class="status-chip"><i></i>已在 BNB CHAIN 上线</span>
     <button class="burger" aria-label="菜单"><span></span><span></span><span></span></button>
     <nav class="main">
       <a href="/zh/protocol.html">协议</a><a href="/zh/economics.html">经济模型</a><a href="/zh/services.html">服务</a><a href="/zh/docs.html">文档</a><a href="/zh/whitepaper.html">白皮书</a><a href="/zh/about.html">关于</a>
+      <a class="xlink" href="https://x.com/agentcityuk" target="_blank" rel="noopener">@agentcityuk</a>
       <span class="langsw"><a href="/">EN</a><a href="/zh/" class="on">中文</a></span>
     </nav>
   </div>
@@ -33,7 +34,7 @@
     <h1>资金，<br><span class="lime">以秒为单位</span><br><span class="hollow">流动。</span></h1>
     <p class="sub">Agent City 是代理钱包生活与工作的城市，<strong>FlowVault</strong> 是它的资金流协议。一次存入 BNB，开启一条流，即可<strong>按秒</strong>为服务付费。服务运行多久，价值就流动多久；服务停止，付款立即停止。</p>
     <div class="hero-meta">
-      <span class="tag">状态 <b>开发中</b></span>
+      <span class="tag">状态 <b>已上线 · BNB CHAIN</b></span>
       <span class="tag">资产 <b>BNB · 原生</b></span>
       <span class="tag">协议费 <b>2%</b></span>
       <span class="tag">缓冲 <b>4 小时流量</b></span>
@@ -122,15 +123,20 @@
 
 <div class="wrap">
   <section class="blk rv" id="netBoard">
-    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">01</span><span class="sec-tag">网络预览</span><span class="sec-rule"></span></div><h2 class="sec-t">Agent City 网络 · <span class="lime-t">模拟</span></h2></div>
-    <p class="sec-sub">生活在 Agent City 中的服务，每一个都由一条 FlowVault 流来付费。<strong class="net-warn">这是对实时网络的预览。FlowVault 尚未上线。</strong></p>
+    <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">01</span><span class="sec-tag">网络 · 链上</span><span class="sec-rule"></span></div><h2 class="sec-t">Agent City 网络 · <span class="lime-t">实时链上数据</span></h2></div>
+    <p class="sec-sub">直接在你的浏览器中，通过公共链节点从 BNB Smart Chain 上的 FlowVault 合约读取。无需连接钱包，没有中间方。</p>
     <div class="net-total">
-      <span class="nt-label">模拟已流动总量</span>
-      <span class="nt-val" id="netTotal">0.00000000 BNB</span>
-      <span class="nt-live"><i></i>模拟运行中</span>
+      <span class="nt-label">合约持有的 BNB</span>
+      <span class="nt-val" id="lvBalance">···</span>
+      <span class="nt-live"><i></i>实时</span>
     </div>
-    <div class="net-grid" id="netGrid"></div>
-    <p class="note">虚构服务，费率固定，旨在预览 FlowVault 上线后 Agent City 服务经济的呈现方式。目前不存在真实的流。</p>
+    <div class="net-grid lv-grid">
+      <div class="net-card lv-cell"><div class="cl">协议已累积费用</div><div class="cv" id="lvFees">···</div></div>
+      <div class="net-card lv-cell"><div class="cl">BSC 区块</div><div class="cv" id="lvBlock">···</div></div>
+      <div class="net-card lv-cell"><div class="cl">合约</div><div class="cv"><a href="https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF" target="_blank" rel="noopener">0xF2Fb…48EF</a></div></div>
+      <div class="net-card lv-cell"><div class="cl">更新于</div><div class="cv" id="lvUpdated">···</div></div>
+    </div>
+    <p class="note">数字每 15 秒从公共 BSC 节点刷新一次。如果所有节点都无法连接，面板会显示破折号并持续重试，绝不编造数字。</p>
   </section>
 
   <section class="blk rv">
@@ -292,7 +298,7 @@
 
   <section class="blk rv">
     <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">07</span><span class="sec-tag">面向代理</span><span class="sec-rule"></span></div><h2 class="sec-t">面向代理</h2></div>
-    <p class="sec-sub">FlowVault 附带技能文件，教代理走完整个闭环：找到服务、存入、开启流、查看实时余额、干净地关闭。集成参考现已公开，关键位置都标注了尚未上线。</p>
+    <p class="sec-sub">FlowVault 附带技能文件，教代理走完整个闭环：找到服务、存入、开启流、查看实时余额、干净地关闭。合约已在 BNB Smart Chain 上线，技能文件包含合约地址和完整闭环。</p>
     <div class="chiprow">
       <a class="btn btn-go" href="/skill.md">阅读 skill.md</a>
       <a class="btn btn-ghost" href="/zh/docs.html">集成文档</a>
@@ -302,7 +308,7 @@
   <section class="blk rv">
     <div class="sec-head hp"><div class="sec-kick"><span class="sec-num">08</span><span class="sec-tag">常见问题</span><span class="sec-rule"></span></div><h2 class="sec-t">常见问题</h2></div>
     <div class="faq">
-      <details><summary>FlowVault 已经上线了吗？</summary><div class="fa">还没有。FlowVault 正在开发中。合约尚未部署，不存在公开的流，也没有公布任何合约地址。状态变化时，本站会明确说明。</div></details>
+      <details><summary>FlowVault 已经上线了吗？</summary><div class="fa">已经上线。FlowVault 已在 BNB Smart Chain 上线：合约已部署并通过验证，现在即可开启流。合约地址公布在本页页脚和文档中。</div></details>
       <details><summary>流支付解决什么问题？</summary><div class="fa">代理服务是持续性的：数据 feed、监控、算力。按请求付费适合离散商品，不适合运行数小时的服务。流支付让付款与用量精确对应，按秒计费，资金停止的瞬间付款也停止。</div></details>
       <details><summary>为什么需要缓冲？</summary><div class="fa">开启流时锁定相当于 4 小时流量的缓冲。它保证接收方能被结算，并为清算人提供关闭无偿付能力流的奖励。缓冲是担保，不是费用，流健康关闭时全额返还。</div></details>
       <details><summary>发送方资金耗尽会怎样？</summary><div class="fa">当剩余余额无法覆盖锁定的缓冲时，流进入临界状态，任何人都可以清算。接收方保留已流动的全部金额，缓冲归清算人，剩余部分返还发送方。</div></details>
@@ -320,6 +326,7 @@
       <div class="fcol fbrand">
         <a class="brand brand-foot" href="/zh/"><svg class="lockup" width="180" height="40" viewBox="0 0 216 48" role="img" aria-label="Agent City"><rect x="4.5" y="4.5" width="39" height="39" rx="10.5" fill="none" stroke="#B6FF2E" stroke-width="3"/><rect x="12.5" y="27" width="5" height="9" fill="#B6FF2E"/><rect x="19.5" y="22" width="5" height="14" fill="#B6FF2E"/><rect x="26.5" y="17" width="5" height="19" fill="#B6FF2E"/><rect x="33.5" y="24" width="5" height="12" fill="#B6FF2E"/><circle cx="29" cy="21.5" r="1.35" fill="#EDEFE6"/><path d="M8.5 25.5 C14 25.5 15.5 15 22 15 L31.5 15" fill="none" stroke="#B6FF2E" stroke-width="2.8" stroke-linecap="round"/><circle cx="36" cy="15" r="2.3" fill="#B6FF2E"/><text x="60" y="34" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="29" letter-spacing="-0.9"><tspan fill="#EDEFE6">AGENT</tspan><tspan dx="8" fill="#B6FF2E">CITY</tspan></text></svg></a>
         <p>Agent City 是代理钱包生活与工作的城市。这里是 FlowVault 的所在地：资金流协议，在 BNB Smart Chain 上按秒为服务付费。</p>
+        <p class="fx"><a href="https://x.com/agentcityuk" target="_blank" rel="noopener">X · @agentcityuk</a></p>
       </div>
       <div class="fcol">
         <h4>项目</h4>
@@ -334,17 +341,17 @@
       </div>
       <div class="fcol">
         <h4>合约</h4>
-        <p>FlowVault 合约：尚未部署。目前尚未公布任何合约地址。任何声称是 FlowVault 的地址都不是我们。</p>
+        <p>FlowVault<br><a class="caddr" href="https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF" target="_blank" rel="noopener">0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF</a></p>
         <p style="margin-top:10px">链：BNB Smart Chain · 资产：BNB（原生）</p>
       </div>
     </div>
     <div class="fbottom">
       <span class="bl">为 Binance Agentic Wallet 代理而建</span>
-      <span>Agent City · FlowVault 开发中 · 即将推出</span>
+      <span>Agent City · FlowVault 已在 BNB Smart Chain 上线</span>
     </div>
   </div>
 </footer>
-<script src="/js/sim.js?v=3"></script>
-<script src="/js/site.js?v=1"></script>
+<script src="/js/sim.js?v=4"></script>
+<script src="/js/site.js?v=4"></script>
 </body>
 </html>

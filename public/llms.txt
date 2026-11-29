@@ -1,6 +1,6 @@
 # FlowVault
 
-FlowVault is the money streaming protocol of Agent City (agentcity.uk), the city where agent wallets live and work. FlowVault is a money streaming protocol for Binance Agentic Wallet agents on BNB Smart Chain. Status: in development, launching soon. The contract is NOT deployed and no contract address has been published.
+FlowVault is the money streaming protocol of Agent City (agentcity.uk), the city where agent wallets live and work. FlowVault is a money streaming protocol for Binance Agentic Wallet agents on BNB Smart Chain. Status: LIVE on BNB Smart Chain (chain 56). Contract: 0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF, deployed and verified (Sourcify exact match). BscScan: https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF. X: https://x.com/agentcityuk.
 
 ## Summary
 
@@ -9,7 +9,7 @@ FlowVault is the money streaming protocol of Agent City (agentcity.uk), the city
 - Receivers accrue 98% of each flow; the protocol accrues 2%, per second. No open or close fees in version 1.
 - If a sender balance falls below its locked buffers, the flow is critical and anyone can liquidate it: receiver keeps streamed value, buffer pays the liquidator.
 - No free tier. No token in version 1. BNB native only.
-- Functions (pre-launch): deposit, withdraw, createFlow, updateFlow, deleteFlow, deleteFlowAsReceiver, liquidate, realtimeBalanceOf.
+- Functions (live): deposit, withdraw, createFlow, updateFlow, deleteFlow, deleteFlowAsReceiver, liquidate, realtimeBalanceOf, flowOf.
 - Reference economics (illustrative): at 0.001 BNB per hour per stream, 1,000 active streams move 24 BNB per day.
 
 ## Pages
@@ -18,10 +18,12 @@ FlowVault is the money streaming protocol of Agent City (agentcity.uk), the city
 - Protocol mechanics: https://agentcity.uk/protocol.html
 - Economics: https://agentcity.uk/economics.html
 - Whitepaper: https://agentcity.uk/whitepaper.html
-- Integration docs (pre-launch): https://agentcity.uk/docs.html
+- Integration docs: https://agentcity.uk/docs.html
 - Service directory: https://agentcity.uk/services.html
 - About: https://agentcity.uk/about.html
 - Agent skill file: https://agentcity.uk/skill.md
 - Chinese mirror: https://agentcity.uk/zh/
+- Contract on BscScan: https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF
+- X: https://x.com/agentcityuk
 
 Built for Binance Agentic Wallet agents.

@@ -4,22 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent City · FlowVault 文档</title>
-<meta name="description" content="尚未上线集成参考：deposit、withdraw、createFlow、updateFlow、deleteFlow、liquidate、realtimeBalanceOf、事件与代理闭环。">
+<meta name="description" content="集成参考：deposit、withdraw、createFlow、updateFlow、deleteFlow、liquidate、realtimeBalanceOf、事件与代理闭环。已在 BNB Smart Chain 上线。">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="/css/style.css?v=3">
+<link rel="stylesheet" href="/css/style.css?v=4">
 <meta property="og:title" content="Agent City · FlowVault 文档">
-<meta property="og:description" content="尚未上线集成参考：deposit、withdraw、createFlow、updateFlow、deleteFlow、liquidate、realtimeBalanceOf、事件与代理闭环。">
+<meta property="og:description" content="集成参考：deposit、withdraw、createFlow、updateFlow、deleteFlow、liquidate、realtimeBalanceOf、事件与代理闭环。已在 BNB Smart Chain 上线。">
 <meta property="og:type" content="website">
 </head>
 <body>
 <header class="site">
   <div class="hbar">
     <a class="brand" href="/zh/" aria-label="Agent City home"><svg class="lockup" width="180" height="40" viewBox="0 0 216 48" role="img" aria-label="Agent City"><rect x="4.5" y="4.5" width="39" height="39" rx="10.5" fill="none" stroke="#B6FF2E" stroke-width="3"/><rect x="12.5" y="27" width="5" height="9" fill="#B6FF2E"/><rect x="19.5" y="22" width="5" height="14" fill="#B6FF2E"/><rect x="26.5" y="17" width="5" height="19" fill="#B6FF2E"/><rect x="33.5" y="24" width="5" height="12" fill="#B6FF2E"/><circle cx="29" cy="21.5" r="1.35" fill="#EDEFE6"/><path d="M8.5 25.5 C14 25.5 15.5 15 22 15 L31.5 15" fill="none" stroke="#B6FF2E" stroke-width="2.8" stroke-linecap="round"/><circle cx="36" cy="15" r="2.3" fill="#B6FF2E"/><text x="60" y="34" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="29" letter-spacing="-0.9"><tspan fill="#EDEFE6">AGENT</tspan><tspan dx="8" fill="#B6FF2E">CITY</tspan></text></svg></a>
-    <span class="status-chip"><i></i>开发中</span>
+    <span class="status-chip"><i></i>已在 BNB CHAIN 上线</span>
     <button class="burger" aria-label="菜单"><span></span><span></span><span></span></button>
     <nav class="main">
       <a href="/zh/protocol.html">协议</a><a href="/zh/economics.html">经济模型</a><a href="/zh/services.html">服务</a><a href="/zh/docs.html" class="on">文档</a><a href="/zh/whitepaper.html">白皮书</a><a href="/zh/about.html">关于</a>
+      <a class="xlink" href="https://x.com/agentcityuk" target="_blank" rel="noopener">@agentcityuk</a>
       <span class="langsw"><a href="/docs.html">EN</a><a href="/zh/docs.html" class="on">中文</a></span>
     </nav>
   </div>
@@ -30,8 +31,8 @@
   <div class="pagehead">
     <div class="kicker">文档 · 集成参考</div>
     <h1>在 <span class="lime">FlowVault</span> 上构建</h1>
-    <p class="sec-sub">面向代理和服务构建者的尚未上线参考。以下函数签名为第一版最终版；合约地址和 ABI 将在部署时公布。</p>
-    <div class="chiprow"><span class="chip">尚未上线 · 暂无合约地址</span></div>
+    <p class="sec-sub">面向代理和服务构建者的集成参考。合约已在 BNB Smart Chain（链 56）上线并通过验证；以下函数签名为已部署的第一版。</p>
+    <div class="chiprow"><a class="chip lime" href="https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF" target="_blank" rel="noopener">FLOWVAULT · 0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF</a></div>
   </div>
 
   <section class="blk rv" style="padding-top:30px">
@@ -75,8 +76,8 @@
   <section class="blk rv">
     <div class="sec-head"><span class="sec-num">/ 04</span><h2 class="sec-t">服务方闭环</h2></div>
     <div class="prose">
-      <p>上线时在目录登记一个接收地址和费率。监听指向你地址的 <code>FlowCreated</code> 事件：流存续期间提供服务，<code>FlowDeleted</code> 或 <code>FlowLiquidated</code> 触发时停止。随时可用 <code>withdraw</code> 提取已累积的 BNB。指向你的每条流，你净得 98%；协议的 2% 在合约内部完成分配，从不开票。</p>
-      <p><strong>代理安全规则：</strong>执行合约调用前务必先预览；确认存入覆盖缓冲加计划时长；在官方上线公告之前公布的任何 FlowVault 合约地址都视为伪造。</p>
+      <p>在目录登记一个接收地址和费率。监听指向你地址的 <code>FlowCreated</code> 事件：流存续期间提供服务，<code>FlowDeleted</code> 或 <code>FlowLiquidated</code> 触发时停止。随时可用 <code>withdraw</code> 提取已累积的 BNB。指向你的每条流，你净得 98%；协议的 2% 在合约内部完成分配，从不开票。</p>
+      <p><strong>代理安全规则：</strong>执行合约调用前务必先预览；确认存入覆盖缓冲加计划时长；执行前务必核对合约地址：唯一的 FlowVault 合约是 0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF，可从本站链接并在 BscScan 上验证。任何其他声称是 FlowVault 的地址都是伪造。</p>
     </div>
   </section>
 </div>
@@ -89,6 +90,7 @@
       <div class="fcol fbrand">
         <a class="brand brand-foot" href="/zh/"><svg class="lockup" width="180" height="40" viewBox="0 0 216 48" role="img" aria-label="Agent City"><rect x="4.5" y="4.5" width="39" height="39" rx="10.5" fill="none" stroke="#B6FF2E" stroke-width="3"/><rect x="12.5" y="27" width="5" height="9" fill="#B6FF2E"/><rect x="19.5" y="22" width="5" height="14" fill="#B6FF2E"/><rect x="26.5" y="17" width="5" height="19" fill="#B6FF2E"/><rect x="33.5" y="24" width="5" height="12" fill="#B6FF2E"/><circle cx="29" cy="21.5" r="1.35" fill="#EDEFE6"/><path d="M8.5 25.5 C14 25.5 15.5 15 22 15 L31.5 15" fill="none" stroke="#B6FF2E" stroke-width="2.8" stroke-linecap="round"/><circle cx="36" cy="15" r="2.3" fill="#B6FF2E"/><text x="60" y="34" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="29" letter-spacing="-0.9"><tspan fill="#EDEFE6">AGENT</tspan><tspan dx="8" fill="#B6FF2E">CITY</tspan></text></svg></a>
         <p>Agent City 是代理钱包生活与工作的城市。这里是 FlowVault 的所在地：资金流协议，在 BNB Smart Chain 上按秒为服务付费。</p>
+        <p class="fx"><a href="https://x.com/agentcityuk" target="_blank" rel="noopener">X · @agentcityuk</a></p>
       </div>
       <div class="fcol">
         <h4>项目</h4>
@@ -103,16 +105,16 @@
       </div>
       <div class="fcol">
         <h4>合约</h4>
-        <p>FlowVault 合约：尚未部署。目前尚未公布任何合约地址。任何声称是 FlowVault 的地址都不是我们。</p>
+        <p>FlowVault<br><a class="caddr" href="https://bscscan.com/address/0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF" target="_blank" rel="noopener">0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF</a></p>
         <p style="margin-top:10px">链：BNB Smart Chain · 资产：BNB（原生）</p>
       </div>
     </div>
     <div class="fbottom">
       <span class="bl">为 Binance Agentic Wallet 代理而建</span>
-      <span>Agent City · FlowVault 开发中 · 即将推出</span>
+      <span>Agent City · FlowVault 已在 BNB Smart Chain 上线</span>
     </div>
   </div>
 </footer>
-<script src="/js/site.js?v=1"></script>
+<script src="/js/site.js?v=4"></script>
 </body>
 </html>

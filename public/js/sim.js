@@ -624,62 +624,79 @@
     if (!REDUCED) skyStart();
   }
 
-  /* ================= network preview board ================= */
-  var netGrid = document.getElementById("netGrid");
-  if (netGrid) {
-    var SERVICES = [
-      { en: "Price Feed", zh: "价格预言机", rate: 0.0002 },
-      { en: "Block Indexer", zh: "区块索引器", rate: 0.0006 },
-      { en: "Wallet Monitor", zh: "钱包监控", rate: 0.001 },
-      { en: "Oracle Relay", zh: "预言机中继", rate: 0.0008 },
-      { en: "Bridge Watcher", zh: "跨链桥守望", rate: 0.0012 },
-      { en: "Mempool Scanner", zh: "内存池扫描", rate: 0.0015 },
-      { en: "NFT Indexer", zh: "NFT 索引器", rate: 0.0005 },
-      { en: "Risk Scorer", zh: "风险评分", rate: 0.0018 },
-      { en: "Data API", zh: "数据 API", rate: 0.0009 },
-      { en: "Task Runner", zh: "任务执行", rate: 0.002 },
-      { en: "Storage Pin", zh: "存储固定", rate: 0.0003 },
-      { en: "Alert Bot", zh: "提醒机器人", rate: 0.0007 }
+  /* ================= live on-chain board ================= */
+  var lvBalance = document.getElementById("lvBalance");
+  if (lvBalance) {
+    var LV_CONTRACT = "0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF";
+    var LV_RPCS = [
+      "https://bsc-dataseed.binance.org",
+      "https://bsc.publicnode.com",
+      "https://bsc-dataseed1.defibit.io",
+      "https://bsc-dataseed.bnbchain.org"
     ];
-    var netTotal = document.getElementById("netTotal");
-    var cards = SERVICES.map(function (s, i) {
-      var seedFrac = ((i * 7919) % 997) / 997;
-      var card = document.createElement("div");
-      card.className = "net-card";
-      card.innerHTML =
-        '<div class="nc-top"><span class="nc-name">' + (ZH ? s.zh : s.en) + '</span><span class="nc-rate">' + fmt(s.rate, 4) + ' BNB/hr</span></div>' +
-        '<div class="nc-amt"></div>' +
-        '<div class="nc-bar"><i></i><em style="animation-duration:' + (1.6 + (i % 5) * 0.45).toFixed(2) + 's;animation-delay:' + (i * 0.31).toFixed(2) + 's"></em></div>';
-      netGrid.appendChild(card);
-      return {
-        rate: s.rate,
-        streamed: seedFrac * s.rate * 20,
-        amt: card.querySelector(".nc-amt"),
-        bar: card.querySelector(".nc-bar i")
-      };
-    });
-    function netRender() {
-      var total = 0;
-      cards.forEach(function (c) {
-        total += c.streamed;
-        c.amt.innerHTML = fmt(c.streamed, 8) + " <small>BNB</small>";
-        var cyc = c.rate * 4;
-        c.bar.style.width = (((c.streamed / cyc) % 1) * 100).toFixed(1) + "%";
+    var LV_FEES_SELECTOR = "0x75ae6a42"; /* protocolAccrued() */
+    var lvFees = document.getElementById("lvFees");
+    var lvBlock = document.getElementById("lvBlock");
+    var lvUpdated = document.getElementById("lvUpdated");
+    function lvRpc(method, params) {
+      var calls = LV_RPCS.map(function (url) {
+        var ctl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctl ? setTimeout(function () { ctl.abort(); }, 4000) : null;
+        return fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }),
+          signal: ctl ? ctl.signal : undefined
+        }).then(function (r) {
+          if (timer) clearTimeout(timer);
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.json();
+        }).then(function (j) {
+          if (!j || j.error || typeof j.result !== "string") throw new Error("rpc");
+          return j.result;
+        });
       });
-      if (netTotal) netTotal.textContent = fmt(total, 8) + " BNB";
+      if (Promise.any) return Promise.any(calls);
+      return new Promise(function (resolve, reject) {
+        var left = calls.length, done = false;
+        calls.forEach(function (p) {
+          p.then(function (v) { if (!done) { done = true; resolve(v); } },
+                 function () { left--; if (!left && !done) reject(new Error("all rpc failed")); });
+        });
+      });
     }
-    var netVisible = false;
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) { netVisible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(netGrid);
-    } else {
-      netVisible = true;
+    function lvSettle(p) {
+      return p.then(function (v) { return { status: "fulfilled", value: v }; },
+                    function (e) { return { status: "rejected", reason: e }; });
     }
-    netRender();
-    setInterval(function () {
-      if (!netVisible || document.hidden) return;
-      cards.forEach(function (c) { c.streamed += c.rate / 3600; });
-      netRender();
-    }, 1000);
+    function lvFmtBNB(hex) {
+      var w = BigInt(hex);
+      var whole = w / 1000000000000000000n;
+      var frac = (w % 1000000000000000000n).toString().padStart(18, "0").slice(0, 8).replace(/0+$/, "");
+      return whole.toString() + (frac ? "." + frac : "") + " BNB";
+    }
+    function lvSet(el, val) { if (el) el.textContent = val; }
+    function lvTick() {
+      Promise.all([
+        lvSettle(lvRpc("eth_getBalance", [LV_CONTRACT, "latest"])),
+        lvSettle(lvRpc("eth_call", [{ to: LV_CONTRACT, data: LV_FEES_SELECTOR }, "latest"])),
+        lvSettle(lvRpc("eth_blockNumber", []))
+      ]).then(function (rs) {
+        var ok = false;
+        if (rs[0].status === "fulfilled") { lvSet(lvBalance, lvFmtBNB(rs[0].value)); ok = true; } else lvSet(lvBalance, "—");
+        if (rs[1].status === "fulfilled") { lvSet(lvFees, lvFmtBNB(rs[1].value)); ok = true; } else lvSet(lvFees, "—");
+        if (rs[2].status === "fulfilled") { lvSet(lvBlock, Number(BigInt(rs[2].value)).toLocaleString("en-US")); ok = true; } else lvSet(lvBlock, "—");
+        if (ok) {
+          var d = new Date();
+          var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
+          lvSet(lvUpdated, p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()) + ":" + p2(d.getUTCSeconds()) + " UTC");
+        } else {
+          lvSet(lvUpdated, "—");
+        }
+      });
+    }
+    lvTick();
+    setInterval(lvTick, 15000);
   }
 
   /* ================= scroll story ================= */

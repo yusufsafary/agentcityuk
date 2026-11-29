@@ -436,3 +436,14 @@ html.js .rv.in{opacity:1;transform:none}
 .sec-kick{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage2)}
 .sec-head.hp .sec-num{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;color:#0A0C07;background:var(--lime);border-radius:7px;padding:3px 8px}
 .sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),rgba(182,255,46,0))}
+/* v4: X link, contract address, live on-chain board */
+nav.main a.xlink{color:var(--lime);font-family:"Space Mono",monospace;font-size:13px}
+.fx a{display:inline-block;color:var(--lime)}
+.fcol .caddr{display:inline;font-family:"Space Mono",monospace;font-size:12.5px;color:var(--lime);word-break:break-all;padding:0}
+a.chip{text-decoration:none}
+.chip.lime{border-color:rgba(182,255,46,.5);color:var(--lime)}
+.nt-live{color:var(--lime);border-color:rgba(182,255,46,.45)}
+.nt-live i{background:var(--lime)}
+.lv-cell .cl{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.13em;color:var(--sage);text-transform:uppercase}
+.lv-cell .cv{font-family:"Space Mono",monospace;font-variant-numeric:tabular-nums;font-size:16.5px;color:var(--bone);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lv-cell .cv a{color:var(--lime)}
