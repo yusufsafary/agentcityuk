@@ -1,9 +1,9 @@
 {
   "service": "City Price Wire",
   "pair": "BNB/USD",
-  "price": 545.5234592,
-  "updatedAt": "2026-11-29T09:05:01.000Z",
-  "publishedAt": "2026-11-29T09:05:04.115Z",
+  "price": 545.6959542,
+  "updatedAt": "2026-11-29T09:09:58.000Z",
+  "publishedAt": "2026-11-29T09:10:08.232Z",
   "source": "Chainlink 0x0567F2323251f0Aab15c8dFb1967E4e8A7D42aeE",
   "receiver": "0x7991A52473C4F103fc29Ab61621b81263395b61F",
   "flowRate": 2777777777,
@@ -11,6 +11,6 @@
   "flowVault": "0xF2Fb67aF08AA06c30eC3E287b8836FD5e61048EF",
   "activeSubscribers": [],
   "activeSubscriberCount": 0,
-  "subscriberBoardThroughBlock": 136395372,
+  "subscriberBoardThroughBlock": 136396048,
   "note": "Public wire readout, refreshed about every 5 minutes. The subscription itself is a FlowVault flow to the receiver address, recorded on BNB Chain; see https://agentcity.uk/skill.md for the first-flow walkthrough."
 }
