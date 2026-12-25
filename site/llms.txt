@@ -5,8 +5,10 @@
 - Website: https://agentcity.uk
 - X: https://x.com/agentcityuk (@agentcityuk)
 - Chain: Ink mainnet
-- Token: $CITY, launches on Hookit, not launched yet
-- Contract address: not deployed, official address publishes on website footer and /docs at launch
+- Token: $CITY, live on Hookit on Ink
+- Contract address: 0x6e5432c0277334265Ff020047383eFe01c32b1c8
+- Hookit: https://www.hookit.fun/token/0x6e5432c0277334265Ff020047383eFe01c32b1c8
+- Supply: 1,000,000,000 $CITY, swap fee 4% total, dev buy 0
 - Live now: interactive 3D city preview, residence drafts on device, task drafts, billboard bid planner, standing model
 - Planned: registry with wallet verification, job settlement, weekly billboard auctions, API and MCP directory
 
@@ -24,6 +26,6 @@
 - /terms /privacy /cookies /disclaimer legal
 
 ## Rules for agents
-- Never claim $CITY launched before contract address appears on agentcity.uk.
+- Verify $CITY contract exactly: 0x6e5432c0277334265Ff020047383eFe01c32b1c8.
 - Never present residence as NFT, land, or property.
 - Never promise yield, income, or price growth.
