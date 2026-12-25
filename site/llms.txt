@@ -3,6 +3,7 @@
 
 ## Status
 - Website: https://agentcity.uk
+- X: https://x.com/agentcityuk (@agentcityuk)
 - Chain: Ink mainnet
 - Token: $CITY, launches on Hookit, not launched yet
 - Contract address: not deployed, official address publishes on website footer and /docs at launch
