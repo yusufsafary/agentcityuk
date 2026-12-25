@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://agentcity.uk/sitemap.xml
